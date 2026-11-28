@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { site, highlights, capabilities, approach } from '@/site.config';
+import { site, highlights, capabilities, approach, commitments } from '@/site.config';
 import Icon from './Icon';
 import ServiceArt from './ServiceArt';
 
@@ -258,6 +258,58 @@ export function ApproachSection({ compact = false, children }) {
             </li>
           ))}
         </ol>
+
+        {children && <div className="text-center mt-48" data-reveal>{children}</div>}
+      </div>
+    </section>
+  );
+}
+
+/* -------------------------------------------------------- commitments ----- */
+/* The five operating commitments. Each card ends on the client's own
+   one-line standard, set as a small plate so it reads as a promise. */
+export function CommitmentsSection({ children }) {
+  return (
+    <section className="section commits">
+      <div className="commits__bg" aria-hidden="true">
+        <div className="glow-orb" style={{ width: 520, height: 520, background: 'rgba(56,207,255,.14)', top: '6%', right: '-180px' }} />
+        <div className="grid-overlay" />
+      </div>
+
+      <div className="container">
+        <div className="section-head section-head--center">
+          <p className="eyebrow" data-reveal>{commitments.eyebrow}</p>
+          <h2 data-reveal style={{ '--reveal-delay': '70ms' }}>
+            What we <span className="grad-text">commit to</span>
+          </h2>
+          <p className="lead" data-reveal style={{ '--reveal-delay': '140ms' }}>{commitments.lead}</p>
+        </div>
+
+        <div className="commits__grid">
+          {commitments.items.map((c, i) => (
+            <article
+              className={`commit${i === commitments.items.length - 1 ? ' commit--wide' : ''}`}
+              key={c.title}
+              data-reveal
+              style={{ '--reveal-delay': `${(i % 2) * 90}ms` }}
+            >
+              <header className="commit__head">
+                <span className="commit__mark" aria-hidden="true">
+                  <Icon name={c.icon} size={20} />
+                </span>
+                <h3 className="commit__title">{c.title}</h3>
+              </header>
+
+              <div className="commit__body">
+                {c.body.map((p) => (
+                  <p key={p.slice(0, 28)}>{p}</p>
+                ))}
+              </div>
+
+              <p className="commit__tag">{c.tagline}</p>
+            </article>
+          ))}
+        </div>
 
         {children && <div className="text-center mt-48" data-reveal>{children}</div>}
       </div>

@@ -312,3 +312,70 @@ export const faqs = [
     a: 'No. Alongside security officers, patrols and crowd control, we provide CCTV installation designed around the layout and purpose of the site, including systems that support day-to-day monitoring and recorded footage for reviewing an incident.',
   },
 ];
+
+/* ------------------------------------------------------------ commitments ---
+   The five operating commitments, from the client's own copy. These replace
+   the generic "Why AusX" block on the home page: they say something concrete
+   that the competitor sites do not say at all. */
+export const commitments = {
+  eyebrow: 'How we operate',
+  title: 'What we commit to',
+  lead:
+    'Professionalism, integrity and regulatory compliance sit at the core of our operations. These are the standards we hold ourselves to on every site, for every client.',
+  items: [
+    {
+      icon: 'shield',
+      title: 'Operational Licences & Regulatory Compliance',
+      tagline: 'Your Safety. Our Responsibility.',
+      body: [
+        'At AusX Security, professionalism, integrity, and regulatory compliance are at the core of our operations.',
+        'We are committed to meeting all applicable government licensing requirements and Australian security industry regulations. Our compliance procedures are designed to ensure that our security personnel undergo the necessary background checks, police screening, and industry-specific verification before deployment.',
+        'By maintaining rigorous operational standards and prioritising regulatory compliance, we provide our clients with confidence, transparency, and peace of mind.',
+      ],
+    },
+    {
+      icon: 'crowd',
+      title: 'Direct Employment. No Subcontractors.',
+      tagline: 'One Team. Consistent Standards. Complete Accountability.',
+      body: [
+        'At AusX Security, we believe that delivering exceptional security services starts with building a reliable, skilled, and accountable team.',
+        'Rather than relying on third-party subcontractors or external labour hire agencies, our approach is centred on directly employing, vetting, training, and managing our security personnel.',
+        'This allows us to maintain greater control over service quality, staff performance, and operational consistency while ensuring our employees receive their lawful wages and employment entitlements under Australian workplace legislation.',
+        'For our clients, this means dependable security professionals, familiar faces on-site, clear communication, and a single point of accountability.',
+      ],
+    },
+    {
+      icon: 'star',
+      title: 'Continuous Training & Professional Development',
+      tagline: 'Continuously Trained. Professionally Prepared. Committed to Excellence.',
+      body: [
+        'At AusX Security, we believe that exceptional security services require more than qualifications and experience. They demand continuous learning, practical skills, and a commitment to professional excellence.',
+        'We prioritise ongoing training and professional development to ensure our security officers remain prepared, confident, and capable of responding effectively to evolving security challenges.',
+        'Our training approach focuses on essential areas such as risk assessment, conflict resolution, emergency response, incident management, customer service, and workplace health and safety. We also emphasise site-specific procedures to ensure our personnel understand the unique security requirements of every client and location.',
+        "By continuously developing our team's knowledge, skills, and operational readiness, AusX Security strives to deliver consistent, proactive, and reliable security solutions across every assignment.",
+      ],
+    },
+    {
+      icon: 'hardhat',
+      title: 'Safety & Equipment',
+      tagline: 'Equipped for Safety. Prepared for Every Challenge. Committed to Protection.',
+      body: [
+        'At AusX Security, the safety of our clients, personnel, and the wider community is our highest priority. We are committed to maintaining a safe, professional, and well-equipped security workforce capable of operating confidently across a wide range of environments.',
+        'Our security officers are equipped with appropriate personal protective equipment (PPE), professional uniforms, reliable communication devices, and essential security equipment suited to their assigned duties and site-specific requirements.',
+        'We place strong emphasis on workplace health and safety, regular equipment inspections, hazard identification, and proactive risk management. Our approach ensures that security personnel are prepared to identify potential threats, respond effectively to incidents, and maintain a safe and secure environment.',
+        'By combining professional equipment, practical safety procedures, and a strong culture of accountability, AusX Security strives to deliver dependable protection without compromising the wellbeing of our people or those we serve.',
+      ],
+    },
+    {
+      icon: 'check',
+      title: 'Strict Security Licence Verification & Compliance',
+      tagline: 'Verified Credentials. Qualified Professionals. Security You Can Trust.',
+      body: [
+        'At AusX Security, we uphold rigorous standards when selecting and deploying our security personnel. We believe that professional security begins with properly licensed, qualified, and trustworthy officers.',
+        'Every security officer undergoes a comprehensive verification process to ensure they hold a valid security licence, meet applicable regulatory requirements, and possess the necessary qualifications for their assigned duties.',
+        'Our strict compliance procedures include verifying security licence validity, relevant accreditations, background screening requirements, and ongoing eligibility to perform security duties. We also monitor licence expiry dates and renewal requirements to help ensure our personnel remain compliant with applicable Australian security regulations.',
+        'By maintaining high standards of screening, verification, and accountability, AusX Security is committed to providing clients with dependable, professional, and legally compliant security personnel.',
+      ],
+    },
+  ],
+};

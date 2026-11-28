@@ -1,9 +1,7 @@
 import Link from 'next/link';
 import Icon from '@/components/Icon';
-import { StarField, TrustStrip, StatsBand, CtaBand, UniformShowcase, ServiceCard, ApproachSection } from '@/components/Sections';
-import { site, about, services, sectors, faqs } from '@/site.config';
-
-const WHY_ICONS = ['crowd', 'pin', 'shield', 'check'];
+import { StarField, TrustStrip, StatsBand, CtaBand, UniformShowcase, ServiceCard, ApproachSection, CommitmentsSection } from '@/components/Sections';
+import { site, services, sectors, faqs } from '@/site.config';
 
 export default function HomePage() {
   return (
@@ -108,38 +106,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ========================================================= WHY US */}
-      <section
-        className="section"
-        style={{ background: 'linear-gradient(180deg, transparent, rgba(27,42,102,.16), transparent)' }}
-      >
-        <div className="container">
-          <div className="section-head">
-            <p className="eyebrow" data-reveal>Why AusX</p>
-            <h2 data-reveal style={{ '--reveal-delay': '70ms' }}>
-              Security starts with <span className="grad-text">the people providing it</span>
-            </h2>
-          </div>
-
-          <div className="grid grid-2">
-            {about.sections.map((s, i) => (
-              <div className="diff" key={s.title} data-reveal style={{ '--reveal-delay': `${(i % 2) * 90}ms` }}>
-                <span className="diff__mark"><Icon name={WHY_ICONS[i]} size={18} /></span>
-                <div>
-                  <h3 className="diff__title">{s.title}</h3>
-                  <p className="diff__body">{s.body[0]}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="text-center mt-32" data-reveal>
-            <Link href="/about/" className="btn btn--ghost">
-              More about us <span className="btn-arrow" aria-hidden="true">→</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* ==================================================== COMMITMENTS */}
+      <CommitmentsSection>
+        <Link href="/about/" className="btn btn--ghost">
+          More about us <span className="btn-arrow" aria-hidden="true">→</span>
+        </Link>
+      </CommitmentsSection>
 
       <UniformShowcase />
 
