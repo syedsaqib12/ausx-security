@@ -18,6 +18,10 @@ export const metadata = {
     siteName: site.name,
     title: `${site.name} — ${site.tagline}`,
   },
+  // Kept out of search results while the site still carries placeholder
+  // contact details and a placeholder security licence number.
+  // REMOVE THIS BLOCK once the real details are in (see README).
+  robots: { index: false, follow: false },
   icons: { icon: '/brand/ausx-logo.png' },
 };
 
