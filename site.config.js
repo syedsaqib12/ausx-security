@@ -276,7 +276,7 @@ export const about = {
       ],
     },
     {
-      title: 'One team. One standard.',
+      title: 'Unified team. Uncompromising standards.',
       body: [
         'Whether you need a single security officer, regular mobile patrols, construction site protection or ongoing security coverage for a commercial property, we approach every assignment with the same level of responsibility.',
         'We understand that our clients are trusting us with something important — their people, their property, their business and their peace of mind. That responsibility is not taken lightly.',

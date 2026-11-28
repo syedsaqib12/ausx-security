@@ -19,11 +19,11 @@ export default function HomePage() {
 
         <div className="container hero__inner">
           <div className="hero__copy">
-            <p className="eyebrow" data-reveal>Security services across {site.state}</p>
+            <p className="eyebrow" data-reveal>Australian owned. Victorian led.</p>
 
             <h1 className="hero__title" data-reveal style={{ '--reveal-delay': '90ms' }}>
-              <span>Your protection,</span>
-              <span className="line-2">our command.</span>
+              <span>Victoria’s trusted</span>
+              <span className="line-2">security partner.</span>
             </h1>
 
             <p className="lead hero__lead" data-reveal style={{ '--reveal-delay': '170ms' }}>

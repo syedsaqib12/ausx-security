@@ -73,11 +73,11 @@
   display: flex;
   align-items: center;
   gap: 28px;
-  height: 92px;
+  height: 106px;
   transition: height 0.4s var(--ease-out);
 }
 
-.header.is-stuck .header__inner { height: 74px; }
+.header.is-stuck .header__inner { height: 84px; }
 
 .brand {
   display: flex;
@@ -89,7 +89,7 @@
 
 /* transparent PNG — no blend mode, no panel edge */
 .brand__mark {
-  height: 50px;
+  height: 68px;
   width: auto;
   object-fit: contain;
   transition: height 0.4s var(--ease-out), filter 0.4s var(--ease-out);
@@ -100,7 +100,7 @@
   filter: brightness(1.18) drop-shadow(0 2px 18px rgba(56, 207, 255, 0.55));
 }
 
-.header.is-stuck .brand__mark { height: 40px; }
+.header.is-stuck .brand__mark { height: 52px; }
 
 .brand__slogan {
   font-family: var(--font-display);
@@ -119,7 +119,8 @@
 
 @media (max-width: 560px) {
   .brand__slogan { display: none; }
-  .brand__mark { height: 38px; }
+  .brand__mark { height: 50px; }
+  .header.is-stuck .brand__mark { height: 42px; }
 }
 
 .nav {
@@ -364,6 +365,12 @@
 @media (max-width: 980px) {
   .hero__inner { grid-template-columns: 1fr; gap: 40px; }
   .hero__visual { order: -1; }
+}
+
+/* On a phone the headline has to come first — a visitor should read what we
+   do before they scroll past a 340px product photo. */
+@media (max-width: 700px) {
+  .hero__visual { order: 0; }
 }
 
 .hero__title { margin-bottom: 22px; }
@@ -1764,4 +1771,57 @@
 @media (max-width: 860px) {
   .commits__grid { grid-template-columns: 1fr; gap: 20px; }
   .commit { padding: 26px 22px 22px; }
+}
+
+
+/* ==========================================================================
+   PHONE PASS — everything below is mobile-only polish, layered last so it
+   wins over the component rules above.
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  /* The header bar is sized for the desktop lockup; on a phone that much
+     sticky chrome eats the screen. */
+  .header__inner { height: 78px; }
+  .header.is-stuck .header__inner { height: 68px; }
+
+  /* The long second line ("security partner.") has to fit 327px of content. */
+  h1 { font-size: clamp(2.1rem, 9vw, 2.6rem); }
+  h2 { font-size: clamp(1.65rem, 7vw, 2rem); }
+
+  /* Full-width buttons: easier to hit, and they stop stacking ragged. */
+  .hero__actions .btn,
+  .ctaband__actions .btn,
+  .drawer__foot .btn { width: 100%; justify-content: center; }
+
+  .hero__actions,
+  .ctaband__actions { gap: 10px; }
+
+  /* Section rhythm tightened so the page is not endless on a small screen. */
+  .section { padding-block: 60px; }
+  .section--tight { padding-block: 44px; }
+
+  /* Tap targets. 17px-tall footer links are a miss waiting to happen. */
+  .footer__list { gap: 2px; }
+  .footer__list a,
+  .footer__list--contact a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding-block: 4px;
+  }
+  .footer__legal a { display: inline-block; padding-block: 8px; }
+  .footer__soc { width: 44px; height: 44px; }
+
+  /* The FAQ summary is a button in all but name. */
+  .faq__q { padding-block: 16px; }
+
+  /* "Australian owned. Victorian led." was breaking with one word orphaned
+     on the second line. */
+  .eyebrow { font-size: .7rem; letter-spacing: .16em; gap: 8px; }
+  .eyebrow::before { width: 18px; }
+
+  /* Long copy reads better a touch smaller and tighter on a phone. */
+  .commit__body p,
+  .rstage__text { font-size: .93rem; line-height: 1.7; }
 }
