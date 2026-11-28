@@ -1203,7 +1203,23 @@
   box-shadow: 0 50px 100px -50px rgba(0, 0, 0, 0.95);
 }
 
-.ctaband__lead { margin: 18px auto 30px; }
+/* Two paragraphs now run here, so the spacing is set per paragraph and the
+   gap before the kicker comes from the kicker itself. */
+.ctaband__lead { margin: 18px auto 0; max-width: 72ch; }
+
+/* The call to action proper, set apart from the explanatory copy. */
+.ctaband__kicker {
+  max-width: 68ch;
+  margin: 26px auto 30px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  background: rgba(56, 207, 255, .07);
+  border: 1px solid rgba(56, 207, 255, .20);
+  font-family: var(--font-display);
+  font-size: clamp(.95rem, .9rem + .2vw, 1.05rem);
+  line-height: 1.6;
+  color: var(--chrome-hi);
+}
 
 .ctaband__actions {
   display: flex;

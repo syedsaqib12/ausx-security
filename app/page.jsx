@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Icon from '@/components/Icon';
-import { StarField, TrustStrip, StatsBand, CtaBand, UniformShowcase, ServiceCard, ApproachSection, CommitmentsSection } from '@/components/Sections';
+import { StarField, TrustStrip, StatsBand, CtaBand, ServiceCard, ApproachSection, CommitmentsSection } from '@/components/Sections';
 import { site, services, sectors, faqs } from '@/site.config';
 
 export default function HomePage() {
@@ -112,8 +112,6 @@ export default function HomePage() {
           More about us <span className="btn-arrow" aria-hidden="true">→</span>
         </Link>
       </CommitmentsSection>
-
-      <UniformShowcase />
 
       {/* ======================================================= APPROACH */}
       <ApproachSection />

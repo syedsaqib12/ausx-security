@@ -318,11 +318,22 @@ export function CommitmentsSection({ children }) {
 }
 
 /* ---------------------------------------------------------------- CTA band --- */
+/* The closing block on every page. Two actions, both landing on the enquiry
+   form — a quote and a site inspection — because the competitor sites all
+   stop at a single phone number. */
+const CTA_BODY = [
+  `Every property, business and operation has unique security requirements. At ${site.name}, we take the time to understand your environment, identify potential risks, and recommend practical security solutions tailored to your needs.`,
+  'Whether you require ongoing security coverage, mobile patrols, construction site protection or CCTV solutions, our team is ready to help you take the next step.',
+];
+
+/* `body` takes a string or an array of paragraphs, so a page can pass its own
+   closing copy without inheriting the default second paragraph. */
 export function CtaBand({
-  eyebrow = 'Next step',
-  title = 'Tell us about the site.',
-  body = 'We look at what is happening at the site, where the risks are and what type of security support is required — then arrange security around that, rather than forcing every site into the same model.',
+  eyebrow = "Let's discuss your security needs",
+  title = 'Better protection starts with understanding your site.',
+  body = CTA_BODY,
 }) {
+  const paras = Array.isArray(body) ? body : [body];
   return (
     <section className="section ctaband">
       <div className="ctaband__bg" aria-hidden="true">
@@ -333,15 +344,24 @@ export function CtaBand({
         <div className="ctaband__inner" data-reveal="scale">
           <p className="eyebrow">{eyebrow}</p>
           <h2>{title}</h2>
-          <p className="lead ctaband__lead">{body}</p>
+          {paras.map((p) => (
+            <p className="lead ctaband__lead" key={p.slice(0, 28)}>{p}</p>
+          ))}
+
+          <p className="ctaband__kicker">
+            Get started with a free, no-obligation security quote — or book a
+            complimentary site inspection to discuss your requirements with our team.
+          </p>
+
           <div className="ctaband__actions">
-            <Link href="/contact/" className="btn btn--primary">
-              Request a quote <span className="btn-arrow" aria-hidden="true">→</span>
+            <Link href="/contact/#enquiry" className="btn btn--primary">
+              Get a free quote <span className="btn-arrow" aria-hidden="true">→</span>
             </Link>
-            <a href={site.phoneHref} className="btn btn--ghost">
-              <Icon name="phone" size={16} /> {site.phone}
-            </a>
+            <Link href="/contact/#enquiry" className="btn btn--ghost">
+              Book a free site inspection
+            </Link>
           </div>
+
           <p className="ctaband__note">
             <Icon name="clock" size={14} /> {site.hours}.
           </p>

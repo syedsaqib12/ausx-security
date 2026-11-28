@@ -53,7 +53,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="form" onSubmit={handleSubmit}>
+    <form className="form" id="enquiry" onSubmit={handleSubmit}>
       <div className="form__row">
         <div className="field">
           <label htmlFor="name">Your name</label>
