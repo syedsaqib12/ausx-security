@@ -1774,6 +1774,10 @@
 }
 
 
+/* The "Book a free site inspection" / "Get a free quote" buttons jump to
+   #enquiry, and the sticky header would otherwise sit over the first field. */
+#enquiry { scroll-margin-top: 124px; }
+
 /* ==========================================================================
    PHONE PASS — everything below is mobile-only polish, layered last so it
    wins over the component rules above.
@@ -1812,6 +1816,9 @@
   }
   .footer__legal a { display: inline-block; padding-block: 8px; }
   .footer__soc { width: 44px; height: 44px; }
+
+  /* The header is shorter on a phone, so the anchor offset shrinks with it. */
+  #enquiry { scroll-margin-top: 92px; }
 
   /* The FAQ summary is a button in all but name. */
   .faq__q { padding-block: 16px; }
