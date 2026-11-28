@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Icon from '@/components/Icon';
-import { StarField, TrustStrip, StatsBand, CtaBand, UniformShowcase, ServiceCard } from '@/components/Sections';
-import { site, about, services, sectors, process, faqs } from '@/site.config';
+import { StarField, TrustStrip, StatsBand, CtaBand, UniformShowcase, ServiceCard, ApproachSection } from '@/components/Sections';
+import { site, about, services, sectors, faqs } from '@/site.config';
 
 const WHY_ICONS = ['crowd', 'pin', 'shield', 'check'];
 
@@ -143,25 +143,12 @@ export default function HomePage() {
 
       <UniformShowcase />
 
-      {/* ======================================================== PROCESS */}
-      <section className="section process">
-        <div className="container">
-          <div className="section-head section-head--center">
-            <p className="eyebrow" data-reveal>How we work</p>
-            <h2 data-reveal style={{ '--reveal-delay': '70ms' }}>Four steps, no guesswork</h2>
-          </div>
-
-          <div className="process__list" data-reveal="scale">
-            {process.map((p) => (
-              <div className="pstep" key={p.step}>
-                <div className="pstep__num">{p.step}</div>
-                <h3 className="pstep__title">{p.title}</h3>
-                <p className="pstep__body">{p.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* ======================================================= APPROACH */}
+      <ApproachSection compact>
+        <Link href="/about/" className="btn btn--ghost">
+          Read our full approach <span className="btn-arrow" aria-hidden="true">→</span>
+        </Link>
+      </ApproachSection>
 
       {/* ========================================================= SECTORS */}
       <section className="section">

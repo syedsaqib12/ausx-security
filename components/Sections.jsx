@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { site, highlights, capabilities } from '@/site.config';
+import { site, highlights, capabilities, approach } from '@/site.config';
 import Icon from './Icon';
 import ServiceArt from './ServiceArt';
 
@@ -204,6 +204,62 @@ export function UniformShowcase({
             </figure>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+/* ----------------------------------------------------------- approach ----- */
+/* Five stages on a vertical rail. `compact` shows only the opening paragraph
+   of each stage, for the home page; the About page runs the full text. */
+export function ApproachSection({ compact = false, children }) {
+  return (
+    <section className="section approach">
+      <div className="approach__bg" aria-hidden="true">
+        <div className="glow-orb" style={{ width: 460, height: 460, background: 'rgba(18,115,230,.18)', top: '10%', left: '-160px' }} />
+      </div>
+
+      <div className="container">
+        <div className="section-head section-head--center">
+          <p className="eyebrow" data-reveal>{approach.eyebrow}</p>
+          <h2 data-reveal style={{ '--reveal-delay': '70ms' }}>
+            A structured approach.{' '}
+            <span className="grad-text">Protection built around you.</span>
+          </h2>
+          {approach.intro.map((p, i) => (
+            <p
+              className="lead approach__intro"
+              key={p.slice(0, 24)}
+              data-reveal
+              style={{ '--reveal-delay': `${140 + i * 70}ms` }}
+            >
+              {p}
+            </p>
+          ))}
+        </div>
+
+        <ol className="rail">
+          {approach.stages.map((s, i) => (
+            <li className="rstage" key={s.step} data-reveal style={{ '--reveal-delay': `${(i % 3) * 80}ms` }}>
+              <div className="rstage__rail" aria-hidden="true">
+                <span className="rstage__dot">
+                  <Icon name={s.icon} size={17} />
+                </span>
+                <span className="rstage__line" />
+              </div>
+
+              <div className="rstage__body">
+                <span className="rstage__step">Stage {s.step}</span>
+                <h3 className="rstage__title">{s.title}</h3>
+                {(compact ? s.body.slice(0, 1) : s.body).map((p) => (
+                  <p className="rstage__text" key={p.slice(0, 24)}>{p}</p>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        {children && <div className="text-center mt-48" data-reveal>{children}</div>}
       </div>
     </section>
   );

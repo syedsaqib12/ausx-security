@@ -1,6 +1,6 @@
 import Icon from '@/components/Icon';
-import { PageHero, StatsBand, CtaBand, UniformShowcase } from '@/components/Sections';
-import { site, about, licences, process } from '@/site.config';
+import { PageHero, StatsBand, CtaBand, UniformShowcase, ApproachSection } from '@/components/Sections';
+import { site, about, licences } from '@/site.config';
 
 export const metadata = {
   title: 'About',
@@ -76,26 +76,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* --------------------------------------------------- how we work --- */}
-      <section className="section process">
-        <div className="container">
-          <div className="section-head section-head--center">
-            <p className="eyebrow" data-reveal>How we work</p>
-            <h2 data-reveal style={{ '--reveal-delay': '70ms' }}>
-              Arranged around your site, <span className="grad-text">not around a template</span>
-            </h2>
-          </div>
-          <div className="process__list" data-reveal="scale">
-            {process.map((p) => (
-              <div className="pstep" key={p.step}>
-                <div className="pstep__num">{p.step}</div>
-                <h3 className="pstep__title">{p.title}</h3>
-                <p className="pstep__body">{p.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* --------------------------------------------------- our approach --- */}
+      <div style={{ background: 'linear-gradient(180deg, transparent, rgba(27,42,102,.16), transparent)' }}>
+        <ApproachSection />
+      </div>
 
       {/* ------------------------------------------- one team, one standard */}
       <section className="section section--tight">

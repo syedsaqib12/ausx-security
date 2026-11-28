@@ -188,29 +188,66 @@ export const sectors = [
   { title: 'Workplaces & Facilities', body: 'Entrances and facilities that require continuous attention through the day or night.' },
 ];
 
-// How a job starts, written from the supplied copy.
-export const process = [
-  {
-    step: '01',
-    title: 'Look at the site',
-    body: 'We look at what is happening at the site, where the risks are and what type of security support is required.',
-  },
-  {
-    step: '02',
-    title: 'Arrange it around you',
-    body: 'Services are arranged around the needs of the client, rather than forcing every site into the same model.',
-  },
-  {
-    step: '03',
-    title: 'Put the right people in place',
-    body: 'The right people in the right place, with clear responsibilities and a straightforward approach.',
-  },
-  {
-    step: '04',
-    title: 'Keep it clear',
-    body: 'We keep communication clear, expectations clear and our approach straightforward.',
-  },
-];
+// Our approach — the five-stage process, as supplied by the client.
+export const approach = {
+  eyebrow: 'Our approach to security',
+  title: 'A structured approach. Protection built around you.',
+  intro: [
+    'At AusX Security, effective protection begins with understanding what matters most to our clients. We go beyond simply deploying security personnel, taking a considered approach to risk management, operational planning, and ongoing service delivery.',
+    'Our five-stage process is designed to provide clarity, accountability, and security solutions that align with your environment, operations, and expectations.',
+  ],
+  stages: [
+    {
+      step: '01',
+      title: 'Consultation & Site Assessment',
+      icon: 'pin',
+      body: [
+        'Every successful security arrangement begins with a thorough understanding of the site. We work closely with our clients to assess their operational requirements, identify potential vulnerabilities, and evaluate factors such as access points, site activity, and operating hours.',
+        'This allows us to establish a clear understanding of the risks involved and the level of protection required.',
+      ],
+    },
+    {
+      step: '02',
+      title: 'Security Strategy & Planning',
+      icon: 'shield',
+      body: [
+        'Using the findings from our initial assessment, we develop a tailored security strategy that balances operational requirements, identified risks, and budget considerations.',
+        'Whether your site requires static guarding, mobile patrols, CCTV solutions, or a combination of services, we outline a practical security plan with clearly defined responsibilities, coverage, and service expectations.',
+      ],
+    },
+    {
+      step: '03',
+      title: 'Deployment & Site Integration',
+      icon: 'crowd',
+      body: [
+        'A successful security operation depends on effective preparation and a smooth transition.',
+        'We allocate appropriately licensed and qualified security personnel based on the specific requirements of your site. Our deployment process includes site-specific inductions, operational briefings, and familiarisation with relevant procedures, ensuring officers understand their responsibilities from the outset.',
+        'Our focus is on establishing a reliable security presence with minimal disruption to your daily operations.',
+      ],
+    },
+    {
+      step: '04',
+      title: 'Ongoing Operational Oversight',
+      icon: 'clock',
+      body: [
+        'Effective security requires consistent supervision, clear accountability, and proactive management.',
+        'At AusX Security, we focus on maintaining service standards through operational oversight, regular communication, and performance monitoring. Our management approach is designed to ensure security personnel remain attentive, responsive, and aligned with site-specific requirements.',
+        'We work closely with clients to address operational concerns, review security arrangements, and adapt to changing site conditions, supporting consistent and dependable service delivery.',
+      ],
+    },
+    {
+      step: '05',
+      title: 'GPS Tracking & Incident Reporting',
+      icon: 'route',
+      body: [
+        'Transparency and accountability are essential to effective security management.',
+        'AusX Security incorporates GPS-enabled monitoring and structured incident reporting into its operational approach to support visibility, accurate documentation, and accountability across security assignments.',
+        'GPS technology can assist with monitoring mobile patrol movements, verifying site attendance, and maintaining records of patrol activity. Our incident reporting procedures are designed to document security events, observations, and actions taken, providing clients with clear and relevant information.',
+        'By combining technology with effective communication, we aim to improve operational transparency, support timely responses, and provide greater confidence in the security services we deliver.',
+      ],
+    },
+  ],
+};
 
 // Section headings from the supplied About copy.
 export const about = {
