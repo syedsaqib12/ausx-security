@@ -1,0 +1,15 @@
+{
+  "name": "ausx-security",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 4321",
+    "build": "next build",
+    "preview": "npx --yes serve@14.2.4 out -l 4321"
+  },
+  "dependencies": {
+    "next": "15.5.4",
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
+  }
+}

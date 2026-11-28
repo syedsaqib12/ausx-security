@@ -1,0 +1,131 @@
+const PATHS = {
+  shield: (
+    <>
+      <path d="M12 2.5 4.5 5.8v5.6c0 4.7 3.2 8.2 7.5 10.1 4.3-1.9 7.5-5.4 7.5-10.1V5.8Z" />
+      <path d="m9 12 2.2 2.2L15.4 10" />
+    </>
+  ),
+  route: (
+    <>
+      <circle cx="6" cy="6" r="2.4" />
+      <circle cx="18" cy="18" r="2.4" />
+      <path d="M8.4 6h5.1a3.6 3.6 0 0 1 0 7.2h-3a3.6 3.6 0 0 0 0 7.2h5.1" />
+    </>
+  ),
+  bell: (
+    <>
+      <path d="M18 9a6 6 0 1 0-12 0c0 5-2 6.5-2 6.5h16S18 14 18 9Z" />
+      <path d="M13.7 20a2 2 0 0 1-3.4 0" />
+    </>
+  ),
+  crowd: (
+    <>
+      <circle cx="9" cy="8" r="2.8" />
+      <path d="M3.5 20a5.5 5.5 0 0 1 11 0" />
+      <circle cx="17" cy="9.5" r="2.2" />
+      <path d="M16 15.2a4.6 4.6 0 0 1 4.6 4.8" />
+    </>
+  ),
+  cctv: (
+    <>
+      <path d="M3.6 8.4 17 4.8l1.6 5.8L5.2 14.2Z" />
+      <path d="M7 14.8V18a3 3 0 0 0 3 3h1" />
+      <path d="M18.8 10.8 21.5 10" />
+    </>
+  ),
+  concierge: (
+    <>
+      <circle cx="12" cy="6.2" r="2.6" />
+      <path d="M4 20a8 8 0 0 1 16 0Z" />
+      <path d="M2.5 20h19" />
+    </>
+  ),
+  phone: (
+    <>
+      <path d="M6.2 3.5h3.1l1.6 4-2 1.3a12 12 0 0 0 6.3 6.3l1.3-2 4 1.6v3.1a1.8 1.8 0 0 1-2 1.8C11.2 19.9 4.1 12.8 3.4 5.5a1.8 1.8 0 0 1 1.8-2Z" />
+    </>
+  ),
+  mail: (
+    <>
+      <rect x="2.8" y="5" width="18.4" height="14" rx="2.2" />
+      <path d="m3.4 6.6 8.6 6 8.6-6" />
+    </>
+  ),
+  pin: (
+    <>
+      <path d="M12 21.5s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z" />
+      <circle cx="12" cy="10.4" r="2.6" />
+    </>
+  ),
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5.3l3.4 2" />
+    </>
+  ),
+  hardhat: (
+    <>
+      <path d="M3.2 17.2h17.6" />
+      <path d="M5.4 17.2v-3.4a6.6 6.6 0 0 1 13.2 0v3.4" />
+      <path d="M9.8 7.8V4.6h4.4v3.2" />
+    </>
+  ),
+  cart: (
+    <>
+      <path d="M2.6 3.6h2.6l2.3 10.6h9.6l2.3-7.8H6.2" />
+      <circle cx="9.4" cy="19" r="1.5" />
+      <circle cx="16.8" cy="19" r="1.5" />
+    </>
+  ),
+  store: (
+    <>
+      <path d="M3.6 9.4V20h16.8V9.4" />
+      <path d="M2.6 9.4 4.4 4.2h15.2l1.8 5.2a3 3 0 0 1-5.6 1.4 3 3 0 0 1-5.6 0 3 3 0 0 1-5.6-1.4Z" />
+      <path d="M9.8 20v-5.2h4.4V20" />
+    </>
+  ),
+  building: (
+    <>
+      <path d="M4.6 20.4V4.8a1.2 1.2 0 0 1 1.2-1.2h8.4a1.2 1.2 0 0 1 1.2 1.2v15.6" />
+      <path d="M15.4 10.2h2.8a1.2 1.2 0 0 1 1.2 1.2v9" />
+      <path d="M3 20.4h18" />
+      <path d="M8 7.6h4M8 11.4h4M8 15.2h4" />
+    </>
+  ),
+  event: (
+    <>
+      <rect x="3" y="5.2" width="18" height="15.2" rx="2.2" />
+      <path d="M3 10h18" />
+      <path d="M8 3.2v4M16 3.2v4" />
+      <path d="M8.6 14.2h3.4" />
+    </>
+  ),
+  check: <path d="m4.5 12.6 4.8 4.8L19.5 7.2" />,
+  arrow: <path d="M4 12h15m-6-6.5L19.5 12 13 18.5" />,
+  star: (
+    <path d="m12 3.2 2.5 5.6 6.1.6-4.6 4.1 1.3 6-5.3-3.1-5.3 3.1 1.3-6L3.4 9.4l6.1-.6Z" />
+  ),
+  plus: <path d="M12 5v14M5 12h14" />,
+};
+
+export default function Icon({ name, size = 22, stroke = 1.6, className = '' }) {
+  const d = PATHS[name];
+  if (!d) return null;
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={stroke}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {d}
+    </svg>
+  );
+}

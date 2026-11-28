@@ -1,0 +1,277 @@
+// ---------------------------------------------------------------------------
+// AusX Security — single source of truth for brand + content.
+//
+// Body copy below is the client's own supplied text. Contact details and
+// licence numbers are still PLACEHOLDERS and are marked as such.
+// ---------------------------------------------------------------------------
+
+export const site = {
+  name: 'AusX Security',
+  shortName: 'AusX',
+  tagline: 'Your Protection, Our Command',
+  domain: 'ausxsecurity.com.au', // PLACEHOLDER — confirm
+  state: 'Victoria',
+  // PLACEHOLDER contact details — replace with the real ones before launch.
+  phone: '1300 000 000',
+  phoneHref: 'tel:1300000000',
+  email: 'enquiries@ausxsecurity.com.au',
+  address: '000 Example Street, Melbourne VIC 3000',
+  abn: 'ABN 00 000 000 000', // PLACEHOLDER
+  hours: 'Security arranged for day, night and after hours',
+  social: {
+    linkedin: '#',
+    facebook: '#',
+    instagram: '#',
+  },
+};
+
+// Acknowledgement of Country shown at the foot of every page.
+// PLACEHOLDER: `nations` must name the Traditional Custodians of the land AusX
+// actually works on. Leave it null and a generic wording is used instead.
+export const acknowledgement = {
+  nations: null, // e.g. 'the Wurundjeri Woi-wurrung and Bunurong Peoples'
+};
+
+export const nav = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Services', href: '/services/' },
+  { label: 'Sectors', href: '/sectors/' },
+  { label: 'Contact', href: '/contact/' },
+];
+
+// PLACEHOLDER licence number. AusX operates across Victoria, so this is the
+// one that matters — verify it with the regulator before publishing.
+export const licences = [
+  { state: 'VIC', number: '000-000-00S' },
+];
+
+// Capability statements drawn from the supplied copy — NOT accreditation
+// claims. Add real memberships (ASIAL, ISO, insurances) only once confirmed.
+export const capabilities = [
+  'Across Victoria',
+  'Static security officers',
+  'Mobile patrols',
+  'CCTV installation',
+  'Construction site security',
+  'Crowd control & events',
+];
+
+// Non-numeric highlights, taken from the supplied copy.
+export const highlights = [
+  {
+    label: 'Across Victoria',
+    body: 'Businesses, properties, construction sites, retail, shopping centres, buildings and events.',
+  },
+  {
+    label: 'Day, night and after hours',
+    body: 'A static officer through the shift, or patrols that check a site once the workforce has gone.',
+  },
+  {
+    label: 'Built around the site',
+    body: 'We look at how a site operates and where the risks are, instead of forcing one model onto it.',
+  },
+  {
+    label: 'People who represent you',
+    body: 'Professional, presentable, alert and respectful — often the first person a visitor meets.',
+  },
+];
+
+export const services = [
+  {
+    slug: 'static-security',
+    title: 'Static Security',
+    short: 'An officer on the ground, through the day or the night.',
+    body: 'Some locations need someone there, on the ground, throughout the day or night. Our static security officers provide an on-site presence for businesses, properties, entrances, facilities and other locations that require continuous attention. Depending on the assignment, an officer may monitor people entering and leaving, check authorised access, watch activity around the property, assist with site procedures and deal with security concerns as they arise.',
+    points: ['Entry and exit monitoring', 'Authorised access checks', 'Assistance with site procedures'],
+    icon: 'shield',
+  },
+  {
+    slug: 'mobile-patrol',
+    title: 'Mobile Patrol',
+    short: 'Scheduled checks on a site that does not need a full shift.',
+    body: 'A property does not always need a guard standing there for an entire shift. Mobile patrols provide another way to keep an eye on a site at selected times. Our patrol officers visit nominated locations and carry out checks based on the agreed requirements. This can be useful for construction sites, commercial premises, warehouses, vacant properties and businesses that need attention after hours.',
+    points: ['Checks at agreed times', 'Nominated locations', 'After-hours attention'],
+    icon: 'route',
+  },
+  {
+    slug: 'cctv-installation',
+    title: 'CCTV Installation',
+    short: 'Cameras positioned around the layout and purpose of the site.',
+    body: 'Knowing what is happening around a property can be just as important as having someone physically present. Our CCTV installation service is designed around the layout and purpose of the site. We can help position cameras in areas where visibility is important and set up a system that supports day-to-day monitoring and security requirements. CCTV can also provide recorded footage that may be useful when reviewing an incident.',
+    points: ['Camera placement for visibility', 'Systems set up for daily monitoring', 'Recorded footage for incident review'],
+    icon: 'cctv',
+  },
+  {
+    slug: 'construction-site-security',
+    title: 'Construction Site Security',
+    short: 'Control of the site once the workforce has gone home.',
+    body: 'An unfinished building site can contain valuable equipment, materials, machinery and tools, while often having fewer people around outside working hours. Our construction security solutions are designed to help control who enters the site and keep attention on the property when the workforce has gone home. Depending on the project, security may include on-site officers, patrols, entry monitoring and other arrangements suited to the site.',
+    points: ['Control over who enters', 'On-site officers or patrols', 'Entry monitoring'],
+    icon: 'hardhat',
+  },
+  {
+    slug: 'concierge-security',
+    title: 'Concierge Security',
+    short: 'Security and front-of-house working together.',
+    body: 'Security can be professional without feeling unwelcoming. Our concierge security service is suited to locations where security duties and front-of-house responsibilities need to work together. Officers can welcome visitors, manage entry, assist with enquiries, monitor the reception area and carry out security-related duties while maintaining the standard of presentation expected by the property or business.',
+    points: ['Visitor welcome and entry', 'Reception area monitoring', 'Presentation standards maintained'],
+    icon: 'concierge',
+  },
+  {
+    slug: 'shopping-centre-security',
+    title: 'Shopping Centre Security',
+    short: 'Cover for a property that goes from quiet to very busy.',
+    body: 'A shopping centre can change from quiet to extremely busy within a short period of time. Customers, workers, deliveries and visitors are constantly moving through different areas of the property. Our shopping centre security teams can support centre operations through regular observation, entry management, patrols, incident handling, assistance to visitors and other duties agreed with the centre management team.',
+    points: ['Regular observation and patrols', 'Entry management', 'Assistance to visitors'],
+    icon: 'cart',
+  },
+  {
+    slug: 'retail-security',
+    title: 'Retail Security',
+    short: 'Protecting stock, staff and the shopping experience at once.',
+    body: 'Retail businesses need to look after their products, employees and customers while continuing to provide a positive shopping experience. Our retail security officers work within the environment of the store and carry out duties according to the needs of the business. Their role may include watching activity within the premises, helping manage security concerns, monitoring entrances and exits and responding appropriately when an issue occurs.',
+    points: ['Activity watch within the premises', 'Entrance and exit monitoring', 'Appropriate incident response'],
+    icon: 'store',
+  },
+  {
+    slug: 'crowd-control',
+    title: 'Crowd Control',
+    short: 'Managing movement when a lot of people gather at once.',
+    body: 'When a large number of people gather in one place, movement needs to be managed carefully. Our crowd control personnel can assist venues and event organisers with entry points, queues, restricted areas, pedestrian movement and general site control. The aim is to help keep the environment organised while allowing staff and visitors to move through the venue safely.',
+    points: ['Entry points and queues', 'Restricted areas', 'Pedestrian movement'],
+    icon: 'crowd',
+  },
+  {
+    slug: 'building-security',
+    title: 'Building Security',
+    short: 'Cover shaped around the building’s routine and hours.',
+    body: 'Buildings can have different security requirements depending on who uses them, how they operate and when they are occupied. Our building security services can support commercial, residential and other properties with duties such as reception security, visitor checks, entry management, patrols, monitoring and incident response. The security arrangement can be adjusted around the building’s daily routine and operating hours.',
+    points: ['Reception security and visitor checks', 'Entry management and patrols', 'Adjusted to operating hours'],
+    icon: 'building',
+  },
+  {
+    slug: 'event-security',
+    title: 'Event Security',
+    short: 'Planned before the first person walks through the entrance.',
+    body: 'An event can involve hundreds or thousands of people arriving, moving around and leaving within a limited period. Good planning is important before the first person walks through the entrance. Our event security teams can assist with entry points, crowd movement, restricted areas, venue monitoring and situations that require security attention. We work alongside organisers and venue staff to keep security responsibilities clear throughout the event.',
+    points: ['Entry points and crowd movement', 'Venue monitoring', 'Clear responsibilities with organisers'],
+    icon: 'event',
+  },
+  {
+    slug: 'security-response',
+    title: 'Security Response',
+    short: 'A physical check when something triggers concern.',
+    body: 'When something triggers concern at a property, a quick and appropriate response can make a difference. Our security response services can be arranged for locations that require a physical check following an alarm, reported issue or other security concern. The response plan can be organised around the property, its operating hours and the type of risk involved.',
+    points: ['Physical check after an alarm', 'Response to reported issues', 'Plan organised around the property'],
+    icon: 'bell',
+  },
+];
+
+export const servicesIntro =
+  'Every site has something different to protect. It may be a workplace, a building, a retail store, a construction project, a shopping centre or a busy event. AusX Security provides security personnel and security solutions to help clients manage those environments with greater control and confidence. We look at the way a site operates, understand what support is required and provide security around that need.';
+
+export const servicesOutro = {
+  title: 'Security built around the job',
+  body: 'You may need one officer at an entrance, a team protecting a construction site, regular patrols across several properties or security personnel managing a busy event. Whatever the requirement, the starting point is understanding the site and the reason security is needed. AusX Security works with clients to put the right people in the right place, with clear responsibilities and a straightforward approach.',
+};
+
+export const sectors = [
+  { title: 'Construction Sites', body: 'Valuable equipment, materials, machinery and tools, with fewer people around outside working hours.' },
+  { title: 'Retail', body: 'Looking after products, employees and customers while keeping the shopping experience positive.' },
+  { title: 'Shopping Centres', body: 'A property that can change from quiet to extremely busy within a short period of time.' },
+  { title: 'Commercial Buildings', body: 'Reception security, visitor checks, entry management, patrols, monitoring and incident response.' },
+  { title: 'Residential Buildings', body: 'Security arranged around who uses the building, how it operates and when it is occupied.' },
+  { title: 'Warehouses & Industrial', body: 'Premises that need attention after hours, checked on an agreed patrol schedule.' },
+  { title: 'Vacant Properties', body: 'Sites with nobody on them, kept under regular observation between visits.' },
+  { title: 'Events & Venues', body: 'Hundreds or thousands of people arriving, moving around and leaving within a limited period.' },
+  { title: 'Workplaces & Facilities', body: 'Entrances and facilities that require continuous attention through the day or night.' },
+];
+
+// How a job starts, written from the supplied copy.
+export const process = [
+  {
+    step: '01',
+    title: 'Look at the site',
+    body: 'We look at what is happening at the site, where the risks are and what type of security support is required.',
+  },
+  {
+    step: '02',
+    title: 'Arrange it around you',
+    body: 'Services are arranged around the needs of the client, rather than forcing every site into the same model.',
+  },
+  {
+    step: '03',
+    title: 'Put the right people in place',
+    body: 'The right people in the right place, with clear responsibilities and a straightforward approach.',
+  },
+  {
+    step: '04',
+    title: 'Keep it clear',
+    body: 'We keep communication clear, expectations clear and our approach straightforward.',
+  },
+];
+
+// Section headings from the supplied About copy.
+export const about = {
+  intro:
+    'AusX Security provides security solutions for businesses, properties, construction sites, retail spaces, shopping centres, buildings and events across Victoria. We are focused on one thing — providing security that is professional, practical and suited to the environment we are protecting. From a security officer at the front entrance to a patrol team checking a site after hours, our people are there to provide a visible presence, stay alert and respond when needed.',
+  sections: [
+    {
+      title: 'The right people. The right approach.',
+      body: [
+        'Security starts with the people providing it. Our team is expected to be professional, presentable, alert and respectful while carrying out their duties.',
+        'We understand that our officers are often the first point of contact for visitors, customers, employees and contractors. The way they communicate and handle situations matters. That is why we focus on people who can remain calm under pressure, follow instructions and represent our clients professionally.',
+      ],
+    },
+    {
+      title: 'Security that fits the site.',
+      body: [
+        'Every property has different requirements. A construction site may need protection from unauthorised access and after-hours activity. A shopping centre may need a strong visible presence and support with customer safety. A commercial building may require access control, monitoring and regular patrols.',
+        'We look at what is happening at the site, where the risks are and what type of security support is required. Our services can then be arranged around the needs of the client rather than forcing every site into the same model.',
+      ],
+    },
+    {
+      title: 'Visible when it matters.',
+      body: [
+        'A professional security presence can make a real difference. It can help control access, discourage unwanted activity, support staff and visitors, identify issues early and provide assistance when something goes wrong.',
+        'Our officers remain aware of their surroundings and follow the procedures set for each site. We aim to provide security that is firm when necessary, approachable when appropriate and professional at all times.',
+      ],
+    },
+    {
+      title: 'One team. One standard.',
+      body: [
+        'Whether you need a single security officer, regular mobile patrols, construction site protection or ongoing security coverage for a commercial property, we approach every assignment with the same level of responsibility.',
+        'We understand that our clients are trusting us with something important — their people, their property, their business and their peace of mind. That responsibility is not taken lightly.',
+      ],
+    },
+  ],
+  closing: {
+    title: 'Ready when you are.',
+    body: 'AusX Security is built for businesses and organisations that want a security company they can work with confidently. We keep communication clear, expectations clear and our approach straightforward. Our job is to take security seriously so our clients can focus on what they do best.',
+  },
+};
+
+// Answered strictly from the supplied copy — nothing claimed beyond it.
+export const faqs = [
+  {
+    q: 'What areas do you cover?',
+    a: 'AusX Security provides security solutions for businesses, properties, construction sites, retail spaces, shopping centres, buildings and events across Victoria.',
+  },
+  {
+    q: 'Do I need an officer on site, or will patrols do?',
+    a: 'It depends on the site. Some locations need someone there on the ground throughout the day or night. Others do not need a guard standing there for an entire shift, and mobile patrols at selected times are enough. We look at how the site operates and recommend what actually suits it.',
+  },
+  {
+    q: 'How do you decide what a site needs?',
+    a: 'We look at what is happening at the site, where the risks are and what type of security support is required. Services are then arranged around the needs of the client, rather than forcing every site into the same model.',
+  },
+  {
+    q: 'Can you cover a site after hours?',
+    a: 'Yes. Mobile patrols are useful for construction sites, commercial premises, warehouses, vacant properties and businesses that need attention after hours, and security response can be arranged for locations that require a physical check following an alarm or reported issue.',
+  },
+  {
+    q: 'Do you only provide security personnel?',
+    a: 'No. Alongside security officers, patrols and crowd control, we provide CCTV installation designed around the layout and purpose of the site, including systems that support day-to-day monitoring and recorded footage for reviewing an incident.',
+  },
+];

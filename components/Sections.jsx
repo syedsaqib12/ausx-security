@@ -1,0 +1,244 @@
+import Link from 'next/link';
+import { site, highlights, capabilities } from '@/site.config';
+import Icon from './Icon';
+import ServiceArt from './ServiceArt';
+
+/* ------------------------------------------------------------ service card --- */
+/* One card, shared by the home page and the services page. */
+export function ServiceCard({ service, href, delay = 0, showPoints = true, as = 'article' }) {
+  const Tag = as;
+  const inner = (
+    <>
+      <div className="svc__art">
+        <span className="svc__artclip">
+          <ServiceArt slug={service.slug} className="svc__artsvg" />
+          <span className="svc__artfade" aria-hidden="true" />
+        </span>
+        <span className="svc__icon"><Icon name={service.icon} size={22} /></span>
+      </div>
+
+      <div className="svc__body">
+        <h3 className="svc__title">{service.title}</h3>
+        <p className="svc__short">{service.short}</p>
+        {showPoints && (
+          <ul className="svc__points">
+            {service.points.map((p) => (
+              <li key={p}><Icon name="check" size={14} /> {p}</li>
+            ))}
+          </ul>
+        )}
+        <div className="svc__foot">
+          <span className="tlink">
+            Read more <span className="btn-arrow" aria-hidden="true">→</span>
+          </span>
+        </div>
+      </div>
+    </>
+  );
+
+  const style = { '--reveal-delay': `${delay}ms` };
+
+  if (Tag === 'a') {
+    return (
+      <a className="svc" href={href} data-reveal style={style}>{inner}</a>
+    );
+  }
+
+  return (
+    <Link className="svc" href={href} data-reveal style={style}>{inner}</Link>
+  );
+}
+
+/* -------------------------------------------------- Southern Cross field --- */
+/* Five stars, taken from the constellation in the logo. */
+const CROSS = [
+  { x: 72, y: 14, s: 7 },
+  { x: 84, y: 30, s: 5 },
+  { x: 66, y: 42, s: 8 },
+  { x: 78, y: 58, s: 4 },
+  { x: 88, y: 48, s: 3 },
+];
+
+export function StarField({ className = '' }) {
+  return (
+    <div className={`starfield ${className}`} aria-hidden="true">
+      {CROSS.map((s, i) => (
+        <span
+          key={i}
+          className="starfield__star"
+          style={{
+            left: `${s.x}%`,
+            top: `${s.y}%`,
+            width: s.s,
+            height: s.s,
+            animationDelay: `${i * 0.45}s`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------- page hero --- */
+export function PageHero({ eyebrow, title, lead, children }) {
+  return (
+    <section className="pagehero">
+      <div className="pagehero__bg" aria-hidden="true">
+        <div className="glow-orb" style={{ width: 520, height: 520, background: 'rgba(18,115,230,.30)', top: '-180px', left: '-120px' }} />
+        <div className="glow-orb" style={{ width: 460, height: 460, background: 'rgba(56,207,255,.20)', top: '-120px', right: '-100px' }} />
+        <div className="grid-overlay" />
+      </div>
+      <StarField className="starfield--hero" />
+
+      <div className="container pagehero__inner">
+        <p className="eyebrow" data-reveal>{eyebrow}</p>
+        <h1 data-reveal style={{ '--reveal-delay': '80ms' }}>
+          <span className="grad-text">{title}</span>
+        </h1>
+        {lead && (
+          <p className="lead pagehero__lead" data-reveal style={{ '--reveal-delay': '160ms' }}>
+            {lead}
+          </p>
+        )}
+        {children && (
+          <div className="pagehero__extra" data-reveal style={{ '--reveal-delay': '240ms' }}>
+            {children}
+          </div>
+        )}
+      </div>
+      <div className="pagehero__fade" aria-hidden="true" />
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------ trust strip --- */
+export function TrustStrip() {
+  const items = [...capabilities, ...capabilities];
+  return (
+    <div className="trust">
+      <div className="trust__track">
+        {items.map((a, i) => (
+          <span className="trust__item" key={i}>
+            <Icon name="check" size={15} />
+            {a}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------- highlights band --- */
+/* Non-numeric: every line here comes from the client's own copy. */
+export function StatsBand() {
+  return (
+    <section className="section section--tight stats">
+      <div className="container">
+        <div className="grid grid-4 stats__grid">
+          {highlights.map((h, i) => (
+            <div className="stat" key={h.label} data-reveal style={{ '--reveal-delay': `${i * 90}ms` }}>
+              <span className="stat__rule" aria-hidden="true" />
+              <div className="stat__label">{h.label}</div>
+              <p className="stat__sub">{h.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------- uniform showcase --- */
+
+const UNIFORMS = [
+  {
+    src: '/brand/uniform-vest.webp',
+    alt: 'AusX Security hi-vis vest, front and back, with reflective striping and the "Your protection, our command" back print',
+    title: 'Hi-vis site vest',
+    body: 'Reflective striping and an ID card window, for construction sites and anywhere visibility matters.',
+  },
+  {
+    src: '/brand/uniform-jacket.jpg',
+    alt: 'AusX Security softshell jacket, front and back, with reflective striping',
+    title: 'All-weather jacket',
+    body: 'Hooded and striped front, back and sleeves — for after-hours patrols and outdoor posts.',
+  },
+  {
+    src: '/brand/uniform-polo.jpg',
+    alt: 'AusX Security polo shirt, front and back, with chest and sleeve branding',
+    title: 'Corporate polo',
+    body: 'Branded chest and sleeve, for concierge and front-of-house posts where presentation matters.',
+  },
+];
+
+export function UniformShowcase({
+  eyebrow = 'On site',
+  title = 'Identifiable from across the car park',
+  lead = 'Our team is expected to be professional, presentable, alert and respectful while carrying out their duties. Officers are often the first point of contact for visitors, customers, employees and contractors.',
+}) {
+  return (
+    <section className="section uniforms">
+      <div className="container">
+        <div className="section-head section-head--center">
+          <p className="eyebrow" data-reveal>{eyebrow}</p>
+          <h2 data-reveal style={{ '--reveal-delay': '70ms' }}>{title}</h2>
+          <p className="lead" data-reveal style={{ '--reveal-delay': '140ms' }}>{lead}</p>
+        </div>
+
+        <div className="grid grid-3 uniforms__grid">
+          {UNIFORMS.map((u, i) => (
+            <figure
+              className="uniform"
+              key={u.title}
+              data-reveal
+              style={{ '--reveal-delay': `${i * 100}ms` }}
+            >
+              <div className="uniform__media">
+                <img src={u.src} alt={u.alt} loading="lazy" />
+                <span className="uniform__scan" aria-hidden="true" />
+              </div>
+              <figcaption className="uniform__cap">
+                <h3 className="uniform__title">{u.title}</h3>
+                <p className="uniform__body">{u.body}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------------- CTA band --- */
+export function CtaBand({
+  eyebrow = 'Next step',
+  title = 'Tell us about the site.',
+  body = 'We look at what is happening at the site, where the risks are and what type of security support is required — then arrange security around that, rather than forcing every site into the same model.',
+}) {
+  return (
+    <section className="section ctaband">
+      <div className="ctaband__bg" aria-hidden="true">
+        <span className="ctaband__sweep" />
+        <div className="grid-overlay" />
+      </div>
+      <div className="container">
+        <div className="ctaband__inner" data-reveal="scale">
+          <p className="eyebrow">{eyebrow}</p>
+          <h2>{title}</h2>
+          <p className="lead ctaband__lead">{body}</p>
+          <div className="ctaband__actions">
+            <Link href="/contact/" className="btn btn--primary">
+              Request a quote <span className="btn-arrow" aria-hidden="true">→</span>
+            </Link>
+            <a href={site.phoneHref} className="btn btn--ghost">
+              <Icon name="phone" size={16} /> {site.phone}
+            </a>
+          </div>
+          <p className="ctaband__note">
+            <Icon name="clock" size={14} /> {site.hours}.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
