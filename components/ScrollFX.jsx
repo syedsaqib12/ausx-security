@@ -10,6 +10,10 @@ import { usePathname } from 'next/navigation';
  *   - top reading-progress bar
  *   - condensed header once the page scrolls
  *   - subtle parallax for [data-parallax]
+ *   - stage-by-stage activation of the five-stage rail
+ *   - a pointer-following highlight and tilt on cards (fine pointers only)
+ *   - a magnetic pull on the primary buttons (fine pointers only)
+ *   - a wipe-in reveal for the hero headline
  *
  * New nodes are picked up by a MutationObserver, so client-side route changes
  * animate exactly like a hard page load. (The App Router updates `pathname`
@@ -81,6 +85,16 @@ export default function ScrollFX() {
         .querySelectorAll('[data-count]:not([data-counted])')
         .forEach((el) => countObserver.observe(el));
       parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
+
+      document.querySelectorAll('.rstage:not(.is-live)').forEach((el) => {
+        if (reduce) el.classList.add('is-live');
+        else railObserver.observe(el);
+      });
+
+      /* The headline wipes in on its own, without waiting for a scroll. */
+      document.querySelectorAll('.hero__title:not(.is-lit)').forEach((el) => {
+        el.classList.add('is-lit');
+      });
     };
 
     /* --------------------------------------- progress / header / scroll --- */
@@ -110,6 +124,88 @@ export default function ScrollFX() {
       });
     };
 
+    /* ------------------------------------------------- the stage rail --- */
+    /* Each stage lights up as it reaches the middle of the screen and its
+       connector draws down to the next one, so the five stages read as a
+       sequence rather than as five paragraphs. */
+    const railObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-live');
+            railObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -45% 0px' }
+    );
+
+    /* ------------------------------------------------ pointer effects --- */
+    /* Touch screens have no hover, and a tilt that only fires on tap is worse
+       than none, so everything below is for fine pointers only. */
+    const fine = window.matchMedia('(pointer: fine)').matches && !reduce;
+    const CARD_SELECTOR = '.svc, .commit, .uniform, .diff, .licplate';
+
+    let pointerFrame = 0;
+    let pending = null;
+
+    const applyPointer = () => {
+      pointerFrame = 0;
+      if (!pending) return;
+      const { card, x, y } = pending;
+      pending = null;
+      const r = card.getBoundingClientRect();
+      const px = (x - r.left) / r.width;
+      const py = (y - r.top) / r.height;
+      card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+      card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+      if (card.dataset.tilt !== 'off') {
+        card.style.setProperty('--rx', `${((0.5 - py) * 5).toFixed(2)}deg`);
+        card.style.setProperty('--ry', `${((px - 0.5) * 6).toFixed(2)}deg`);
+      }
+    };
+
+    const onPointerMove = (e) => {
+      const card = e.target.closest?.(CARD_SELECTOR);
+      if (!card) return;
+      card.classList.add('fx-live');
+      pending = { card, x: e.clientX, y: e.clientY };
+      if (!pointerFrame) pointerFrame = requestAnimationFrame(applyPointer);
+    };
+
+    const onPointerOut = (e) => {
+      const card = e.target.closest?.(CARD_SELECTOR);
+      if (!card || card.contains(e.relatedTarget)) return;
+      card.classList.remove('fx-live');
+      card.style.removeProperty('--rx');
+      card.style.removeProperty('--ry');
+    };
+
+    /* --------------------------------------------- magnetic buttons ----- */
+    /* A few pixels of pull towards the cursor. Enough to feel responsive,
+       small enough that the button never runs away from the click. */
+    const PULL = 6;
+    const onBtnMove = (e) => {
+      const btn = e.target.closest?.('.btn--primary');
+      if (!btn) return;
+      const r = btn.getBoundingClientRect();
+      btn.style.setProperty('--pull-x', `${(((e.clientX - r.left) / r.width - 0.5) * PULL * 2).toFixed(1)}px`);
+      btn.style.setProperty('--pull-y', `${(((e.clientY - r.top) / r.height - 0.5) * PULL).toFixed(1)}px`);
+    };
+    const onBtnOut = (e) => {
+      const btn = e.target.closest?.('.btn--primary');
+      if (!btn || btn.contains(e.relatedTarget)) return;
+      btn.style.removeProperty('--pull-x');
+      btn.style.removeProperty('--pull-y');
+    };
+
+    if (fine) {
+      document.addEventListener('pointermove', onPointerMove, { passive: true });
+      document.addEventListener('pointerout', onPointerOut, { passive: true });
+      document.addEventListener('pointermove', onBtnMove, { passive: true });
+      document.addEventListener('pointerout', onBtnOut, { passive: true });
+    }
+
     /* Catch nodes the router adds after this effect has already run. */
     const mo = new MutationObserver(() => {
       scan();
@@ -127,6 +223,14 @@ export default function ScrollFX() {
       mo.disconnect();
       revealObserver?.disconnect();
       countObserver.disconnect();
+      railObserver.disconnect();
+      if (pointerFrame) cancelAnimationFrame(pointerFrame);
+      if (fine) {
+        document.removeEventListener('pointermove', onPointerMove);
+        document.removeEventListener('pointerout', onPointerOut);
+        document.removeEventListener('pointermove', onBtnMove);
+        document.removeEventListener('pointerout', onBtnOut);
+      }
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
