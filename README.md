@@ -75,6 +75,26 @@ properties at the top of `app/globals.css`.
 
 ---
 
+## Deploying
+
+The site deploys to Vercel from this repo's `main` branch — every push to
+`main` triggers a new production deployment.
+
+Two things that will block a Vercel deployment, both hit during setup:
+
+- **A vulnerable Next.js version.** Vercel refuses to deploy a Next.js release
+  with a known CVE. Keep `next` current; the 15.5 line takes security fixes
+  through its backport releases.
+- **A commit author email Vercel cannot match to the GitHub account.** This
+  repo sets its own git identity locally so commits are attributed correctly:
+
+  ```
+  git config user.email "49809570+syedsaqib12@users.noreply.github.com"
+  ```
+
+  That is set per-repo, so it does not affect your other projects. If you clone
+  this repo somewhere else, set it again there.
+
 ## Before launch
 
 Body copy on About and Services is the client's own supplied text. What is still
