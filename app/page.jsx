@@ -144,11 +144,7 @@ export default function HomePage() {
       <UniformShowcase />
 
       {/* ======================================================= APPROACH */}
-      <ApproachSection compact>
-        <Link href="/about/" className="btn btn--ghost">
-          Read our full approach <span className="btn-arrow" aria-hidden="true">→</span>
-        </Link>
-      </ApproachSection>
+      <ApproachSection />
 
       {/* ========================================================= SECTORS */}
       <section className="section">
