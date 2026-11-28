@@ -5,33 +5,33 @@
 
 :root {
   /* Brand */
-  --ink:          #050A1C;
-  --ink-2:        #070E26;
-  --navy:         #0B1640;
-  --navy-2:       #101D52;
-  --uniform:      #1B2A66;
+  --ink:          #0E1A36;
+  --ink-2:        #13233F;
+  --navy:         #1A2B57;
+  --navy-2:       #22366A;
+  --uniform:      #2A3D7D;
   --blue:         #1273E6;
   --blue-bright:  #2E93FF;
   --cyan:         #38CFFF;
   --cyan-soft:    #7FE2FF;
   --chrome:       #C9D6E6;
   --chrome-hi:    #F2F7FD;
-  --silver-dim:   #8FA2BF;
+  --silver-dim:   #A9BAD3;
 
   /* Semantic */
   --bg:           var(--ink);
-  --surface:      rgba(255, 255, 255, 0.035);
-  --surface-2:    rgba(255, 255, 255, 0.06);
-  --line:         rgba(141, 180, 236, 0.16);
+  --surface:      rgba(255, 255, 255, 0.055);
+  --surface-2:    rgba(255, 255, 255, 0.09);
+  --line:         rgba(176, 201, 236, 0.22);
   --line-strong:  rgba(56, 207, 255, 0.42);
   --text:         #E8EFF9;
-  --text-dim:     #A3B4CE;
-  --text-faint:   #7287A6;
+  --text-dim:     #BBC8DD;
+  --text-faint:   #94A6C1;
 
   /* Effects */
   --glow-cyan:    0 0 0 1px rgba(56, 207, 255, 0.35), 0 0 32px rgba(56, 207, 255, 0.22);
   --glow-blue:    0 10px 40px -12px rgba(18, 115, 230, 0.65);
-  --shadow-card:  0 24px 60px -32px rgba(0, 0, 0, 0.9);
+  --shadow-card:  0 24px 60px -32px rgba(6, 14, 34, 0.55);
 
   /* Layout */
   --maxw:         1240px;
@@ -66,6 +66,22 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+
+/* A lifted steel navy with a faint silver cast, so the chrome in the logo and
+   the hairline borders have something to read against — flat near-black
+   swallowed both. It is a fixed, composited layer rather than
+   `background-attachment: fixed`, which repaints the whole page on scroll and
+   is badly janky on a 20,000px page on a phone. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 120% 72% at 50% -12%, rgba(176, 201, 236, .11), transparent 62%),
+    linear-gradient(180deg, #152344 0%, var(--bg) 52%, #0C162F 100%);
 }
 
 img, svg, video { display: block; max-width: 100%; }
@@ -176,7 +192,7 @@ p:last-child { margin-bottom: 0; }
 .panel {
   position: relative;
   background:
-    linear-gradient(160deg, rgba(27, 42, 102, 0.55), rgba(7, 14, 38, 0.72));
+    linear-gradient(160deg, rgba(40, 61, 126, 0.55), rgba(19, 35, 63, 0.72));
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow-card);
