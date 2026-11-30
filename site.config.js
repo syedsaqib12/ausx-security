@@ -176,16 +176,69 @@ export const servicesOutro = {
   body: 'You may need one officer at an entrance, a team protecting a construction site, regular patrols across several properties or security personnel managing a busy event. Whatever the requirement, the starting point is understanding the site and the reason security is needed. AusX Security works with clients to put the right people in the right place, with clear responsibilities and a straightforward approach.',
 };
 
+/* ---------------------------------------------------------------- sectors ---
+   The twelve industries, from the client's own copy. The home page shows the
+   first six; the sectors page shows all twelve. */
+export const sectorsIntro = {
+  title: 'Different environments. Different risks. Tailored protection.',
+  lead:
+    'At AusX Security, we provide security solutions designed around the specific risks and operational requirements of each industry. From construction sites and commercial properties to healthcare facilities and private events, our focus is on protecting people, assets, and business operations.',
+  closing: {
+    title: "Don't see your industry listed?",
+    body:
+      'Every environment has different security requirements. Contact AusX Security to discuss your location, operational needs, and suitable protection options.',
+  },
+};
+
 export const sectors = [
-  { title: 'Construction Sites', body: 'Valuable equipment, materials, machinery and tools, with fewer people around outside working hours.' },
-  { title: 'Retail', body: 'Looking after products, employees and customers while keeping the shopping experience positive.' },
-  { title: 'Shopping Centres', body: 'A property that can change from quiet to extremely busy within a short period of time.' },
-  { title: 'Commercial Buildings', body: 'Reception security, visitor checks, entry management, patrols, monitoring and incident response.' },
-  { title: 'Residential Buildings', body: 'Security arranged around who uses the building, how it operates and when it is occupied.' },
-  { title: 'Warehouses & Industrial', body: 'Premises that need attention after hours, checked on an agreed patrol schedule.' },
-  { title: 'Vacant Properties', body: 'Sites with nobody on them, kept under regular observation between visits.' },
-  { title: 'Events & Venues', body: 'Hundreds or thousands of people arriving, moving around and leaving within a limited period.' },
-  { title: 'Workplaces & Facilities', body: 'Entrances and facilities that require continuous attention through the day or night.' },
+  {
+    title: 'Construction Sites',
+    body: 'Protecting construction sites, machinery, equipment, and materials through site security, access monitoring, mobile patrols, and surveillance solutions.',
+  },
+  {
+    title: 'Retail Stores',
+    body: 'Supporting loss prevention, theft deterrence, incident management, and a safer environment for customers and employees.',
+  },
+  {
+    title: 'Shopping Centres',
+    body: 'Providing security coverage across retail precincts, common areas, entrances, and car parks to support public safety and effective incident response.',
+  },
+  {
+    title: 'Commercial & Corporate Buildings',
+    body: 'Supporting secure business environments through visitor management, entry supervision, building patrols, and front-of-house security.',
+  },
+  {
+    title: 'Residential & Apartment Complexes',
+    body: 'Enhancing security within residential developments through common-area patrols, access monitoring, and visitor management.',
+  },
+  {
+    title: 'Warehouses, Industrial & Logistics Facilities',
+    body: 'Protecting stock, equipment, and operational assets through perimeter security, vehicle access supervision, and scheduled patrols.',
+  },
+  {
+    title: 'Vacant & Unoccupied Properties',
+    body: 'Reducing the risks of trespassing, theft, vandalism, and property damage through security inspections, mobile patrols, and CCTV surveillance.',
+  },
+  {
+    title: 'Public Events & Entertainment Venues',
+    body: 'Supporting safe and organised events through crowd management, entry supervision, incident response, and venue security.',
+  },
+  {
+    title: 'Private Events & Functions',
+    body: 'Providing discreet security for weddings, private celebrations, corporate functions, and exclusive gatherings, including guest access and crowd supervision.',
+  },
+  {
+    title: 'Education & Training Facilities',
+    body: 'Supporting safer learning environments through visitor management, campus patrols, access supervision, and incident response.',
+  },
+  {
+    title: 'Hospitals & Healthcare Facilities',
+    body: 'Supporting the safety of patients, visitors, and healthcare professionals through access supervision, conflict de-escalation, and security incident management.',
+  },
+  {
+    title: 'Hotels & Hospitality Venues',
+    body: 'Providing security solutions for hotels, accommodation facilities, and hospitality venues, with a focus on guest safety, entry supervision, and incident prevention.',
+  },
 ];
 
 // Our approach — the five-stage process, as supplied by the client.

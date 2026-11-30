@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Icon from '@/components/Icon';
 import { StarField, TrustStrip, StatsBand, CtaBand, ServiceCard, ApproachSection, CommitmentsSection } from '@/components/Sections';
-import { site, services, sectors, faqs } from '@/site.config';
+import { site, services, sectors, sectorsIntro, faqs } from '@/site.config';
 
 export default function HomePage() {
   return (
@@ -120,14 +120,13 @@ export default function HomePage() {
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <p className="eyebrow" data-reveal>Sectors we protect</p>
+            <p className="eyebrow" data-reveal>Industries we protect</p>
             <h2 data-reveal style={{ '--reveal-delay': '70ms' }}>
-              Different sites. <span className="grad-text">Different requirements.</span>
+              Different environments. Different risks.{' '}
+              <span className="grad-text">Tailored protection.</span>
             </h2>
             <p className="lead" data-reveal style={{ '--reveal-delay': '140ms' }}>
-              A construction site may need protection from unauthorised access and
-              after-hours activity. A shopping centre may need a strong visible presence.
-              A commercial building may require access control, monitoring and patrols.
+              {sectorsIntro.lead}
             </p>
           </div>
 
@@ -142,7 +141,7 @@ export default function HomePage() {
 
           <div className="text-center mt-32" data-reveal>
             <Link href="/sectors/" className="btn btn--ghost">
-              See all sectors <span className="btn-arrow" aria-hidden="true">→</span>
+              All {sectors.length} industries <span className="btn-arrow" aria-hidden="true">→</span>
             </Link>
           </div>
         </div>

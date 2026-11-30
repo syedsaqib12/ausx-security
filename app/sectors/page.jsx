@@ -1,21 +1,21 @@
 import Link from 'next/link';
 import Icon from '@/components/Icon';
 import { PageHero, StatsBand, CtaBand } from '@/components/Sections';
-import { site, sectors, services } from '@/site.config';
+import { sectors, sectorsIntro, services } from '@/site.config';
 
 export const metadata = {
   title: 'Sectors',
   description:
-    'Construction sites, retail, shopping centres, commercial and residential buildings, warehouses, vacant properties, events and workplaces across Victoria.',
+    'Security for construction sites, retail, shopping centres, commercial and residential buildings, warehouses, vacant properties, events, education, healthcare and hospitality across Victoria.',
 };
 
 export default function SectorsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Sectors"
-        title="Every property has different requirements."
-        lead="A construction site may need protection from unauthorised access and after-hours activity. A shopping centre may need a strong visible presence and support with customer safety. A commercial building may require access control, monitoring and regular patrols."
+        eyebrow="Industries we protect"
+        title={sectorsIntro.title}
+        lead={sectorsIntro.lead}
       >
         <div className="hero__actions">
           <Link href="/contact/" className="btn btn--primary">
@@ -77,8 +77,8 @@ export default function SectorsPage() {
 
       <CtaBand
         eyebrow="Your site"
-        title="Not listed above? Tell us about it anyway."
-        body={`${site.name} works with clients to put the right people in the right place, with clear responsibilities and a straightforward approach.`}
+        title={sectorsIntro.closing.title}
+        body={sectorsIntro.closing.body}
       />
     </>
   );
