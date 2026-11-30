@@ -133,7 +133,10 @@ export default function HomePage() {
           <div className="grid grid-3">
             {sectors.slice(0, 6).map((s, i) => (
               <div className="sector" key={s.title} data-reveal style={{ '--reveal-delay': `${(i % 3) * 80}ms` }}>
-                <h3 className="sector__title"><span className="sector__dot" />{s.title}</h3>
+                <h3 className="sector__title">
+                  <span className="sector__icon"><Icon name={s.icon} size={17} /></span>
+                  {s.title}
+                </h3>
                 <p className="sector__body">{s.body}</p>
               </div>
             ))}

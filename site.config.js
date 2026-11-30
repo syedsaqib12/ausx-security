@@ -193,50 +193,62 @@ export const sectorsIntro = {
 export const sectors = [
   {
     title: 'Construction Sites',
+    icon: 'hardhat',
     body: 'Protecting construction sites, machinery, equipment, and materials through site security, access monitoring, mobile patrols, and surveillance solutions.',
   },
   {
     title: 'Retail Stores',
+    icon: 'cart',
     body: 'Supporting loss prevention, theft deterrence, incident management, and a safer environment for customers and employees.',
   },
   {
     title: 'Shopping Centres',
+    icon: 'store',
     body: 'Providing security coverage across retail precincts, common areas, entrances, and car parks to support public safety and effective incident response.',
   },
   {
     title: 'Commercial & Corporate Buildings',
+    icon: 'building',
     body: 'Supporting secure business environments through visitor management, entry supervision, building patrols, and front-of-house security.',
   },
   {
     title: 'Residential & Apartment Complexes',
+    icon: 'home',
     body: 'Enhancing security within residential developments through common-area patrols, access monitoring, and visitor management.',
   },
   {
     title: 'Warehouses, Industrial & Logistics Facilities',
+    icon: 'warehouse',
     body: 'Protecting stock, equipment, and operational assets through perimeter security, vehicle access supervision, and scheduled patrols.',
   },
   {
     title: 'Vacant & Unoccupied Properties',
+    icon: 'lock',
     body: 'Reducing the risks of trespassing, theft, vandalism, and property damage through security inspections, mobile patrols, and CCTV surveillance.',
   },
   {
     title: 'Public Events & Entertainment Venues',
+    icon: 'crowd',
     body: 'Supporting safe and organised events through crowd management, entry supervision, incident response, and venue security.',
   },
   {
     title: 'Private Events & Functions',
+    icon: 'event',
     body: 'Providing discreet security for weddings, private celebrations, corporate functions, and exclusive gatherings, including guest access and crowd supervision.',
   },
   {
     title: 'Education & Training Facilities',
+    icon: 'graduation',
     body: 'Supporting safer learning environments through visitor management, campus patrols, access supervision, and incident response.',
   },
   {
     title: 'Hospitals & Healthcare Facilities',
+    icon: 'medical',
     body: 'Supporting the safety of patients, visitors, and healthcare professionals through access supervision, conflict de-escalation, and security incident management.',
   },
   {
     title: 'Hotels & Hospitality Venues',
+    icon: 'bed',
     body: 'Providing security solutions for hotels, accommodation facilities, and hospitality venues, with a focus on guest safety, entry supervision, and incident prevention.',
   },
 ];

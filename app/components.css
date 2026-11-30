@@ -804,19 +804,16 @@
   font-family: var(--font-display);
   font-size: 1.12rem;
   font-weight: 700;
+  line-height: 1.25;
   margin-bottom: 10px;
   display: flex;
-  align-items: center;
-  gap: 10px;
+  /* Several industry names wrap to two lines; the badge sits with the first
+     line rather than floating halfway down the block. */
+  align-items: flex-start;
+  gap: 11px;
 }
 
-.sector__dot {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: var(--cyan);
-  box-shadow: 0 0 10px var(--cyan);
-  flex-shrink: 0;
-}
+.sector__title .sector__icon { margin-top: -3px; }
 
 .sector__icon {
   display: grid;
