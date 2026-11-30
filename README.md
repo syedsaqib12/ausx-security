@@ -4,10 +4,12 @@ Static marketing site for AusX Security. Next.js 15 (App Router) with
 `output: 'export'`, so `npm run build` produces a plain folder of HTML/CSS/JS
 you can drop on any host — no Node server needed at runtime.
 
-> **Status: design build with placeholder content.** All body copy is lorem
-> ipsum, and every phone number, email, address, ABN, licence number and
-> statistic is a placeholder. Nothing on this site should go live until the real
-> details replace them — see *Before launch* below.
+> **Status: real content, one placeholder left.** All body copy is the client's
+> own, and the phone, email, address, ABN and domain are the real ones. The
+> **security licence number is still a placeholder**, so the site is kept out of
+> search results with `robots: { index: false, follow: false }` in
+> `app/layout.jsx`. Remove that block once the licence number is in — see
+> *Before launch* below.
 
 ---
 
@@ -100,11 +102,14 @@ Two things that will block a Vercel deployment, both hit during setup:
 Body copy on About and Services is the client's own supplied text. What is still
 outstanding:
 
-1. **Contact details** in `site.config.js` — `phone`, `phoneHref`, `email`,
-   `address`, `abn` and `domain` are all placeholders.
-2. **Security licence number** — `licences` holds a placeholder VIC number. The
-   footer publishes it on every page, so a wrong number there would do real
-   damage. Verify with the regulator before launch.
+1. **Security licence number** — `licences` holds a placeholder VIC number
+   (`000-000-00S`). The footer publishes it on every page and the About page
+   invites visitors to verify it, so a wrong number there would do real damage.
+   This is the last thing blocking launch. Once it is in, delete the `robots`
+   block in `app/layout.jsx` so the site can be indexed.
+2. **Contact details are done.** `phone`, `phoneHref`, `email`, `address`,
+   `abn` and `domain` in `site.config.js` are the real ones. Social links are
+   still `#` — fill in `site.social` or the three footer icons go nowhere.
 3. **Accreditations.** The scrolling strip now lists plain capability
    statements, not memberships. If AusX holds ASIAL/ISO memberships, insurances
    or a labour-hire licence, add them to `capabilities` once confirmed.

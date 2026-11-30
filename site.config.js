@@ -1,22 +1,22 @@
 // ---------------------------------------------------------------------------
 // AusX Security — single source of truth for brand + content.
 //
-// Body copy below is the client's own supplied text. Contact details and
-// licence numbers are still PLACEHOLDERS and are marked as such.
+// Body copy below is the client's own supplied text. Contact details are the
+// real ones. The security licence number is still a PLACEHOLDER and is
+// marked as such.
 // ---------------------------------------------------------------------------
 
 export const site = {
   name: 'AusX Security',
   shortName: 'AusX',
   tagline: 'Your Protection, Our Command',
-  domain: 'ausxsecurity.com.au', // PLACEHOLDER — confirm
+  domain: 'ausxsecurity.com.au',
   state: 'Victoria',
-  // PLACEHOLDER contact details — replace with the real ones before launch.
-  phone: '1300 000 000',
-  phoneHref: 'tel:1300000000',
-  email: 'enquiries@ausxsecurity.com.au',
-  address: '000 Example Street, Melbourne VIC 3000',
-  abn: 'ABN 00 000 000 000', // PLACEHOLDER
+  phone: '1800 241 323',
+  phoneHref: 'tel:1800241323',
+  email: 'info@ausxsecurity.com.au',
+  address: '8 Serenade St, Donnybrook VIC 3064',
+  abn: 'ABN 93 703 763 893',
   hours: 'Security arranged for day, night and after hours',
   social: {
     linkedin: '#',
