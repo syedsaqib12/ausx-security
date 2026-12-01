@@ -292,6 +292,78 @@ const SCENES = {
       <path d="m246 143 10 7-10 7" fill="none" stroke={CYAN} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </>
   ),
+  'solar-powered-cctv': (
+    <>
+      <Backdrop />
+
+      {/* sun, low and warm-free — the palette stays cyan */}
+      <circle cx="320" cy="56" r="20" fill={CYAN} opacity="0.22" />
+      <circle cx="320" cy="56" r="11" fill={CYAN} opacity="0.55" />
+      {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => {
+        const r = (a * Math.PI) / 180;
+        return (
+          <line
+            key={a}
+            x1={320 + Math.cos(r) * 26}
+            y1={56 + Math.sin(r) * 26}
+            x2={320 + Math.cos(r) * 34}
+            y2={56 + Math.sin(r) * 34}
+            stroke={CYAN}
+            strokeWidth="1.6"
+            opacity="0.5"
+          />
+        );
+      })}
+
+      {/* mast */}
+      <rect x="130" y="92" width="7" height="126" fill={CHROME} opacity="0.65" />
+      <path d="M118 218h31l6 14h-43Z" fill={CHROME} opacity="0.3" />
+
+      {/* tilted panel, with its cells */}
+      <g transform="translate(133 96)">
+        <path d="M-6 0 86-24l10 30L4 30Z" fill={BLUE} opacity="0.55" />
+        <path d="M-6 0 86-24l10 30L4 30Z" fill="none" stroke={CYAN} strokeWidth="1.8" />
+        {[0, 1, 2].map((i) => (
+          <line
+            key={i}
+            x1={18 + i * 25}
+            y1={-6 - i * 6.5}
+            x2={22 + i * 25}
+            y2={24 - i * 6.5}
+            stroke={CYAN}
+            strokeWidth="1"
+            opacity="0.55"
+          />
+        ))}
+        <line x1="-1" y1="15" x2="91" y2="-9" stroke={CYAN} strokeWidth="1" opacity="0.4" />
+      </g>
+
+      {/* battery box on the mast */}
+      <rect x="120" y="150" width="28" height="36" rx="3" fill="#070E26" stroke={CYAN} strokeWidth="1.4" opacity="0.85" />
+      <rect x="126" y="174" width="16" height="6" fill={CYAN} opacity="0.8" />
+      <rect x="126" y="165" width="16" height="6" fill={CYAN} opacity="0.5" />
+      <rect x="126" y="156" width="16" height="6" fill={CYAN} opacity="0.25" />
+
+      {/* camera on an arm, looking right */}
+      <line x1="137" y1="112" x2="176" y2="112" stroke={CHROME} strokeWidth="4" opacity="0.65" />
+      <g transform="translate(176 106)">
+        <rect x="0" y="0" width="34" height="15" rx="3" fill={BLUE} opacity="0.6" />
+        <rect x="0" y="0" width="34" height="15" rx="3" fill="none" stroke={CYAN} strokeWidth="1.5" />
+        <circle cx="36" cy="7.5" r="4.5" fill={CYAN} />
+      </g>
+
+      {/* field of view */}
+      <path d="M214 114 352 150l-8 44-130-72Z" fill={CYAN} opacity="0.09" />
+
+      {/* what it is watching: a fenced, unpowered site */}
+      <line x1="236" y1="214" x2="372" y2="214" stroke={CYAN} strokeWidth="1" opacity="0.35" />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <line key={i} x1={248 + i * 30} y1="190" x2={248 + i * 30} y2="214" stroke={CHROME} strokeWidth="1.4" opacity="0.4" />
+      ))}
+      <line x1="244" y1="196" x2="376" y2="196" stroke={CHROME} strokeWidth="1.2" opacity="0.3" />
+      <Figure x={286} y={176} s={0.72} o={0.5} />
+    </>
+  ),
 };
 
 export default function ServiceArt({ slug, className = '' }) {

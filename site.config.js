@@ -233,11 +233,20 @@ export const services = [
   },
   {
     slug: 'security-response',
-    title: 'Security Response',
+    title: 'Alarm & Security Response',
     short: 'A physical check when something triggers concern.',
     body: 'When something triggers concern at a property, a quick and appropriate response can make a difference. Our security response services can be arranged for locations that require a physical check following an alarm, reported issue or other security concern. The response plan can be organised around the property, its operating hours and the type of risk involved.',
     points: ['Physical check after an alarm', 'Response to reported issues', 'Plan organised around the property'],
     icon: 'bell',
+  },
+  {
+    slug: 'solar-powered-cctv',
+    title: 'Solar-Powered CCTV',
+    short: 'Smart security, reliable monitoring, no mains power required.',
+    body: 'We provide solar-powered CCTV surveillance solutions designed to protect remote locations, construction sites, vacant properties, and areas where access to conventional power infrastructure is limited. Our solar-powered security camera systems combine renewable energy, battery storage, and modern surveillance technology to provide flexible, reliable site monitoring without relying on a permanent mains electricity connection. Ideal for temporary and long-term security requirements, these systems can support remote viewing, motion detection, and incident recording, depending on the equipment and connectivity available. Whether securing a construction project, monitoring valuable equipment, or protecting an isolated property, we offer practical CCTV solutions tailored to your site’s operational and security needs.',
+    points: ['Renewable power and battery storage', 'Remote viewing and motion detection', 'Temporary or long-term installations'],
+    tag: 'Flexible installation, smarter site protection',
+    icon: 'solar',
   },
 ];
 

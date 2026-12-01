@@ -7,7 +7,7 @@ import { services, servicesIntro, servicesOutro, faqs } from '@/site.config';
 export const metadata = {
   title: 'Services',
   description:
-    'Static security, mobile patrol, CCTV installation, construction site security, concierge, shopping centre, retail, crowd control, building, event security and security response.',
+    'Static security, mobile patrol, CCTV installation, solar-powered CCTV, construction site security, concierge, shopping centre, retail, crowd control, building and event security, and alarm and security response.',
 };
 
 export default function ServicesPage() {
@@ -60,6 +60,9 @@ export default function ServicesPage() {
                     </li>
                   ))}
                 </ul>
+                {/* Only one service carries a closing line of its own; it is
+                    set as a plate rather than another paragraph. */}
+                {s.tag && <p className="svcrow__claim">{s.tag}.</p>}
                 <Link href="/contact/" className="tlink">
                   Enquire about {s.title.toLowerCase()}
                   <span className="btn-arrow" aria-hidden="true">→</span>
