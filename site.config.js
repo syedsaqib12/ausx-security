@@ -17,7 +17,7 @@ export const site = {
   email: 'info@ausxsecurity.com.au',
   address: '8 Serenade St, Donnybrook VIC 3064',
   abn: 'ABN 93 703 763 893',
-  hours: 'Security arranged for day, night and after hours',
+  hours: '24/7 security solutions tailored to your needs',
   social: {
     linkedin: '#',
     facebook: '#',

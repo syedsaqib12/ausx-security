@@ -79,7 +79,8 @@ export default function HomePage() {
           <div className="section-head section-head--center">
             <p className="eyebrow" data-reveal>What we do</p>
             <h2 data-reveal style={{ '--reveal-delay': '70ms' }}>
-              Every site has <span className="grad-text">something different to protect</span>
+              Security that understands{' '}
+              <span className="grad-text">your environment.</span>
             </h2>
             <p className="lead" data-reveal style={{ '--reveal-delay': '140ms' }}>
               A workplace, a building, a retail store, a construction project, a shopping
@@ -151,15 +152,17 @@ export default function HomePage() {
         </div>
       </section>
 
+      <CtaBand />
+
       {/* ============================================================= FAQ */}
       <section
         className="section"
-        style={{ background: 'linear-gradient(180deg, transparent, rgba(40, 61, 126,.16), transparent)' }}
+        style={{ background: 'linear-gradient(180deg, rgba(40, 61, 126,.16), transparent)' }}
       >
         <div className="container">
           <div className="section-head section-head--center">
             <p className="eyebrow" data-reveal>Questions</p>
-            <h2 data-reveal style={{ '--reveal-delay': '70ms' }}>Answered plainly</h2>
+            <h2 data-reveal style={{ '--reveal-delay': '70ms' }}>FAQs</h2>
           </div>
 
           <div className="faq" data-reveal style={{ maxWidth: 860, marginInline: 'auto' }}>
@@ -175,8 +178,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      <CtaBand />
     </>
   );
 }
