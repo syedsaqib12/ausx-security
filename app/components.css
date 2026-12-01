@@ -2295,3 +2295,158 @@
 @media (max-width: 680px) {
   .footer__licences { display: grid; gap: 14px; }
 }
+
+/* ==========================================================================
+   SERVICE AREAS — copy and area cards beside a drawn map of Victoria
+   ========================================================================== */
+.areas { position: relative; overflow: hidden; }
+.areas__bg { position: absolute; inset: 0; pointer-events: none; }
+
+.areas__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(32px, 4vw, 64px);
+  align-items: center;
+}
+
+.areagrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 34px;
+}
+
+/* A button, not a div: it is focusable, so the map link works from the
+   keyboard as well as the mouse. */
+.areacard {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(26, 43, 87, .34);
+  transition: border-color .4s var(--ease-out), background .4s var(--ease-out),
+              transform .4s var(--ease-out);
+}
+
+.areacard.is-active {
+  border-color: rgba(56, 207, 255, .55);
+  background: rgba(56, 207, 255, .09);
+  transform: translateY(-3px);
+}
+
+.areacard__head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--chrome-hi);
+  margin-bottom: 7px;
+}
+
+.areacard__head svg { color: var(--cyan); flex: none; }
+.areacard.is-active .areacard__head { color: var(--cyan); }
+
+.areacard__body {
+  display: block;
+  font-size: .86rem;
+  line-height: 1.6;
+  color: var(--text-faint);
+}
+
+/* ------------------------------------------------------------- the map --- */
+.vicmap {
+  position: relative;
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: linear-gradient(165deg, rgba(26, 43, 87, .5), rgba(19, 35, 63, .55));
+}
+
+.vicmap__svg { width: 100%; height: auto; overflow: visible; }
+
+.vicmap__shape {
+  fill: rgba(56, 207, 255, .07);
+  stroke: none;
+}
+
+/* The outline is drawn as its own stroke on top of the fill so the coast
+   stays crisp when the fill is this faint. */
+.vicmap__edge {
+  fill: none;
+  stroke: rgba(56, 207, 255, .45);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+
+.vicpin { cursor: pointer; }
+.vicpin__hit { fill: transparent; }
+
+.vicpin__halo {
+  fill: rgba(56, 207, 255, .14);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity .35s var(--ease-out), transform .35s var(--ease-out);
+}
+
+.vicpin__dot {
+  fill: var(--cyan);
+  stroke: #0E1A36;
+  stroke-width: 3;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform .35s var(--ease-out), fill .35s var(--ease-out);
+}
+
+.vicpin.is-on .vicpin__halo { opacity: 1; transform: scale(1.25); }
+.vicpin.is-on .vicpin__dot { transform: scale(1.5); fill: var(--chrome-hi); }
+.vicpin:hover .vicpin__dot { transform: scale(1.35); }
+
+.viclabel rect {
+  fill: rgba(14, 26, 54, .96);
+  stroke: rgba(56, 207, 255, .5);
+  stroke-width: 1.6;
+}
+
+.viclabel text {
+  fill: var(--chrome-hi);
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.vicmap__foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0 0;
+  font-size: .78rem;
+  letter-spacing: .04em;
+  color: var(--text-faint);
+}
+
+.vicmap__foot svg { color: var(--cyan); }
+
+@media (max-width: 980px) {
+  .areas__grid { grid-template-columns: 1fr; }
+  /* The map leads on a narrow screen: it is the thing that says "Victoria"
+     at a glance, and the cards read fine underneath it. */
+  .areas__map { order: -1; max-width: 520px; margin-inline: auto; }
+}
+
+@media (max-width: 560px) {
+  .areagrid { grid-template-columns: 1fr; }
+  .vicmap { padding: 14px; }
+  /* No hover on a touch screen, so the prompt would be a lie. */
+  .vicmap__foot { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .areacard, .vicpin__dot, .vicpin__halo { transition: none; }
+}

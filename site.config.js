@@ -56,6 +56,69 @@ export const credentials = [
   { icon: 'building', value: site.abn.replace(/^ABN\s*/, ''), label: 'ABN' },
 ];
 
+/* ----------------------------------------------------------- service areas ---
+   The places AusX actually covers, from the client's own copy. `x`/`y` are
+   positions on the Victoria outline in components/VictoriaMap.jsx, projected
+   from each town's real latitude and longitude, so a pin lands where the town
+   is. "Regional Victoria" is a region rather than a point, so it carries no
+   pin. */
+export const serviceAreas = {
+  eyebrow: 'Our service areas',
+  title: 'Local expertise. Security across Victoria.',
+  lead:
+    'AusX Security provides professional, reliable, and tailored security solutions across metropolitan Melbourne and regional Victoria. From commercial properties and construction sites to retail facilities and industrial operations, we deliver security services designed around the unique requirements of each location.',
+  areas: [
+    {
+      key: 'melbourne',
+      title: 'Melbourne',
+      body: 'Providing professional security services across metropolitan Melbourne, including the northern suburbs and surrounding growth corridors.',
+      x: 443.7, y: 529.4,
+    },
+    {
+      key: 'regional',
+      title: 'Regional Victoria',
+      body: 'Delivering tailored security solutions to regional businesses, construction sites, commercial properties, and communities across Victoria.',
+      pin: false,
+    },
+    {
+      key: 'donnybrook',
+      title: 'Donnybrook',
+      body: 'Supporting growing residential developments, construction projects, and local businesses.',
+      x: 446.0, y: 490.7,
+    },
+    {
+      key: 'wallan',
+      title: 'Wallan',
+      body: 'Reliable security services for commercial properties, construction sites, and local operations.',
+      x: 446.0, y: 474.6,
+    },
+    {
+      key: 'kilmore',
+      title: 'Kilmore',
+      body: 'Professional security solutions for businesses, retail premises, and construction projects.',
+      x: 442.3, y: 458.1,
+    },
+    {
+      key: 'broadford',
+      title: 'Broadford',
+      body: 'Dependable security services for construction sites, businesses, and industrial properties.',
+      x: 453.2, y: 445.2,
+    },
+    {
+      key: 'seymour',
+      title: 'Seymour',
+      body: 'Tailored security coverage for commercial, industrial, and regional facilities.',
+      x: 463.2, y: 420.8,
+    },
+    {
+      key: 'shepparton',
+      title: 'Shepparton',
+      body: 'Professional security solutions for regional businesses, retail facilities, and industrial operations.',
+      x: 492.2, y: 331.8,
+    },
+  ],
+};
+
 // Capability statements drawn from the supplied copy — NOT accreditation
 // claims. Add real memberships (ASIAL, ISO, insurances) only once confirmed.
 export const capabilities = [
