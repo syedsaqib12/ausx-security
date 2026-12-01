@@ -42,6 +42,7 @@ export const nav = [
   { label: 'About', href: '/about/' },
   { label: 'Services', href: '/services/' },
   { label: 'Sectors', href: '/sectors/' },
+  { label: 'Careers', href: '/careers/' },
   { label: 'Contact', href: '/contact/' },
 ];
 
@@ -429,6 +430,156 @@ export const approach = {
       ],
     },
   ],
+};
+
+/* ---------------------------------------------------------------- careers ---
+   WRITTEN FOR THE CLIENT TO APPROVE, not supplied by them. Everything here is
+   drawn from what AusX already says about itself elsewhere on the site —
+   direct employment, licence verification, training, safety and equipment —
+   so the page makes no promise the rest of the site does not already make.
+
+   Deliberately absent: pay rates, shift guarantees, hours, benefits and any
+   reply time. Those are commitments only AusX can make. The licence wording
+   below describes the Victorian requirement and should be confirmed against
+   the regulator's current terms before launch. */
+export const careers = {
+  eyebrow: 'Careers',
+  title: 'Security work, done properly.',
+  lead:
+    'AusX Security employs its officers directly. If you hold a current Victorian security licence and you take the work seriously, we would like to hear from you.',
+
+  intro: [
+    'Security is not a job you can do well on your own. It depends on being briefed properly, knowing what the site expects, having the right equipment, and being backed by a company that answers the phone when something happens at two in the morning.',
+    'That is the standard we hold ourselves to as an employer, and it is the standard we ask of the people who wear our uniform.',
+  ],
+
+  why: {
+    eyebrow: 'Working at AusX',
+    title: 'What you can expect from us',
+    lead:
+      'The commitments we make to clients are the same ones that shape how we treat the people doing the work.',
+    items: [
+      {
+        icon: 'crowd',
+        title: 'Employed directly',
+        body: 'You are employed by AusX, not placed through a labour hire agency or passed to a subcontractor. You know who you work for, and so does the client.',
+      },
+      {
+        icon: 'check',
+        title: 'Paid what you are owed',
+        body: 'Wages and employment entitlements under Australian workplace legislation. No arrangement that leaves you chasing someone else for your pay.',
+      },
+      {
+        icon: 'pin',
+        title: 'Briefed before you start',
+        body: 'A site-specific induction before your first shift: the access points, the procedures, who to call and what the client expects. You are not sent somewhere cold.',
+      },
+      {
+        icon: 'hardhat',
+        title: 'Equipped for the job',
+        body: 'A professional uniform, appropriate personal protective equipment, and reliable communication suited to the duties you are assigned.',
+      },
+      {
+        icon: 'star',
+        title: 'Training that continues',
+        body: 'Development in the areas the work actually turns on: risk assessment, conflict resolution, emergency response, incident management and customer service.',
+      },
+      {
+        icon: 'route',
+        title: 'Supervision you can reach',
+        body: 'Operational oversight and direct communication with management, so an issue on site reaches someone who can act on it.',
+      },
+    ],
+  },
+
+  looking: {
+    eyebrow: 'What we look for',
+    title: 'Judgement first.',
+    lead:
+      'A licence makes you eligible. These are the things that make an officer worth sending to a client site.',
+    items: [
+      'Sound judgement under pressure, and the sense to escalate rather than improvise',
+      'Clear, calm communication with clients, the public and your own team',
+      'Reliability: on site, on time, for the shift you accepted',
+      'Presentation that reflects the client and the company',
+      'Accurate reporting — what happened, when, and what you did about it',
+      'A willingness to keep learning as sites and requirements change',
+    ],
+  },
+
+  roles: [
+    'Static Security Officers',
+    'Mobile Patrol Officers',
+    'Construction Site Security',
+    'Concierge Officers',
+    'Retail Security Officers',
+    'Shopping Centre Security',
+    'Crowd Controllers',
+    'Event Security',
+  ],
+
+  need: {
+    eyebrow: 'Before you apply',
+    title: 'What you will need',
+    lead:
+      'Requirements vary by role. These are the ones that apply before we can consider an application.',
+    items: [
+      {
+        icon: 'shield',
+        title: 'A current Victorian security licence',
+        body: 'A Private Security Individual Licence or Registration issued by Victoria Police, valid and covering the activities you are applying for. Crowd control and guarding are separate activities on the licence.',
+      },
+      {
+        icon: 'check',
+        title: 'The right to work in Australia',
+        body: 'Citizenship, permanent residency, or a visa that permits the work and the hours. Tell us what you hold and we will tell you what we can offer.',
+      },
+      {
+        icon: 'route',
+        title: 'A driver licence and a vehicle, for patrol roles',
+        body: 'Mobile patrol work means driving between nominated sites through the night. Static and venue roles do not require this.',
+      },
+      {
+        icon: 'medical',
+        title: 'First aid, and an RSA for some venues',
+        body: 'A current first aid certificate is an advantage in every role. Licensed venues may require Responsible Service of Alcohol depending on the assignment.',
+      },
+    ],
+  },
+
+  process: [
+    {
+      step: '01',
+      title: 'Send your details',
+      body: 'The form below, or an email with your licence details and what you are looking for.',
+    },
+    {
+      step: '02',
+      title: 'We verify the licence',
+      body: 'Every officer goes through licence verification, background screening and eligibility checks before deployment. It is the same process for everyone, and it is not a formality.',
+    },
+    {
+      step: '03',
+      title: 'A conversation',
+      body: 'Where you can get to, when you can work, what you have done before and what you would rather not do. It is better for both of us if this is honest.',
+    },
+    {
+      step: '04',
+      title: 'Induction, then your first shift',
+      body: 'A site-specific briefing before you start: procedures, access, reporting and who to call.',
+    },
+  ],
+
+  equal:
+    'We consider every application on merit. Applicants from all backgrounds are welcome, including people returning to the industry after time away.',
+
+  closing: {
+    eyebrow: 'Apply',
+    title: 'Tell us what you hold and where you can work.',
+    body: [
+      'If you are licensed, reliable and looking for work with a company that employs its own people, send your details through. If there is nothing suitable now, we keep applications on file.',
+    ],
+  },
 };
 
 // Section headings from the supplied About copy.

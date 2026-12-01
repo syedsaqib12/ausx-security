@@ -114,11 +114,26 @@ outstanding:
    response-time promise** ("we reply within X hours"). AusX has not stated
    one, and a reply time is a commitment, not a detail to invent. If the
    client wants it, add it to that answer.
-3. **Careers page — not built yet.** The client has asked for Careers to be its
-   own page (applications, roles, what AusX looks for in an officer). Nothing
-   exists for it: no route, no nav entry, no copy. It needs the client's own
-   wording and a decision on how applications arrive (form, email, or a
-   third-party ATS).
+3. **Careers page — built, copy needs approval.** `/careers/` is live and in
+   the nav. The copy in `careers` (site.config.js) was **written for AusX, not
+   supplied by them**: every claim on it is drawn from what the rest of the
+   site already says (direct employment, licence verification, training,
+   safety and equipment), so it promises nothing new. Still to confirm:
+   - **Pay, hours, shifts and benefits are deliberately absent.** Only AusX
+     can commit to those. There is no reply-time promise either.
+   - **The licence wording** ("a Private Security Individual Licence or
+     Registration issued by Victoria Police, covering the activities you are
+     applying for") describes the Victorian requirement as we understand it.
+     Check it against the regulator's current terms before launch.
+   - **Where applications go.** They currently open a mail client addressed to
+     `info@`. If AusX wants a `careers@` address, change it in
+     `components/CareersForm.jsx`.
+   - **Attachments.** A `mailto:` cannot carry a file, so the form tells the
+     applicant to attach their licence and résumé themselves. A real endpoint
+     (point 7) would take uploads properly.
+   - **Applicant data.** The form asks for a licence number and nothing more
+     sensitive — no date of birth, address or identity documents. Those belong
+     behind a login in an onboarding process, not in a public form.
 4. **Social URLs.** `site.social` still holds `#` for LinkedIn, Facebook and
    Instagram. The side rail filters those out so nothing leads nowhere, which
    means the rail currently shows phone and email only. Supply the URLs and the
