@@ -292,9 +292,20 @@ export function ApproachSection({ compact = false, children }) {
               <div className="rstage__body">
                 <span className="rstage__step">Stage {s.step}</span>
                 <h3 className="rstage__title">{s.title}</h3>
-                {(compact ? s.body.slice(0, 1) : s.body).map((p) => (
-                  <p className="rstage__text" key={p.slice(0, 24)}>{p}</p>
-                ))}
+                <p className="rstage__text">{s.body[0]}</p>
+                {!compact && s.body.length > 1 && (
+                  <details className="more">
+                    <summary className="more__btn">
+                      <span className="more__show">Read more</span>
+                      <span className="more__hide">Show less</span>
+                    </summary>
+                    <div className="more__body">
+                      {s.body.slice(1).map((p) => (
+                        <p className="rstage__text" key={p.slice(0, 24)}>{p}</p>
+                      ))}
+                    </div>
+                  </details>
+                )}
               </div>
             </li>
           ))}
@@ -341,10 +352,26 @@ export function CommitmentsSection({ children }) {
                 <h3 className="commit__title">{c.title}</h3>
               </header>
 
+              {/* The client's copy runs three or four paragraphs per
+                  commitment. The first one carries the point; the rest wait
+                  behind a disclosure so the page can be read at a glance and
+                  still read in full. <details> keeps that working with no
+                  JavaScript, and leaves the text in the HTML for search. */}
               <div className="commit__body">
-                {c.body.map((p) => (
-                  <p key={p.slice(0, 28)}>{p}</p>
-                ))}
+                <p>{c.body[0]}</p>
+                {c.body.length > 1 && (
+                  <details className="more">
+                    <summary className="more__btn">
+                      <span className="more__show">Read more</span>
+                      <span className="more__hide">Show less</span>
+                    </summary>
+                    <div className="more__body">
+                      {c.body.slice(1).map((p) => (
+                        <p key={p.slice(0, 28)}>{p}</p>
+                      ))}
+                    </div>
+                  </details>
+                )}
               </div>
 
               <p className="commit__tag">{c.tagline}</p>
@@ -389,11 +416,8 @@ export function CtaBand({
             <p className="lead ctaband__lead" key={p.slice(0, 28)}>{p}</p>
           ))}
 
-          <p className="ctaband__kicker">
-            Get started with a free, no-obligation security quote — or book a
-            complimentary site inspection to discuss your requirements with our team.
-          </p>
-
+          {/* The kicker that sat here said what the two buttons below it
+              already say, on all four pages that use this band. */}
           <div className="ctaband__actions">
             <Link href="/contact/#enquiry" className="btn btn--primary">
               Get a free quote <span className="btn-arrow" aria-hidden="true">→</span>
@@ -402,10 +426,6 @@ export function CtaBand({
               Book a free site inspection
             </Link>
           </div>
-
-          <p className="ctaband__note">
-            <Icon name="clock" size={14} /> {site.hours}.
-          </p>
         </div>
       </div>
     </section>

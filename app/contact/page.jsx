@@ -1,7 +1,7 @@
 import Icon from '@/components/Icon';
 import ContactForm from '@/components/ContactForm';
 import { PageHero } from '@/components/Sections';
-import { site, licences, faqs } from '@/site.config';
+import { site, licences, enquiryFaqs } from '@/site.config';
 
 export const metadata = {
   title: 'Contact',
@@ -11,9 +11,13 @@ export const metadata = {
 
 const DETAILS = [
   { icon: 'phone', label: 'Phone', value: site.phone, href: site.phoneHref },
+  { icon: 'phone', label: 'Mobile', value: site.mobile, href: site.mobileHref },
+  { icon: 'whatsapp', label: 'WhatsApp', value: site.mobile, href: site.whatsapp, external: true },
   { icon: 'mail', label: 'Email', value: site.email, href: `mailto:${site.email}` },
   { icon: 'pin', label: 'Office', value: site.address },
-  { icon: 'clock', label: 'Coverage', value: site.hours },
+  // Not the hours line again — the strip at the top of every page and the
+  // footer both carry that. What a contact page needs here is the area.
+  { icon: 'route', label: 'Coverage', value: 'Metropolitan Melbourne and regional Victoria' },
 ];
 
 export default function ContactPage() {
@@ -43,7 +47,15 @@ export default function ContactPage() {
                     <div>
                       <div className="cdetail__label">{d.label}</div>
                       {d.href ? (
-                        <a className="cdetail__value" href={d.href}>{d.value}</a>
+                        <a
+                          className="cdetail__value"
+                          href={d.href}
+                          {...(d.external
+                            ? { target: '_blank', rel: 'noreferrer noopener' }
+                            : {})}
+                        >
+                          {d.value}
+                        </a>
                       ) : (
                         <div className="cdetail__value">{d.value}</div>
                       )}
@@ -78,10 +90,12 @@ export default function ContactPage() {
         <div className="container">
           <div className="section-head section-head--center">
             <p className="eyebrow" data-reveal>Before you call</p>
-            <h2 data-reveal style={{ '--reveal-delay': '70ms' }}>Quick answers</h2>
+            <h2 data-reveal style={{ '--reveal-delay': '70ms' }}>
+              Before you send it
+            </h2>
           </div>
           <div className="faq" data-reveal style={{ maxWidth: 860, marginInline: 'auto' }}>
-            {faqs.map((f) => (
+            {enquiryFaqs.map((f) => (
               <details className="faq__item" key={f.q}>
                 <summary className="faq__q">
                   {f.q}

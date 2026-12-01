@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import Icon from '@/components/Icon';
 import ServiceArt from '@/components/ServiceArt';
-import { PageHero, TrustStrip, CtaBand, ServiceCard } from '@/components/Sections';
-import { services, servicesIntro, servicesOutro, faqs } from '@/site.config';
+import { PageHero, TrustStrip, CtaBand } from '@/components/Sections';
+import { services, servicesIntro, servicesOutro, servicesClosing } from '@/site.config';
 
 export const metadata = {
   title: 'Services',
@@ -16,7 +16,8 @@ export default function ServicesPage() {
       <PageHero eyebrow="Security services" title="Every site has something different to protect." lead={servicesIntro}>
         <div className="hero__actions">
           <Link href="/contact/" className="btn btn--primary">
-            Talk to us about your site <span className="btn-arrow" aria-hidden="true">→</span>
+            Schedule a free on-site consultation{' '}
+            <span className="btn-arrow" aria-hidden="true">→</span>
           </Link>
           <Link href="/sectors/" className="btn btn--ghost">Sectors we cover</Link>
         </div>
@@ -24,21 +25,21 @@ export default function ServicesPage() {
 
       <TrustStrip />
 
-      {/* quick jump cards */}
+      {/* Jump links, not cards. Every one of these twelve is written out in
+          full further down the page; a card grid up here put each title and
+          a blurb on the page twice before the reader reached the real thing. */}
       <section className="section section--tight">
         <div className="container">
-          <div className="grid grid-3">
-            {services.map((s, i) => (
-              <ServiceCard
-                key={s.slug}
-                service={s}
-                href={`#${s.slug}`}
-                as="a"
-                showPoints={false}
-                delay={(i % 3) * 80}
-              />
+          <ul className="chips" data-reveal>
+            {services.map((s) => (
+              <li key={s.slug}>
+                <a href={`#${s.slug}`} className="chip">
+                  <Icon name={s.icon} size={16} />
+                  {s.title}
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -92,31 +93,11 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* faq */}
-      <section
-        className="section"
-        style={{ background: 'linear-gradient(180deg, transparent, rgba(40, 61, 126,.16), transparent)' }}
-      >
-        <div className="container">
-          <div className="section-head section-head--center">
-            <p className="eyebrow" data-reveal>Common questions</p>
-            <h2 data-reveal style={{ '--reveal-delay': '70ms' }}>Before you enquire</h2>
-          </div>
-          <div className="faq" data-reveal style={{ maxWidth: 860, marginInline: 'auto' }}>
-            {faqs.map((f) => (
-              <details className="faq__item" key={f.q}>
-                <summary className="faq__q">
-                  {f.q}
-                  <span className="faq__icon"><Icon name="plus" size={16} /></span>
-                </summary>
-                <div className="faq__a">{f.a}</div>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <CtaBand eyebrow="Get started" />
+      <CtaBand
+        eyebrow={servicesClosing.eyebrow}
+        title={servicesClosing.title}
+        body={servicesClosing.body}
+      />
     </>
   );
 }

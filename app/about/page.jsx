@@ -172,12 +172,13 @@ export default function AboutPage() {
           <div className="section-head section-head--center">
             <p className="eyebrow" data-reveal>Compliance</p>
             <h2 data-reveal style={{ '--reveal-delay': '70ms' }}>
-              Our Security Business Licence is{' '}
+              Our licence number is{' '}
               <span className="grad-text">on this page</span>
             </h2>
             <p className="lead" data-reveal style={{ '--reveal-delay': '140ms' }}>
-              Verify it with the regulator before you engage any security provider — us
-              included. The number below is a placeholder until the live detail is supplied.
+              Check it with the regulator before you engage any security provider — us
+              included. A provider who will not give you the number is telling you
+              something.
             </p>
           </div>
 

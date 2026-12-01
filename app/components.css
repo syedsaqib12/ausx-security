@@ -1727,6 +1727,91 @@
 
 .commit__body p:last-child { margin-bottom: 0; }
 
+/* -------------------------------------------------------------- chips --- */
+/* A name-and-icon link, for listing things that are described in full
+   somewhere else. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(26, 43, 87, .42);
+  font-family: var(--font-display);
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--text);
+  transition: border-color .3s var(--ease-out), background .3s var(--ease-out),
+              color .3s var(--ease-out), transform .3s var(--ease-out);
+}
+
+.chip svg { color: var(--cyan); transition: color .3s var(--ease-out); }
+
+.chip:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 207, 255, .5);
+  background: rgba(56, 207, 255, .1);
+  color: var(--chrome-hi);
+}
+
+@media (max-width: 560px) {
+  .chips { gap: 9px; }
+  .chip { padding: 9px 14px; font-size: .84rem; }
+}
+
+/* ---------------------------------------------------------- read more --- */
+/* A disclosure, not a script: the rest of the copy is in the page from the
+   first byte, so it is searchable and printable, and it opens with no
+   JavaScript at all. */
+.more { margin-top: 12px; }
+
+.more > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  transition: color .3s var(--ease-out);
+}
+
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary:hover { color: var(--cyan-soft); }
+
+.more > summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform .3s var(--ease-out);
+}
+
+.more[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+.more .more__hide { display: none; }
+.more[open] .more__show { display: none; }
+.more[open] .more__hide { display: inline; }
+.more__body { margin-top: 14px; }
+.more__body > p:last-child { margin-bottom: 0; }
+
 /* The client's own one-line standard, set as a plate so it reads as a
    promise rather than as another paragraph. */
 .commit__tag {
@@ -2423,3 +2508,51 @@
    comfortable measure and centred. */
 .stats__grid { max-width: 920px; margin-inline: auto; }
 
+
+/* ==========================================================================
+   RESPONSIVENESS PASS — findings from auditing every page at 375, 414, 768,
+   1024 and 1440. Each rule below fixes something measured, not guessed.
+   ========================================================================== */
+
+/* A 1fr grid track is never narrower than its content's min-content width.
+   The hero's primary button is `white-space: nowrap`, and the label
+   "Schedule a free on-site consultation" measures 356px — wider than the
+   327px of content a 375px phone has. The track grew to fit it and carried
+   the headline, the lead and the buttons 5px past the right gutter, where
+   the hero's `overflow: hidden` quietly cut them off. */
+@media (max-width: 980px) {
+  .hero__inner { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .hero__actions .btn,
+  .pagehero .hero__actions .btn {
+    white-space: normal;
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* Tap targets. Apple asks for 44px, Android for 48dp; these were 19-24px,
+   which on a phone means missing the link and hitting the paragraph. */
+@media (max-width: 900px) {
+  .utility__item { min-height: 36px; }
+
+  .tlink,
+  .cdetail__value,
+  .footer__list a,
+  .footer__contact a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .more > summary { min-height: 44px; }
+}
+
+/* 9.9px of letter-spaced uppercase is decoration, not text. */
+@media (max-width: 640px) {
+  .brand__slogan { font-size: .6rem; letter-spacing: .22em; }
+  .eyebrow { font-size: .74rem; }
+}

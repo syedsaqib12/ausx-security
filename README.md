@@ -107,8 +107,13 @@ outstanding:
    invites visitors to verify it, so a wrong number there would do real damage.
    This is the last thing blocking launch. Once it is in, delete the `robots`
    block in `app/layout.jsx` so the site can be indexed.
-2. **Contact details are done.** `phone`, `phoneHref`, `email`, `address`,
-   `abn` and `domain` in `site.config.js` are the real ones.
+2. **Contact details are done.** `phone`, `phoneHref`, `mobile`, `whatsapp`,
+   `email`, `address`, `abn` and `domain` in `site.config.js` are the real
+   ones.
+   One deliberate gap: `enquiryFaqs` on the contact page makes **no
+   response-time promise** ("we reply within X hours"). AusX has not stated
+   one, and a reply time is a commitment, not a detail to invent. If the
+   client wants it, add it to that answer.
 3. **Careers page — not built yet.** The client has asked for Careers to be its
    own page (applications, roles, what AusX looks for in an officer). Nothing
    exists for it: no route, no nav entry, no copy. It needs the client's own

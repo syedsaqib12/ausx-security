@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Icon from '@/components/Icon';
-import { PageHero, StatsBand, CtaBand } from '@/components/Sections';
+import { PageHero, CtaBand } from '@/components/Sections';
 import { sectors, sectorsIntro, services } from '@/site.config';
 
 export const metadata = {
@@ -41,7 +41,6 @@ export default function SectorsPage() {
         </div>
       </section>
 
-      <StatsBand />
 
       {/* services available to every sector */}
       <section className="section">
@@ -58,22 +57,25 @@ export default function SectorsPage() {
             </p>
           </div>
 
-          <div className="grid grid-4">
-            {services.map((s, i) => (
-              <Link
-                href={`/services/#${s.slug}`}
-                className="sector sector--link"
-                key={s.slug}
-                data-reveal
-                style={{ '--reveal-delay': `${(i % 4) * 70}ms` }}
-              >
-                <h3 className="sector__title">
-                  <span className="sector__icon"><Icon name={s.icon} size={17} /></span>
+          {/* Names and links only. The same twelve services are described in
+              full on the services page, and repeating that copy here was the
+              site reading as though it had been padded. */}
+          <ul className="chips" data-reveal>
+            {services.map((s) => (
+              <li key={s.slug}>
+                <Link href={`/services/#${s.slug}`} className="chip">
+                  <Icon name={s.icon} size={16} />
                   {s.title}
-                </h3>
-                <p className="sector__body">{s.short}</p>
-              </Link>
+                </Link>
+              </li>
             ))}
+          </ul>
+
+          <div className="text-center mt-32" data-reveal>
+            <Link href="/services/" className="btn btn--ghost">
+              What each one involves{' '}
+              <span className="btn-arrow" aria-hidden="true">→</span>
+            </Link>
           </div>
         </div>
       </section>

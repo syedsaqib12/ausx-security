@@ -23,7 +23,10 @@ export default function HomePage() {
             <p className="eyebrow" data-reveal>Australian owned. Victorian led.</p>
 
             <h1 className="hero__title" data-reveal style={{ '--reveal-delay': '90ms' }}>
-              <span>Victoria’s trusted</span>
+              {/* The trailing space matters: the two spans are separate
+                  lines on screen, but a screen reader and a copy-paste read
+                  them as one string. */}
+              <span>Victoria’s trusted </span>
               <span className="line-2">security partner.</span>
             </h1>
 
@@ -129,7 +132,7 @@ export default function HomePage() {
               <span className="grad-text">Tailored protection.</span>
             </h2>
             <p className="lead" data-reveal style={{ '--reveal-delay': '140ms' }}>
-              {sectorsIntro.lead}
+              {sectorsIntro.teaser}
             </p>
           </div>
 

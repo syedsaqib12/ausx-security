@@ -3,6 +3,12 @@ import { site, nav, services, licences, acknowledgement } from '@/site.config';
 import Icon from './Icon';
 import { AustralianFlag, AboriginalFlag, TorresStraitFlag } from './Flags';
 
+const SOCIAL = [
+  { key: 'linkedin', label: 'LinkedIn', glyph: 'in' },
+  { key: 'facebook', label: 'Facebook', glyph: 'f' },
+  { key: 'instagram', label: 'Instagram', glyph: 'ig' },
+];
+
 export default function Footer() {
   const year = new Date().getFullYear();
 
@@ -15,16 +21,31 @@ export default function Footer() {
           <div className="footer__brand">
             <img src="/brand/ausx-logo.png" alt={site.name} className="footer__logo" width="600" height="336" />
             <p className="footer__slogan">{site.tagline}</p>
+            {/* Not the hero's sentence again: this one says who runs the
+                company and where, which the hero does not. */}
             <p className="footer__blurb">
-              {site.name} provides security solutions for businesses, properties,
-              construction sites, retail spaces, shopping centres, buildings and events
-              across {site.state}.
+              Australian owned and {site.state}n led. Directly employed officers,
+              licensed and insured, across metropolitan Melbourne and regional{' '}
+              {site.state}.
             </p>
-            <div className="footer__social">
-              <a href={site.social.linkedin} aria-label="LinkedIn" className="footer__soc">in</a>
-              <a href={site.social.facebook} aria-label="Facebook" className="footer__soc">f</a>
-              <a href={site.social.instagram} aria-label="Instagram" className="footer__soc">ig</a>
-            </div>
+            {/* An icon that goes nowhere is worse than no icon. These
+                appear the moment real URLs replace the '#' in site.config. */}
+            {SOCIAL.some((x) => site.social[x.key] !== '#') && (
+              <div className="footer__social">
+                {SOCIAL.filter((x) => site.social[x.key] && site.social[x.key] !== '#').map((x) => (
+                  <a
+                    key={x.key}
+                    href={site.social[x.key]}
+                    aria-label={x.label}
+                    className="footer__soc"
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    {x.glyph}
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="footer__col">

@@ -62,11 +62,9 @@ export const credentials = [
 ];
 
 /* ----------------------------------------------------------- service areas ---
-   The places AusX actually covers, from the client's own copy. `x`/`y` are
-   positions on the Victoria outline in components/VictoriaMap.jsx, projected
-   from each town's real latitude and longitude, so a pin lands where the town
-   is. "Regional Victoria" is a region rather than a point, so it carries no
-   pin. */
+   The places AusX actually covers, from the client's own copy. Picking one on
+   the page re-points the Google map at it; the map is searched by name, so no
+   coordinates are kept here. */
 export const serviceAreas = {
   eyebrow: 'Our service areas',
   title: 'Local expertise. Security across Victoria.',
@@ -77,49 +75,41 @@ export const serviceAreas = {
       key: 'melbourne',
       title: 'Melbourne',
       body: 'Providing professional security services across metropolitan Melbourne, including the northern suburbs and surrounding growth corridors.',
-      x: 443.7, y: 529.4,
     },
     {
       key: 'regional',
       title: 'Regional Victoria',
       body: 'Delivering tailored security solutions to regional businesses, construction sites, commercial properties, and communities across Victoria.',
-      pin: false,
     },
     {
       key: 'donnybrook',
       title: 'Donnybrook',
       body: 'Supporting growing residential developments, construction projects, and local businesses.',
-      x: 446.0, y: 490.7,
     },
     {
       key: 'wallan',
       title: 'Wallan',
       body: 'Reliable security services for commercial properties, construction sites, and local operations.',
-      x: 446.0, y: 474.6,
     },
     {
       key: 'kilmore',
       title: 'Kilmore',
       body: 'Professional security solutions for businesses, retail premises, and construction projects.',
-      x: 442.3, y: 458.1,
     },
     {
       key: 'broadford',
       title: 'Broadford',
       body: 'Dependable security services for construction sites, businesses, and industrial properties.',
-      x: 453.2, y: 445.2,
     },
     {
       key: 'seymour',
       title: 'Seymour',
       body: 'Tailored security coverage for commercial, industrial, and regional facilities.',
-      x: 463.2, y: 420.8,
     },
     {
       key: 'shepparton',
       title: 'Shepparton',
       body: 'Professional security solutions for regional businesses, retail facilities, and industrial operations.',
-      x: 492.2, y: 331.8,
     },
   ],
 };
@@ -135,11 +125,13 @@ export const capabilities = [
   'Crowd control & events',
 ];
 
-// Non-numeric highlights, taken from the supplied copy.
+// Non-numeric highlights. These sit directly under the hero, so they say
+// something the hero does not: how the work is staffed and when it runs,
+// rather than listing the same site types again.
 export const highlights = [
   {
-    label: 'Across Victoria',
-    body: 'Businesses, properties, construction sites, retail, shopping centres, buildings and events.',
+    label: 'Directly employed officers',
+    body: 'Our own licensed, vetted and trained people on your site. No subcontractors, and one point of accountability.',
   },
   {
     label: 'Day, night and after hours',
@@ -247,8 +239,50 @@ export const services = [
   },
 ];
 
+// Used as the lead under the services page heading, which already says
+// "Every site has something different to protect" — so this no longer
+// repeats that sentence back.
 export const servicesIntro =
-  'Every site has something different to protect. It may be a workplace, a building, a retail store, a construction project, a shopping centre or a busy event. AusX Security provides security personnel and security solutions to help clients manage those environments with greater control and confidence. We look at the way a site operates, understand what support is required and provide security around that need.';
+  'A workplace, a building, a retail store, a construction project, a shopping centre or a busy event. AusX Security provides security personnel and security solutions to help clients manage those environments with greater control and confidence. We look at the way a site operates, understand what support is required and provide security around that need.';
+
+// The closing band on the services page. The home page has its own wording in
+// components/Sections.jsx; running the identical block on both pages was the
+// most obvious repetition on the site.
+/* Questions for the contact page. The six FAQs on the home page are about
+   the service; these are about enquiring, so the two sets no longer repeat
+   each other. No response-time promise is made here — AusX has not stated
+   one, and inventing it would be a commitment the client never gave. */
+export const enquiryFaqs = [
+  {
+    q: 'What happens after I send an enquiry?',
+    a: 'We get in touch to talk through the site: where it is, how it operates, what is on it and what you are concerned about. From there we can either quote on what you have described or arrange a time to walk the site with you.',
+  },
+  {
+    q: 'Does a quote or a site inspection cost anything?',
+    a: 'No. Both the quote and the on-site consultation are free and carry no obligation. If our recommendation is not what you were after, you are under no commitment to proceed.',
+  },
+  {
+    q: 'What should I have ready for the inspection?',
+    a: 'Nothing formal. It helps if you can tell us the access points, the hours the site operates, what is kept on site and anything that has already gone wrong — a break-in, trespassing, damage or a near miss. We work the rest out on the walk-through.',
+  },
+  {
+    q: 'Can you quote without visiting the site?',
+    a: 'For a straightforward requirement, yes. For anything involving multiple access points, several buildings or a changing site, we would rather walk it first. A quote written from a description can miss the thing that matters.',
+  },
+  {
+    q: 'Do you cover my area?',
+    a: 'We work across metropolitan Melbourne and regional Victoria, with regular coverage through Donnybrook, Wallan, Kilmore, Broadford, Seymour and Shepparton. If your site sits outside those, ask anyway — it is usually a question of scheduling.',
+  },
+];
+
+export const servicesClosing = {
+  eyebrow: 'Get started',
+  title: 'Not sure which of these your site needs?',
+  body: [
+    'That is the normal starting point, and it is what a site inspection is for. We look at the access points, the hours, what is on the site and what has gone wrong before, then tell you what the site actually needs.',
+    'Sometimes that is an officer at the entrance. Sometimes it is a patrol twice a night and a camera on the gate. You get the recommendation and the quote either way, free and with no obligation.',
+  ],
+};
 
 export const servicesOutro = {
   title: 'Security built around the job',
@@ -260,6 +294,10 @@ export const servicesOutro = {
    first six; the sectors page shows all twelve. */
 export const sectorsIntro = {
   title: 'Different environments. Different risks. Tailored protection.',
+  // Shown on the home page, where only six of the twelve industries appear.
+  // The full lead below belongs to the sectors page.
+  teaser:
+    'A construction site, a shopping centre and a hospital do not face the same risks, and they should not be given the same security. These are the industries we work in most.',
   lead:
     'At AusX Security, we provide security solutions designed around the specific risks and operational requirements of each industry. From construction sites and commercial properties to healthcare facilities and private events, our focus is on protecting people, assets, and business operations.',
   closing: {
