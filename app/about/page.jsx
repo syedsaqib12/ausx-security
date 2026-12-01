@@ -1,5 +1,5 @@
 import Icon from '@/components/Icon';
-import { PageHero, CtaBand, UniformShowcase } from '@/components/Sections';
+import { PageHero, CtaBand } from '@/components/Sections';
 import { about, licences } from '@/site.config';
 
 export const metadata = {
@@ -86,25 +86,32 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <UniformShowcase
-        eyebrow={about.people.eyebrow}
-        title={about.people.title}
-        lead={about.people.body[0]}
-      />
-
       {/* ------------------------------------------------ people & culture - */}
-      <section className="section section--tight">
-        <div className="container narrow">
-          {about.people.body.slice(1).map((p, i) => (
-            <p
-              className="lead"
-              key={p.slice(0, 28)}
-              data-reveal
-              style={{ '--reveal-delay': `${i * 60}ms`, marginBottom: 22 }}
-            >
-              {p}
+      <section className="section">
+        <div className="container">
+          <div className="section-head section-head--center">
+            <p className="eyebrow" data-reveal>{about.people.eyebrow}</p>
+            <h2 data-reveal style={{ '--reveal-delay': '70ms' }}>
+              Stronger teams. Higher standards.{' '}
+              <span className="grad-text">Better security.</span>
+            </h2>
+            <p className="lead" data-reveal style={{ '--reveal-delay': '140ms' }}>
+              {about.people.body[0]}
             </p>
-          ))}
+          </div>
+
+          <div className="narrow">
+            {about.people.body.slice(1).map((p, i) => (
+              <p
+                className="lead"
+                key={p.slice(0, 28)}
+                data-reveal
+                style={{ '--reveal-delay': `${i * 60}ms`, marginBottom: 22 }}
+              >
+                {p}
+              </p>
+            ))}
+          </div>
         </div>
       </section>
 
