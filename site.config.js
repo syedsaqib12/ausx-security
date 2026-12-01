@@ -42,7 +42,9 @@ export const nav = [
   { label: 'About', href: '/about/' },
   { label: 'Services', href: '/services/' },
   { label: 'Sectors', href: '/sectors/' },
-  { label: 'Careers', href: '/careers/' },
+  // Careers is switched off until the client approves its copy. To put it
+  // back: restore this line and rename app/_careers back to app/careers.
+  // { label: 'Careers', href: '/careers/' },
   { label: 'Contact', href: '/contact/' },
 ];
 
