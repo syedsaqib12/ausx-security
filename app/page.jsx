@@ -35,7 +35,7 @@ export default function HomePage() {
 
             <div className="hero__actions" data-reveal style={{ '--reveal-delay': '250ms' }}>
               <Link href="/contact/" className="btn btn--primary">
-                Talk to us about your site
+                Schedule a free on-site consultation
                 <span className="btn-arrow" aria-hidden="true">→</span>
               </Link>
               <Link href="/services/" className="btn btn--ghost">Explore services</Link>

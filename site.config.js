@@ -53,6 +53,7 @@ export const licences = [
 export const credentials = [
   { icon: 'shield', value: licences[0].number, label: 'Security Business Licence' },
   { icon: 'check', value: '$20M', label: 'Public Liability Insurance' },
+  { icon: 'building', value: site.abn.replace(/^ABN\s*/, ''), label: 'ABN' },
 ];
 
 // Capability statements drawn from the supplied copy — NOT accreditation

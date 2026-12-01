@@ -58,16 +58,27 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* The proof layer every competitor site was missing. */}
+        {/* The proof layer every competitor site was missing. Each number is
+            labelled, so a visitor can check either one with the regulator or
+            with the ABR without guessing what they are looking at. */}
         <div className="footer__licences">
-          <span className="footer__licences-label">Security licence</span>
-          <ul className="footer__licences-list">
-            {licences.map((l) => (
-              <li key={l.state}>
-                <strong>{l.state}</strong> {l.number}
-              </li>
-            ))}
-          </ul>
+          <div className="footer__cred">
+            <span className="footer__licences-label">Security Business Licence</span>
+            <ul className="footer__licences-list">
+              {licences.map((l) => (
+                <li key={l.state}>
+                  <strong>{l.state}</strong> {l.number}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="footer__cred">
+            <span className="footer__licences-label">ABN</span>
+            <ul className="footer__licences-list">
+              <li><strong>{site.abn.replace(/^ABN\s*/, '')}</strong></li>
+            </ul>
+          </div>
         </div>
 
         <section className="ack" aria-labelledby="ack-heading">
@@ -91,7 +102,7 @@ export default function Footer() {
         </section>
 
         <div className="footer__bottom">
-          <p>© {year} {site.name}. {site.abn}. All rights reserved.</p>
+          <p>© {year} {site.name}. All rights reserved.</p>
           <ul className="footer__legal">
             <li><Link href="/contact/">Privacy policy</Link></li>
             <li><Link href="/contact/">Terms &amp; conditions</Link></li>

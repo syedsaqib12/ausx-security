@@ -73,11 +73,11 @@
   display: flex;
   align-items: center;
   gap: 28px;
-  height: 106px;
+  height: 122px;
   transition: height 0.4s var(--ease-out);
 }
 
-.header.is-stuck .header__inner { height: 84px; }
+.header.is-stuck .header__inner { height: 96px; }
 
 .brand {
   display: flex;
@@ -89,7 +89,7 @@
 
 /* transparent PNG — no blend mode, no panel edge */
 .brand__mark {
-  height: 68px;
+  height: 84px;
   width: auto;
   object-fit: contain;
   transition: height 0.4s var(--ease-out), filter 0.4s var(--ease-out);
@@ -100,7 +100,7 @@
   filter: brightness(1.18) drop-shadow(0 2px 18px rgba(56, 207, 255, 0.55));
 }
 
-.header.is-stuck .brand__mark { height: 52px; }
+.header.is-stuck .brand__mark { height: 62px; }
 
 .brand__slogan {
   font-family: var(--font-display);
@@ -119,8 +119,8 @@
 
 @media (max-width: 560px) {
   .brand__slogan { display: none; }
-  .brand__mark { height: 50px; }
-  .header.is-stuck .brand__mark { height: 42px; }
+  .brand__mark { height: 60px; }
+  .header.is-stuck .brand__mark { height: 50px; }
 }
 
 .nav {
@@ -692,7 +692,7 @@
   align-items: center;
   padding: clamp(40px, 5vw, 64px) 0;
   border-bottom: 1px solid var(--line);
-  scroll-margin-top: 120px;
+  scroll-margin-top: 136px;
 }
 
 .svcrow:last-child { border-bottom: 0; }
@@ -1773,7 +1773,7 @@
 
 /* The "Book a free site inspection" / "Get a free quote" buttons jump to
    #enquiry, and the sticky header would otherwise sit over the first field. */
-#enquiry { scroll-margin-top: 124px; }
+#enquiry { scroll-margin-top: 140px; }
 
 /* ==========================================================================
    PHONE PASS — everything below is mobile-only polish, layered last so it
@@ -1783,8 +1783,8 @@
 @media (max-width: 640px) {
   /* The header bar is sized for the desktop lockup; on a phone that much
      sticky chrome eats the screen. */
-  .header__inner { height: 78px; }
-  .header.is-stuck .header__inner { height: 68px; }
+  .header__inner { height: 88px; }
+  .header.is-stuck .header__inner { height: 76px; }
 
   /* The long second line ("security partner.") has to fit 327px of content. */
   h1 { font-size: clamp(2.1rem, 9vw, 2.6rem); }
@@ -1815,7 +1815,7 @@
   .footer__soc { width: 44px; height: 44px; }
 
   /* The header is shorter on a phone, so the anchor offset shrinks with it. */
-  #enquiry { scroll-margin-top: 92px; }
+  #enquiry { scroll-margin-top: 102px; }
 
   /* The FAQ summary is a button in all but name. */
   .faq__q { padding-block: 16px; }
@@ -2022,7 +2022,7 @@
 
 .creds__inner {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
 }
 
@@ -2072,7 +2072,8 @@
   color: var(--text-faint);
 }
 
-@media (max-width: 620px) {
+/* Three across needs the room; below this they stack rather than squeeze. */
+@media (max-width: 960px) {
   .creds__inner { grid-template-columns: 1fr; }
   .cred { padding: 20px 0; gap: 14px; }
   .cred + .cred {
@@ -2281,4 +2282,16 @@
 
 @media (prefers-reduced-motion: reduce) {
   .chatpop { animation: none; }
+}
+
+/* The footer credential row carries two labelled blocks now (licence + ABN),
+   so it lays them out side by side instead of as one label and one list. */
+.footer__cred { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 14px; }
+
+@media (min-width: 681px) {
+  .footer__licences { display: flex; flex-wrap: wrap; gap: 14px 48px; align-items: baseline; }
+}
+
+@media (max-width: 680px) {
+  .footer__licences { display: grid; gap: 14px; }
 }
