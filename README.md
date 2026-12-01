@@ -108,38 +108,53 @@ outstanding:
    This is the last thing blocking launch. Once it is in, delete the `robots`
    block in `app/layout.jsx` so the site can be indexed.
 2. **Contact details are done.** `phone`, `phoneHref`, `email`, `address`,
-   `abn` and `domain` in `site.config.js` are the real ones. Social links are
-   still `#` — fill in `site.social` or the three footer icons go nowhere.
-3. **Accreditations.** The scrolling strip now lists plain capability
+   `abn` and `domain` in `site.config.js` are the real ones.
+3. **Careers page — not built yet.** The client has asked for Careers to be its
+   own page (applications, roles, what AusX looks for in an officer). Nothing
+   exists for it: no route, no nav entry, no copy. It needs the client's own
+   wording and a decision on how applications arrive (form, email, or a
+   third-party ATS).
+4. **Social URLs.** `site.social` still holds `#` for LinkedIn, Facebook and
+   Instagram. The side rail filters those out so nothing leads nowhere, which
+   means the rail currently shows phone and email only. Supply the URLs and the
+   icons appear by themselves — in the rail and in the footer.
+5. **Live chat.** The "Chat with us" button opens the real contact channels
+   (call, email, enquiry form) because no chat provider is connected. Add a
+   Tawk.to / Crisp / Intercom snippet to `app/layout.jsx` and swap the button's
+   handler in `components/SideRail.jsx` for the provider's open() call.
+6. **Public liability figure.** The credential bar under the hero publishes
+   `$20M` from `credentials` in `site.config.js`. Check it against the current
+   certificate of currency — it is a factual claim about cover.
+7. **Accreditations.** The scrolling strip now lists plain capability
    statements, not memberships. If AusX holds ASIAL/ISO memberships, insurances
    or a labour-hire licence, add them to `capabilities` once confirmed.
-4. **No statistics or testimonials are published.** Both were removed rather
+8. **No statistics or testimonials are published.** Both were removed rather
    than invented. Supply real figures (officers, sites, response times) and real
    client references and they can be added back — the components still exist.
-5. **Name the Traditional Custodians** in `acknowledgement.nations`. It is
+9. **Name the Traditional Custodians** in `acknowledgement.nations`. It is
    `null`, so the footer uses generic wording. Look up the correct Peoples for
    where AusX actually operates.
-6. **Logo.** `public/brand/ausx-logo.png` is a transparent PNG generated from
+10. **Logo.** `public/brand/ausx-logo.png` is a transparent PNG generated from
    the supplied JPEG by `tools-logo-to-png.py` (luminance-to-alpha, so the
    artwork's own glow becomes soft alpha instead of a dark rectangle). It looks
    right on dark backgrounds; on a light background the glow reads as a faint
    blue haze. If you have the original vector or a transparent export from the
    designer, drop it in and it will be sharper still. The source JPEG is kept
    alongside it and is no longer referenced by the site.
-7. **Connect the contact form.** It currently opens the visitor's mail client
+11. **Connect the contact form.** It currently opens the visitor's mail client
    with the fields pre-filled, because static hosting has no server. Swap
    `handleSubmit` in `components/ContactForm.jsx` for a POST to Formspree,
    Netlify Forms, or your own endpoint.
-8. **Service artwork is custom SVG**, not stock photography — see
+12. **Service artwork is custom SVG**, not stock photography — see
    `components/ServiceArt.jsx`, one scene per service slug. Nothing was taken
    from an image search: photographs found that way are copyrighted and using
    them on a commercial site is a real legal risk. If you want photography
    instead, commission a shoot of your own officers (strongest option, and it
    is what the competitor sites lack) or buy licensed stock, then swap the
    `<ServiceArt>` calls for `<img>`.
-9. **Add real photography** of officers and sites. The uniform mockups carry the
+13. **Add real photography** of officers and sites. The uniform mockups carry the
    hero, About and the uniform showcase today.
-10. **Flag artwork.** The three flags in the Acknowledgement of Country are hand
+14. **Flag artwork.** The three flags in the Acknowledgement of Country are hand
    drawn as inline SVG in `components/Flags.jsx` — close, but not the official
    artwork. Drop official files into `public/brand/` and swap for `<img>` if you
    want exact reproductions.

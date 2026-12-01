@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { site, highlights, capabilities, approach, commitments } from '@/site.config';
+import { site, highlights, capabilities, approach, commitments, credentials } from '@/site.config';
 import Icon from './Icon';
 import ServiceArt from './ServiceArt';
 
@@ -107,6 +107,35 @@ export function PageHero({ eyebrow, title, lead, children }) {
         )}
       </div>
       <div className="pagehero__fade" aria-hidden="true" />
+    </section>
+  );
+}
+
+/* ------------------------------------------------------- credential bar --- */
+/* The licence number and the insurance cover, directly under the hero. This
+   is the proof layer: a visitor can check the number with the regulator
+   before they ring. */
+export function CredentialBar() {
+  return (
+    <section className="creds" aria-label="Licences and insurance">
+      <div className="container creds__inner">
+        {credentials.map((c, i) => (
+          <div
+            className="cred"
+            key={c.label}
+            data-reveal
+            style={{ '--reveal-delay': `${i * 110}ms` }}
+          >
+            <span className="cred__mark" aria-hidden="true">
+              <Icon name={c.icon} size={19} />
+            </span>
+            <span className="cred__text">
+              <span className="cred__value">{c.value}</span>
+              <span className="cred__label">{c.label}</span>
+            </span>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }

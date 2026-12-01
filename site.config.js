@@ -46,6 +46,15 @@ export const licences = [
   { state: 'VIC', number: '000-000-00S' },
 ];
 
+// Shown in the credential bar directly under the hero on the home page.
+// The licence number comes from `licences` above and is STILL A PLACEHOLDER.
+// The insurance figure is the client's own stated cover — confirm it against
+// the certificate of currency before this page is indexed.
+export const credentials = [
+  { icon: 'shield', value: licences[0].number, label: 'Security Business Licence' },
+  { icon: 'check', value: '$20M', label: 'Public Liability Insurance' },
+];
+
 // Capability statements drawn from the supplied copy — NOT accreditation
 // claims. Add real memberships (ASIAL, ISO, insurances) only once confirmed.
 export const capabilities = [

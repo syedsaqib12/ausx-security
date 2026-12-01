@@ -3,6 +3,7 @@ import './components.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ScrollFX from '@/components/ScrollFX';
+import SideRail from '@/components/SideRail';
 import { site } from '@/site.config';
 
 export const metadata = {
@@ -47,6 +48,7 @@ export default function RootLayout({ children }) {
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <SideRail />
         <ScrollFX />
       </body>
     </html>

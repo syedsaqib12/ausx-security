@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Icon from '@/components/Icon';
-import { StarField, TrustStrip, StatsBand, CtaBand, ServiceCard, ApproachSection, CommitmentsSection } from '@/components/Sections';
+import { StarField, TrustStrip, StatsBand, CtaBand, ServiceCard, ApproachSection, CommitmentsSection, CredentialBar } from '@/components/Sections';
 import { site, services, sectors, sectorsIntro, faqs } from '@/site.config';
 
 export default function HomePage() {
@@ -69,6 +69,7 @@ export default function HomePage() {
         <div className="hero__fade" aria-hidden="true" />
       </section>
 
+      <CredentialBar />
       <TrustStrip />
       <StatsBand />
 

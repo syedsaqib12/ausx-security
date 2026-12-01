@@ -2010,3 +2010,275 @@
   .rstage.is-live .rstage__dot::before { animation: none; display: none; }
   .btn--primary { transform: none; }
 }
+
+/* ==========================================================================
+   CREDENTIAL BAR — licence number and insurance cover, under the hero
+   ========================================================================== */
+.creds {
+  position: relative;
+  border-block: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(26, 43, 87, .40), rgba(19, 35, 63, .25));
+}
+
+.creds__inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+}
+
+.cred {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 26px 8px;
+}
+
+/* The divider sits between the two, never on the outside edges. */
+.cred + .cred {
+  border-left: 1px solid var(--line);
+  padding-left: clamp(18px, 4vw, 54px);
+}
+
+.cred__mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 12px;
+  color: var(--cyan);
+  background: rgba(56, 207, 255, .10);
+  border: 1px solid rgba(56, 207, 255, .26);
+}
+
+.cred__text { display: block; }
+
+.cred__value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1rem + 1.1vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: var(--chrome-hi);
+  line-height: 1.1;
+}
+
+.cred__label {
+  display: block;
+  margin-top: 5px;
+  font-size: .76rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+@media (max-width: 620px) {
+  .creds__inner { grid-template-columns: 1fr; }
+  .cred { padding: 20px 0; gap: 14px; }
+  .cred + .cred {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding-left: 0;
+  }
+}
+
+/* ==========================================================================
+   SIDE RAIL + CHAT DOCK
+   ========================================================================== */
+.rail-fix {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  z-index: 90;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.rail-fix__item {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  color: var(--chrome-hi);
+  background: rgba(26, 43, 87, .92);
+  border: 1px solid var(--line);
+  border-right: 0;
+  backdrop-filter: blur(10px);
+  transition: background .3s var(--ease-out), color .3s var(--ease-out);
+}
+
+.rail-fix__item + .rail-fix__item { border-top: 0; }
+.rail-fix__item:first-child { border-top-left-radius: 12px; }
+
+.rail-fix__item--social {
+  font-family: var(--font-display);
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.rail-fix__item:hover {
+  background: linear-gradient(118deg, var(--blue), var(--cyan));
+  color: #04142B;
+}
+
+/* The label slides out of the edge on hover, so the rail stays narrow. */
+.rail-fix__tip {
+  position: absolute;
+  right: 100%;
+  margin-right: 8px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+  font-size: .8rem;
+  color: var(--chrome-hi);
+  background: rgba(14, 26, 54, .96);
+  border: 1px solid var(--line);
+  opacity: 0;
+  transform: translateX(8px);
+  pointer-events: none;
+  transition: opacity .3s var(--ease-out), transform .3s var(--ease-out);
+}
+
+.rail-fix__item:hover .rail-fix__tip,
+.rail-fix__item:focus-visible .rail-fix__tip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* The vertical call-to-action at the foot of the rail. */
+.rail-fix__book {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 13px;
+  border-bottom-left-radius: 12px;
+  writing-mode: vertical-rl;
+  font-family: var(--font-display);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #04142B;
+  background: linear-gradient(180deg, var(--cyan), var(--blue));
+  transition: filter .3s var(--ease-out);
+}
+
+.rail-fix__book svg { transform: rotate(90deg); }
+.rail-fix__book:hover { filter: brightness(1.12); }
+
+/* ------------------------------------------------------------ chat dock --- */
+.chatdock {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.chatbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: .86rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: #04142B;
+  background: linear-gradient(118deg, var(--blue), var(--cyan));
+  box-shadow: 0 16px 40px -14px rgba(56, 207, 255, .6);
+  transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+}
+
+.chatbtn:hover { transform: translateY(-2px); box-shadow: 0 20px 48px -14px rgba(56, 207, 255, .75); }
+.chatbtn.is-open svg { transform: rotate(45deg); }
+
+.chatpop {
+  width: min(320px, calc(100vw - 44px));
+  padding: 18px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(165deg, rgba(26, 43, 87, .97), rgba(19, 35, 63, .97));
+  border: 1px solid rgba(56, 207, 255, .26);
+  box-shadow: 0 30px 70px -28px rgba(6, 14, 34, .9);
+  backdrop-filter: blur(14px);
+  animation: chatpop-in .3s var(--ease-out);
+}
+
+@keyframes chatpop-in {
+  from { opacity: 0; transform: translateY(10px) scale(.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+.chatpop__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+}
+
+.chatpop__close {
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--text-faint);
+  padding: 0 4px;
+}
+.chatpop__close:hover { color: var(--cyan); }
+
+.chatpop__intro {
+  margin: 6px 0 14px;
+  font-size: .82rem;
+  color: var(--text-faint);
+}
+
+.chatpop__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(14, 26, 54, .5);
+  transition: border-color .3s var(--ease-out), background .3s var(--ease-out);
+}
+
+.chatpop__row + .chatpop__row { margin-top: 9px; }
+.chatpop__row:hover { border-color: rgba(56, 207, 255, .45); background: rgba(56, 207, 255, .07); }
+
+.chatpop__ico {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 10px;
+  color: var(--cyan);
+  background: rgba(56, 207, 255, .1);
+  border: 1px solid rgba(56, 207, 255, .26);
+}
+
+.chatpop__row strong { display: block; font-size: .9rem; }
+.chatpop__row small { display: block; font-size: .78rem; color: var(--text-faint); }
+
+/* The rail needs room beside the content; under this width it would sit on
+   top of the page, so it goes and the chat button carries the contact. */
+@media (max-width: 1180px) {
+  .rail-fix { display: none; }
+}
+
+@media (max-width: 640px) {
+  .chatdock { right: 14px; bottom: 14px; }
+  .chatbtn { padding: 11px 16px; font-size: .8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chatpop { animation: none; }
+}
