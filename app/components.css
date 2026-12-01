@@ -33,22 +33,16 @@
 
 .utility__item { display: inline-flex; align-items: center; gap: 7px; }
 .utility__sep { flex: 1; }
-.utility__phone {
-  color: var(--cyan);
-  font-weight: 600;
-  transition: color 0.3s var(--ease-out);
-}
-.utility__phone:hover { color: var(--cyan-soft); }
-
 @media (max-width: 900px) {
   .utility__item--hide-sm { display: none; }
 }
 
-/* on a phone the strip keeps the phone number only — nothing wraps */
+/* On a phone the strip carries the hours line on its own: the email is
+   already hidden above, so nothing is left to space apart. */
 @media (max-width: 640px) {
-  .utility__inner { height: 36px; justify-content: flex-end; }
-  .utility__inner > .utility__item:first-child,
+  .utility__inner { height: 36px; justify-content: center; }
   .utility__sep { display: none; }
+  .utility__item { font-size: .7rem; }
 }
 
 /* ---------------------------------------------------------------- header --- */
@@ -2084,92 +2078,8 @@
 }
 
 /* ==========================================================================
-   SIDE RAIL + CHAT DOCK
+   CHAT DOCK
    ========================================================================== */
-.rail-fix {
-  position: fixed;
-  top: 50%;
-  right: 0;
-  z-index: 90;
-  transform: translateY(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-}
-
-.rail-fix__item {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  color: var(--chrome-hi);
-  background: rgba(26, 43, 87, .92);
-  border: 1px solid var(--line);
-  border-right: 0;
-  backdrop-filter: blur(10px);
-  transition: background .3s var(--ease-out), color .3s var(--ease-out);
-}
-
-.rail-fix__item + .rail-fix__item { border-top: 0; }
-.rail-fix__item:first-child { border-top-left-radius: 12px; }
-
-.rail-fix__item--social {
-  font-family: var(--font-display);
-  font-size: .82rem;
-  font-weight: 700;
-  letter-spacing: .02em;
-}
-
-.rail-fix__item:hover {
-  background: linear-gradient(118deg, var(--blue), var(--cyan));
-  color: #04142B;
-}
-
-/* The label slides out of the edge on hover, so the rail stays narrow. */
-.rail-fix__tip {
-  position: absolute;
-  right: 100%;
-  margin-right: 8px;
-  padding: 7px 12px;
-  border-radius: 8px;
-  white-space: nowrap;
-  font-size: .8rem;
-  color: var(--chrome-hi);
-  background: rgba(14, 26, 54, .96);
-  border: 1px solid var(--line);
-  opacity: 0;
-  transform: translateX(8px);
-  pointer-events: none;
-  transition: opacity .3s var(--ease-out), transform .3s var(--ease-out);
-}
-
-.rail-fix__item:hover .rail-fix__tip,
-.rail-fix__item:focus-visible .rail-fix__tip {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-/* The vertical call-to-action at the foot of the rail. */
-.rail-fix__book {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 16px 13px;
-  border-bottom-left-radius: 12px;
-  writing-mode: vertical-rl;
-  font-family: var(--font-display);
-  font-size: .78rem;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: #04142B;
-  background: linear-gradient(180deg, var(--cyan), var(--blue));
-  transition: filter .3s var(--ease-out);
-}
-
-.rail-fix__book svg { transform: rotate(90deg); }
-.rail-fix__book:hover { filter: brightness(1.12); }
 
 /* ------------------------------------------------------------ chat dock --- */
 .chatdock {
@@ -2270,12 +2180,6 @@
 
 .chatpop__row strong { display: block; font-size: .9rem; }
 .chatpop__row small { display: block; font-size: .78rem; color: var(--text-faint); }
-
-/* The rail needs room beside the content; under this width it would sit on
-   top of the page, so it goes and the chat button carries the contact. */
-@media (max-width: 1180px) {
-  .rail-fix { display: none; }
-}
 
 @media (max-width: 640px) {
   .chatdock { right: 14px; bottom: 14px; }
@@ -2624,11 +2528,8 @@
    comfortable measure and centred. */
 .stats__grid { max-width: 920px; margin-inline: auto; }
 
-/* WhatsApp gets its own colour in the rail and the chat panel — it is a
-   different channel from a call or an email, and the green is what people
-   look for. */
-.rail-fix__item--wa { color: #5BE584; }
-.rail-fix__item--wa:hover { background: #25D366; color: #06331A; }
+/* WhatsApp gets its own colour in the chat panel — it is a different channel
+   from a call or an email, and the green is what people look for. */
 
 .chatpop__row--wa .chatpop__ico {
   color: #5BE584;
