@@ -38,6 +38,10 @@ export default function Header() {
             {site.hours}
           </span>
           <span className="utility__sep" aria-hidden="true" />
+          <a className="utility__item utility__phone" href={site.mobileHref}>
+            <Icon name="phone" size={14} />
+            {site.mobile}
+          </a>
           <a className="utility__item utility__item--hide-sm" href={`mailto:${site.email}`}>
             <Icon name="mail" size={14} />
             {site.email}
@@ -66,11 +70,6 @@ export default function Header() {
           </nav>
 
           <div className="header__actions">
-            <a href={site.phoneHref} className="header__phone">
-              <span className="header__phone-pulse" aria-hidden="true" />
-              <Icon name="phone" size={16} />
-              <span>{site.phone}</span>
-            </a>
             <Link href="/contact/" className="btn btn--primary btn--sm header__cta">
               Request a quote
               <span className="btn-arrow" aria-hidden="true">→</span>
@@ -105,8 +104,8 @@ export default function Header() {
           ))}
         </nav>
         <div className="drawer__foot">
-          <a href={site.phoneHref} className="btn btn--ghost">
-            <Icon name="phone" size={16} /> {site.phone}
+          <a href={site.mobileHref} className="btn btn--ghost">
+            <Icon name="phone" size={16} /> {site.mobile}
           </a>
           <Link href="/contact/" className="btn btn--primary">
             Request a quote <span className="btn-arrow" aria-hidden="true">→</span>

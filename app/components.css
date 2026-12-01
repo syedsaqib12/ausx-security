@@ -33,16 +33,22 @@
 
 .utility__item { display: inline-flex; align-items: center; gap: 7px; }
 .utility__sep { flex: 1; }
+.utility__phone {
+  color: var(--cyan);
+  font-weight: 600;
+  transition: color 0.3s var(--ease-out);
+}
+.utility__phone:hover { color: var(--cyan-soft); }
 @media (max-width: 900px) {
   .utility__item--hide-sm { display: none; }
 }
 
-/* On a phone the strip carries the hours line on its own: the email is
-   already hidden above, so nothing is left to space apart. */
+/* On a phone the strip keeps the number alone — the hours line and the email
+   will not fit beside it, and the number is the half that gets tapped. */
 @media (max-width: 640px) {
-  .utility__inner { height: 36px; justify-content: center; }
+  .utility__inner { height: 36px; justify-content: flex-end; }
+  .utility__inner > .utility__item:first-child,
   .utility__sep { display: none; }
-  .utility__item { font-size: .7rem; }
 }
 
 /* ---------------------------------------------------------------- header --- */
@@ -159,30 +165,6 @@
   gap: 14px;
   margin-left: 8px;
 }
-
-.header__phone {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--text);
-  padding-left: 16px;
-}
-
-.header__phone-pulse {
-  position: absolute;
-  left: 0; top: 50%;
-  width: 7px; height: 7px;
-  margin-top: -3.5px;
-  border-radius: 50%;
-  background: var(--cyan);
-  animation: pulse-ring 2.4s infinite;
-}
-
-@media (max-width: 1140px) { .header__phone { display: none; } }
 
 @media (max-width: 1000px) {
   .nav { display: none; }
