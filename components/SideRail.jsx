@@ -14,9 +14,10 @@ import Icon from './Icon';
  * nowhere is worse than no icon, so those are filtered out until real URLs
  * are supplied.
  *
- * There is no live-chat provider connected, so the chat button opens the real
- * contact channels rather than pretending an agent is waiting. Drop in a
- * Tawk.to / Crisp / Intercom snippet and this becomes a real chat.
+ * The chat button opens the real contact channels. WhatsApp leads, since that
+ * is an actual conversation on the number AusX answers; call, email and the
+ * enquiry form follow. No chat-widget provider is connected, and nothing here
+ * pretends an agent is sitting in a window waiting.
  */
 
 const SOCIAL = [
@@ -53,6 +54,22 @@ export default function SideRail() {
         <a className="rail-fix__item" href={site.phoneHref} aria-label={`Call ${site.phone}`}>
           <Icon name="phone" size={17} />
           <span className="rail-fix__tip">{site.phone}</span>
+        </a>
+
+        <a className="rail-fix__item" href={site.mobileHref} aria-label={`Call ${site.mobile}`}>
+          <Icon name="concierge" size={17} />
+          <span className="rail-fix__tip">{site.mobile}</span>
+        </a>
+
+        <a
+          className="rail-fix__item rail-fix__item--wa"
+          href={site.whatsapp}
+          target="_blank"
+          rel="noreferrer noopener"
+          aria-label={`WhatsApp ${site.mobile}`}
+        >
+          <Icon name="whatsapp" size={18} />
+          <span className="rail-fix__tip">WhatsApp {site.mobile}</span>
         </a>
 
         <a
@@ -99,11 +116,24 @@ export default function SideRail() {
             </div>
             <p className="chatpop__intro">{site.hours}.</p>
 
+            <a
+              className="chatpop__row chatpop__row--wa"
+              href={site.whatsapp}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              <span className="chatpop__ico"><Icon name="whatsapp" size={17} /></span>
+              <span>
+                <strong>WhatsApp us</strong>
+                <small>{site.mobile}</small>
+              </span>
+            </a>
+
             <a className="chatpop__row" href={site.phoneHref}>
               <span className="chatpop__ico"><Icon name="phone" size={16} /></span>
               <span>
                 <strong>Call us</strong>
-                <small>{site.phone}</small>
+                <small>{site.phone} or {site.mobile}</small>
               </span>
             </a>
 

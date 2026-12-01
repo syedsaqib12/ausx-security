@@ -160,6 +160,15 @@ const PATHS = {
       <path d="M11.1 19.4v2.8M8.4 22.2h5.4" />
     </>
   ),
+  /* A handset in a speech bubble: the universal shorthand for chat-by-phone.
+     Deliberately not a copy of the WhatsApp brand mark — a rough imitation of
+     a trademark is worse than an honest generic glyph, and it is labelled. */
+  whatsapp: (
+    <>
+      <path d="M20.6 11.6a8.6 8.6 0 0 1-12.6 7.6L3.6 20.4l1.3-4.3A8.6 8.6 0 1 1 20.6 11.6Z" />
+      <path d="M9.4 8.4c.5-.1.9.1 1.1.5l.6 1.3c.1.3.1.6-.1.8l-.5.6a5.6 5.6 0 0 0 2.6 2.6l.6-.5c.2-.2.5-.2.8-.1l1.3.6c.4.2.6.6.5 1.1-.2.9-1 1.4-1.9 1.3A7.4 7.4 0 0 1 8.1 10c-.1-.9.4-1.5 1.3-1.6Z" />
+    </>
+  ),
   plus: <path d="M12 5v14M5 12h14" />,
 };
 

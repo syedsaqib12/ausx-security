@@ -38,13 +38,13 @@ export default function Header() {
             {site.hours}
           </span>
           <span className="utility__sep" aria-hidden="true" />
-          <span className="utility__item utility__item--hide-sm">
-            <Icon name="pin" size={14} />
-            Security services across {site.state}
-          </span>
-          <a className="utility__item utility__phone" href={site.phoneHref}>
+          <a className="utility__item utility__phone" href={site.mobileHref}>
             <Icon name="phone" size={14} />
-            {site.phone}
+            {site.mobile}
+          </a>
+          <a className="utility__item utility__item--hide-sm" href={`mailto:${site.email}`}>
+            <Icon name="mail" size={14} />
+            {site.email}
           </a>
         </div>
       </div>

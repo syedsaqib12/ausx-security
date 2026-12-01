@@ -14,6 +14,11 @@ export const site = {
   state: 'Victoria',
   phone: '1800 241 323',
   phoneHref: 'tel:1800241323',
+  // Direct mobile. Also the WhatsApp number: wa.me wants the international
+  // form with no plus and no spaces.
+  mobile: '+61 433 310 090',
+  mobileHref: 'tel:+61433310090',
+  whatsapp: 'https://wa.me/61433310090',
   email: 'info@ausxsecurity.com.au',
   address: '8 Serenade St, Donnybrook VIC 3064',
   abn: 'ABN 93 703 763 893',

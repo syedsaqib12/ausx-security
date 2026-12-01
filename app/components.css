@@ -2206,7 +2206,9 @@
   width: min(320px, calc(100vw - 44px));
   padding: 18px;
   border-radius: var(--radius-lg);
-  background: linear-gradient(165deg, rgba(26, 43, 87, .97), rgba(19, 35, 63, .97));
+  /* Solid, not translucent: it opens over the hero photograph and the rows
+     have to stay readable against whatever is behind them. */
+  background: linear-gradient(165deg, #1A2B57, #122039);
   border: 1px solid rgba(56, 207, 255, .26);
   box-shadow: 0 30px 70px -28px rgba(6, 14, 34, .9);
   backdrop-filter: blur(14px);
@@ -2621,3 +2623,20 @@
    each for two short lines of text, which reads as empty; this keeps them to a
    comfortable measure and centred. */
 .stats__grid { max-width: 920px; margin-inline: auto; }
+
+/* WhatsApp gets its own colour in the rail and the chat panel — it is a
+   different channel from a call or an email, and the green is what people
+   look for. */
+.rail-fix__item--wa { color: #5BE584; }
+.rail-fix__item--wa:hover { background: #25D366; color: #06331A; }
+
+.chatpop__row--wa .chatpop__ico {
+  color: #5BE584;
+  background: rgba(37, 211, 102, .12);
+  border-color: rgba(37, 211, 102, .34);
+}
+
+.chatpop__row--wa:hover {
+  border-color: rgba(37, 211, 102, .5);
+  background: rgba(37, 211, 102, .09);
+}
