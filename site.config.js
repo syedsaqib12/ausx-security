@@ -140,14 +140,6 @@ export const highlights = [
     label: 'Day, night and after hours',
     body: 'A static officer through the shift, or patrols that check a site once the workforce has gone.',
   },
-  {
-    label: 'Built around the site',
-    body: 'We look at how a site operates and where the risks are, instead of forcing one model onto it.',
-  },
-  {
-    label: 'People who represent you',
-    body: 'Professional, presentable, alert and respectful — often the first person a visitor meets.',
-  },
 ];
 
 export const services = [

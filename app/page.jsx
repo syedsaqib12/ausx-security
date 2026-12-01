@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Icon from '@/components/Icon';
-import { StarField, TrustStrip, CtaBand, ServiceCard, ApproachSection, CommitmentsSection, CredentialBar } from '@/components/Sections';
+import { StarField, TrustStrip, StatsBand, CtaBand, ServiceCard, ApproachSection, CommitmentsSection, CredentialBar } from '@/components/Sections';
 import ServiceAreas from '@/components/ServiceAreas';
 import { site, services, sectors, sectorsIntro, faqs } from '@/site.config';
 
@@ -72,6 +72,7 @@ export default function HomePage() {
 
       <CredentialBar />
       <TrustStrip />
+      <StatsBand />
 
       {/* ======================================================== SERVICES */}
       <section className="section">

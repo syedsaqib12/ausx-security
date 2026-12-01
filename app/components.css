@@ -2616,3 +2616,8 @@
   .cred + .cred { padding-top: 18px; }
   .cred { padding-bottom: 18px; }
 }
+
+/* The band is down to two cards. Across the full 1240px they stretch to 586px
+   each for two short lines of text, which reads as empty; this keeps them to a
+   comfortable measure and centred. */
+.stats__grid { max-width: 920px; margin-inline: auto; }
