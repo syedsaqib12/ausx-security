@@ -1,27 +1,36 @@
 'use client';
 
 import { useState } from 'react';
-import { serviceAreas } from '@/site.config';
-import { VIC_PATH, VIC_VIEWBOX } from './victoria-outline';
+import { serviceAreas, site } from '@/site.config';
 import Icon from './Icon';
 
 /**
- * The service-area section: the copy and the area cards on one side, a map of
- * Victoria on the other.
+ * The service-area section: the copy and the area cards on one side, a Google
+ * map on the other.
  *
- * The map is a drawn outline, not an embedded map service. That keeps the
- * section themeable, costs no third-party script or tile requests, and sends
- * no visitor's address to a tile server — the reference site loads Leaflet and
- * OpenStreetMap tiles to show the same four pins.
+ * The map is Google's own embed (the keyless `output=embed` form), so it needs
+ * no API key and no script of ours. Picking an area card re-points the map at
+ * that town; the default view holds the whole state.
  *
- * Hovering or focusing a card lifts its pin, and hovering a pin lifts its
- * card. Most of the towns sit within about 40km of each other on the Hume
- * corridor, so at state scale their pins nearly touch; the link is what makes
- * them readable.
+ * Google loads the frame, which means the frame can see the visitor the way
+ * any Google Maps page would. That is the trade for a real, pannable map.
  */
+
+/* Each area resolves to a plain place query. Google is good at these, and a
+   query beats coordinates here because the label on the map then reads as the
+   town's name rather than a dropped pin. */
+function mapQuery(area) {
+  if (!area) return { q: 'Victoria, Australia', z: 6 };
+  if (area.key === 'regional') return { q: 'Victoria, Australia', z: 6 };
+  if (area.key === 'melbourne') return { q: 'Melbourne, Victoria, Australia', z: 10 };
+  return { q: `${area.title}, Victoria, Australia`, z: 12 };
+}
+
 export default function ServiceAreas() {
   const [active, setActive] = useState(null);
-  const pins = serviceAreas.areas.filter((a) => a.pin !== false);
+  const area = serviceAreas.areas.find((a) => a.key === active) || null;
+  const { q, z } = mapQuery(area);
+  const src = `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=${z}&hl=en&output=embed`;
 
   return (
     <section className="section areas">
@@ -46,10 +55,7 @@ export default function ServiceAreas() {
                 <button
                   type="button"
                   className={`areacard${active === a.key ? ' is-active' : ''}`}
-                  onMouseEnter={() => setActive(a.key)}
-                  onMouseLeave={() => setActive(null)}
-                  onFocus={() => setActive(a.key)}
-                  onBlur={() => setActive(null)}
+                  onClick={() => setActive(active === a.key ? null : a.key)}
                   aria-pressed={active === a.key}
                   data-reveal
                   style={{ '--reveal-delay': `${(i % 2) * 70}ms` }}
@@ -66,58 +72,23 @@ export default function ServiceAreas() {
         </div>
 
         <div className="areas__map" data-reveal="right" style={{ '--reveal-delay': '120ms' }}>
-          <div className="vicmap">
-            <svg
-              viewBox={VIC_VIEWBOX}
-              className="vicmap__svg"
-              role="img"
-              aria-label="Map of Victoria showing the areas AusX Security covers"
-            >
-              <path className="vicmap__shape" d={VIC_PATH} />
-              <path className="vicmap__edge" d={VIC_PATH} />
-
-              {pins.map((a) => {
-                const on = active === a.key;
-                return (
-                  <g
-                    key={a.key}
-                    className={`vicpin${on ? ' is-on' : ''}`}
-                    onMouseEnter={() => setActive(a.key)}
-                    onMouseLeave={() => setActive(null)}
-                  >
-                    <circle className="vicpin__halo" cx={a.x} cy={a.y} r="26" />
-                    <circle className="vicpin__hit" cx={a.x} cy={a.y} r="20" />
-                    <circle className="vicpin__dot" cx={a.x} cy={a.y} r="8" />
-                  </g>
-                );
-              })}
-
-              {pins.map((a) => {
-                if (active !== a.key) return null;
-                const flip = a.x > 620;
-                return (
-                  <g key={`${a.key}-label`} className="viclabel" aria-hidden="true">
-                    <rect
-                      x={flip ? a.x - 24 - a.title.length * 17 : a.x + 24}
-                      y={a.y - 21}
-                      width={a.title.length * 17 + 26}
-                      height="42"
-                      rx="10"
-                    />
-                    <text
-                      x={flip ? a.x - 11 - a.title.length * 17 : a.x + 37}
-                      y={a.y + 7}
-                    >
-                      {a.title}
-                    </text>
-                  </g>
-                );
-              })}
-            </svg>
-
-            <p className="vicmap__foot">
+          <div className="gmap">
+            <iframe
+              className="gmap__frame"
+              title={`Map of ${q}`}
+              src={src}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+            <p className="gmap__foot">
               <Icon name="pin" size={14} />
-              Hover an area to find it on the map
+              {area ? `Showing ${area.title}` : `Head office: ${site.address}`}
+              {area && (
+                <button type="button" className="gmap__reset" onClick={() => setActive(null)}>
+                  Show all of Victoria
+                </button>
+              )}
             </p>
           </div>
         </div>

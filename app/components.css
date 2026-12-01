@@ -2265,79 +2265,53 @@
 }
 
 /* ------------------------------------------------------------- the map --- */
-.vicmap {
+/* Google's embed is a light map inside a dark page, so it sits in a framed
+   plate with a little inset shadow: it reads as a map in a window rather than
+   a bright rectangle dropped on the section. */
+.gmap {
   position: relative;
-  padding: 22px;
+  padding: 14px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--line);
   background: linear-gradient(165deg, rgba(26, 43, 87, .5), rgba(19, 35, 63, .55));
 }
 
-.vicmap__svg { width: 100%; height: auto; overflow: visible; }
-
-.vicmap__shape {
-  fill: rgba(56, 207, 255, .07);
-  stroke: none;
+.gmap__frame {
+  display: block;
+  width: 100%;
+  height: 430px;
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 8px);
+  background: #1A2B57;
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
-/* The outline is drawn as its own stroke on top of the fill so the coast
-   stays crisp when the fill is this faint. */
-.vicmap__edge {
-  fill: none;
-  stroke: rgba(56, 207, 255, .45);
-  stroke-width: 2.4;
-  stroke-linejoin: round;
-}
-
-.vicpin { cursor: pointer; }
-.vicpin__hit { fill: transparent; }
-
-.vicpin__halo {
-  fill: rgba(56, 207, 255, .14);
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: opacity .35s var(--ease-out), transform .35s var(--ease-out);
-}
-
-.vicpin__dot {
-  fill: var(--cyan);
-  stroke: #0E1A36;
-  stroke-width: 3;
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform .35s var(--ease-out), fill .35s var(--ease-out);
-}
-
-.vicpin.is-on .vicpin__halo { opacity: 1; transform: scale(1.25); }
-.vicpin.is-on .vicpin__dot { transform: scale(1.5); fill: var(--chrome-hi); }
-.vicpin:hover .vicpin__dot { transform: scale(1.35); }
-
-.viclabel rect {
-  fill: rgba(14, 26, 54, .96);
-  stroke: rgba(56, 207, 255, .5);
-  stroke-width: 1.6;
-}
-
-.viclabel text {
-  fill: var(--chrome-hi);
-  font-family: var(--font-display);
-  font-size: 30px;
-  font-weight: 700;
-}
-
-.vicmap__foot {
+.gmap__foot {
   display: flex;
   align-items: center;
-  justify-content: center;
+  flex-wrap: wrap;
   gap: 8px;
-  margin: 10px 0 0;
+  margin: 12px 2px 2px;
   font-size: .78rem;
-  letter-spacing: .04em;
+  letter-spacing: .03em;
   color: var(--text-faint);
 }
 
-.vicmap__foot svg { color: var(--cyan); }
+.gmap__foot svg { color: var(--cyan); flex: none; }
+
+.gmap__reset {
+  margin-left: auto;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--chrome-hi);
+  font-size: .75rem;
+  cursor: pointer;
+  transition: border-color .3s var(--ease-out), color .3s var(--ease-out);
+}
+
+.gmap__reset:hover { border-color: var(--cyan); color: var(--cyan); }
 
 @media (max-width: 980px) {
   .areas__grid { grid-template-columns: 1fr; }
@@ -2348,13 +2322,12 @@
 
 @media (max-width: 560px) {
   .areagrid { grid-template-columns: 1fr; }
-  .vicmap { padding: 14px; }
-  /* No hover on a touch screen, so the prompt would be a lie. */
-  .vicmap__foot { display: none; }
+  .gmap { padding: 10px; }
+  .gmap__frame { height: 320px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .areacard, .vicpin__dot, .vicpin__halo { transition: none; }
+  .areacard, .gmap__reset { transition: none; }
 }
 
 /* A service's own closing line, where it has one — set as a plate so it reads
