@@ -111,10 +111,11 @@ Three things are deliberately not inverted:
 - **The top strip and the footer stay dark in both themes.** They frame the
   page and carry the logo and the flags. Inside them the dark theme's text
   tokens are redeclared, so they do not render dark type on dark navy.
-- **The logo keeps a dark plate on the light theme.** It is bright blue with
-  white chrome, drawn for a dark ground; on a light page its highlights
-  disappear. The plate keeps the real mark rather than substituting a flat
-  recolour of it.
+- **The header stays dark too, for the logo's sake.** The mark is 60% white
+  and pale chrome, measured, drawn for a dark ground. On a light header it
+  washes out, and a plate behind it reads as a patch stuck on the page. A
+  dark header is the honest fix: the brand's own navy across the top, with
+  the mark on the ground it was drawn for.
 - **The accent darkens.** `#38CFFF` on a light page is about 1.5:1 — far under
   the 4.5:1 body text needs — so the light theme uses `#0A6E96`. Every text
   and background pair on all five pages was measured in both themes; none

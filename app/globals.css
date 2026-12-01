@@ -71,8 +71,10 @@
   --star-opacity: 1;            /* the hero's starfield                  */
   --footer-bg:    linear-gradient(180deg, var(--ink-2), #03060F);
   --drawer-bg:    linear-gradient(170deg, var(--navy) 0%, var(--ink) 70%);
-  --logo-plate:   transparent;  /* the logo needs no backing on dark     */
-  --logo-plate-pad: 0px;
+  /* On the dark theme the header is transparent until it sticks, so the hero
+     runs up behind it. */
+  --header-bg:    transparent;
+  --header-bg-stuck: rgba(var(--rgb-deep), 0.82);
 }
 
 /* ==========================================================================
@@ -85,15 +87,21 @@
    under the 4.5:1 that body text needs. So the accent darkens to a teal that
    holds its hue and passes, while the fills, which carry no text, keep the
    brand's blue cast.                                                        */
-/* Two regions stay dark in both themes: the utility strip at the very top and
+/* Three regions stay dark in both themes: the utility strip, the header and
    the footer. They are the page's frame, they carry the logo and the flags,
    and a light theme without them has no floor and no lid.
+
+   The header is in that list because of the logo. The mark is 60% white and
+   pale chrome, drawn for a dark ground; on a light header it washes out, and
+   a plate behind it reads as a patch stuck on the page. A dark header is the
+   honest fix — the brand's own navy, carried across the top.
 
    Being dark, they need the dark theme's text colours even while the page
    around them is light — otherwise the strip renders near-black type on
    near-black navy. Redeclaring the tokens inside them is how that is done
    once, rather than as a special-case rule per element. */
 :root[data-theme='light'] .utility,
+:root[data-theme='light'] .header,
 :root[data-theme='light'] .footer {
   --text:        #E8EFF9;
   --text-dim:    #BBC8DD;
@@ -155,16 +163,13 @@
   --on-accent:    #FFFFFF;
   /* The starfield is white specks for a night sky. On paper they are dirt. */
   --star-opacity: 0;
-  /* The logo is bright blue and white chrome, drawn to sit on dark. On a
-     light page its highlights disappear, so it keeps a plate of its own
-     rather than being swapped for a flat recolour of someone's brand mark. */
-  /* The footer stays dark in both themes: it is the base of the page,
-     it carries the logo and the flags, and a light footer under a light
-     page leaves the whole thing without a floor. */
+  /* The strip, the header and the footer stay dark here — see the block
+     above. The header is dark so the logo keeps the ground it was drawn
+     for: no plate behind it, and no flat recolour of the brand mark. */
+  --header-bg:    linear-gradient(180deg, #16254A, #122044);
+  --header-bg-stuck: rgba(16, 30, 62, 0.95);
   --footer-bg:    linear-gradient(180deg, #16254A, #0C1733);
   --drawer-bg:    linear-gradient(170deg, #FFFFFF 0%, #DAE5F4 74%);
-  --logo-plate:   linear-gradient(145deg, #142349, #0D1933);
-  --logo-plate-pad: 10px 14px;
 }
 
 /* --------------------------------------------------------------- reset --- */

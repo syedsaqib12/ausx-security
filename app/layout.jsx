@@ -43,9 +43,15 @@ export const viewport = {
    parsed yet. */
 const THEME_BOOT = `(function(){try{var t=localStorage.getItem('ausx-theme');if(t!=='light'&&t!=='dark')return;document.documentElement.dataset.theme=t;if(t==='light'){document.addEventListener('DOMContentLoaded',function(){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#EEF3FA')})}}catch(e){}})()`;
 
+/* suppressHydrationWarning on <html> below: the boot script rewrites
+   data-theme before React hydrates, so the server's "dark" and the client's
+   "light" do not match. That is what the script is for — but React treats an
+   attribute mismatch on this element as a failed hydration and stops patching
+   the tree, which left every reveal animation stuck at opacity 0. The flag
+   covers this one element's attributes and nothing else. */
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-AU" data-theme="dark">
+    <html lang="en-AU" data-theme="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
