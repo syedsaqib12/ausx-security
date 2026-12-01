@@ -97,6 +97,33 @@ Two things that will block a Vercel deployment, both hit during setup:
   That is set per-repo, so it does not affect your other projects. If you clone
   this repo somewhere else, set it again there.
 
+## Themes
+
+The site ships dark and offers a light theme from the switch in the top strip.
+
+Every colour is a token in `:root` (app/globals.css). Alpha-mixed colours are
+held as bare RGB triplets — `--rgb-panel`, `--rgb-cyan` and the rest — because
+the stylesheet mixes its own alphas in 127 places; as triplets, one value per
+family flips all of them. `:root[data-theme='light']` redeclares the set.
+
+Three things are deliberately not inverted:
+
+- **The top strip and the footer stay dark in both themes.** They frame the
+  page and carry the logo and the flags. Inside them the dark theme's text
+  tokens are redeclared, so they do not render dark type on dark navy.
+- **The logo keeps a dark plate on the light theme.** It is bright blue with
+  white chrome, drawn for a dark ground; on a light page its highlights
+  disappear. The plate keeps the real mark rather than substituting a flat
+  recolour of it.
+- **The accent darkens.** `#38CFFF` on a light page is about 1.5:1 — far under
+  the 4.5:1 body text needs — so the light theme uses `#0A6E96`. Every text
+  and background pair on all five pages was measured in both themes; none
+  falls below its WCAG AA threshold.
+
+The choice is stored per browser in `localStorage` under `ausx-theme` and
+applied by a small inline script in `app/layout.jsx` before the first paint,
+so a returning visitor never sees the other theme flash past.
+
 ## Before launch
 
 Body copy on About and Services is the client's own supplied text. What is still

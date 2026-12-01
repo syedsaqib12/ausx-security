@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { site, nav } from '@/site.config';
 import Icon from './Icon';
+import ThemeToggle from './ThemeToggle';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -46,6 +47,7 @@ export default function Header() {
             <Icon name="mail" size={14} />
             {site.email}
           </a>
+          <ThemeToggle />
         </div>
       </div>
 

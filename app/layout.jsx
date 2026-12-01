@@ -32,10 +32,22 @@ export const viewport = {
   initialScale: 1,
 };
 
+/* Runs before the page paints, so a visitor who chose light does not watch
+   the dark theme flash past first. It is deliberately tiny and dependency
+   free: anything heavier here delays every page. The try/catch matters —
+   localStorage throws outright in a private window with site data blocked,
+   and an exception in <head> would stop the document. */
+/* The theme itself is applied at once — that is the whole point of running
+   here. The browser-chrome colour waits for DOMContentLoaded, because this
+   script is the first thing in <head> and the meta tag it needs has not been
+   parsed yet. */
+const THEME_BOOT = `(function(){try{var t=localStorage.getItem('ausx-theme');if(t!=='light'&&t!=='dark')return;document.documentElement.dataset.theme=t;if(t==='light'){document.addEventListener('DOMContentLoaded',function(){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#EEF3FA')})}}catch(e){}})()`;
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-AU">
+    <html lang="en-AU" data-theme="dark">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link

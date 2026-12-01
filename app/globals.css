@@ -20,18 +20,18 @@
 
   /* Semantic */
   --bg:           var(--ink);
-  --surface:      rgba(255, 255, 255, 0.055);
-  --surface-2:    rgba(255, 255, 255, 0.09);
-  --line:         rgba(176, 201, 236, 0.22);
-  --line-strong:  rgba(56, 207, 255, 0.42);
+  --surface:      rgba(var(--rgb-veil), 0.055);
+  --surface-2:    rgba(var(--rgb-veil), 0.09);
+  --line:         rgba(var(--rgb-chrome), 0.22);
+  --line-strong:  rgba(var(--rgb-cyan), 0.42);
   --text:         #E8EFF9;
   --text-dim:     #BBC8DD;
   --text-faint:   #94A6C1;
 
   /* Effects */
-  --glow-cyan:    0 0 0 1px rgba(56, 207, 255, 0.35), 0 0 32px rgba(56, 207, 255, 0.22);
-  --glow-blue:    0 10px 40px -12px rgba(18, 115, 230, 0.65);
-  --shadow-card:  0 24px 60px -32px rgba(6, 14, 34, 0.55);
+  --glow-cyan:    0 0 0 1px rgba(var(--rgb-cyan), 0.35), 0 0 32px rgba(var(--rgb-cyan), 0.22);
+  --glow-blue:    0 10px 40px -12px rgba(var(--rgb-blue), 0.65);
+  --shadow-card:  0 24px 60px -32px rgba(var(--rgb-shadow), 0.55);
 
   /* Layout */
   --maxw:         1240px;
@@ -46,6 +46,125 @@
   /* Motion */
   --ease-out:     cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out:  cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* ------------------------------------------------------------------ */
+  /* Colour families, as bare RGB triplets.                             */
+  /*                                                                    */
+  /* The stylesheet mixes its own alphas all over the place — a panel at
+     .5, a border at .26, a glow at .16. Every one of those used to be a
+     literal rgba(), which meant a second theme would have had to repeat
+     127 of them. Held as triplets, one value per family flips the lot.  */
+  --rgb-panel:   26, 43, 87;    /* raised surfaces: cards, bars, plates  */
+  --rgb-deep:    19, 35, 63;    /* the darker half of surface gradients  */
+  --rgb-indigo:  40, 61, 126;   /* the wash behind alternating sections  */
+  --rgb-shadow:   6, 14, 34;    /* drop shadows                          */
+  --rgb-cyan:    56, 207, 255;  /* the accent                            */
+  --rgb-blue:    18, 115, 230;  /* the deeper accent, for glows          */
+  --rgb-chrome: 176, 201, 236;  /* hairlines and the grid overlay        */
+  --rgb-veil:   255, 255, 255;  /* the overlay that lifts a surface      */
+
+  /* Theme-specific pieces that are not a single colour. */
+  --page-wash:
+    radial-gradient(ellipse 120% 72% at 50% -12%, rgba(var(--rgb-chrome), .11), transparent 62%),
+    linear-gradient(180deg, #152344 0%, var(--bg) 52%, #0C162F 100%);
+  --on-accent:    #04142B;      /* text that sits on a cyan/blue fill    */
+  --star-opacity: 1;            /* the hero's starfield                  */
+  --footer-bg:    linear-gradient(180deg, var(--ink-2), #03060F);
+  --drawer-bg:    linear-gradient(170deg, var(--navy) 0%, var(--ink) 70%);
+  --logo-plate:   transparent;  /* the logo needs no backing on dark     */
+  --logo-plate-pad: 0px;
+}
+
+/* ==========================================================================
+   LIGHT THEME
+   ==========================================================================
+   Set by the toggle in the header, on <html>, before first paint.
+
+   This is not an inversion. The brand is a dark navy and a bright cyan, and
+   cyan on white is unreadable — #38CFFF against #F4F7FC is about 1.5:1, well
+   under the 4.5:1 that body text needs. So the accent darkens to a teal that
+   holds its hue and passes, while the fills, which carry no text, keep the
+   brand's blue cast.                                                        */
+/* Two regions stay dark in both themes: the utility strip at the very top and
+   the footer. They are the page's frame, they carry the logo and the flags,
+   and a light theme without them has no floor and no lid.
+
+   Being dark, they need the dark theme's text colours even while the page
+   around them is light — otherwise the strip renders near-black type on
+   near-black navy. Redeclaring the tokens inside them is how that is done
+   once, rather than as a special-case rule per element. */
+:root[data-theme='light'] .utility,
+:root[data-theme='light'] .footer {
+  --text:        #E8EFF9;
+  --text-dim:    #BBC8DD;
+  --text-faint:  #94A6C1;
+  --chrome:      #C9D6E6;
+  --chrome-hi:   #F2F7FD;
+  --silver-dim:  #A9BAD3;
+  --cyan:        #38CFFF;
+  --cyan-soft:   #7FE2FF;
+  --line:        rgba(176, 201, 236, 0.22);
+  --on-accent:   #04142B;
+  --rgb-veil:    255, 255, 255;
+  --rgb-chrome:  176, 201, 236;
+  --rgb-cyan:     56, 207, 255;
+  --rgb-panel:    26, 43, 87;
+  --rgb-deep:     19, 35, 63;
+  color: var(--text);
+}
+
+:root[data-theme='light'] {
+  --ink:          #0E1A36;
+  --ink-2:        #1B2A4A;
+  --navy:         #E3EBF7;
+  --navy-2:       #D3E0F2;
+  --uniform:      #C3D4EE;
+  --blue:         #0F62C4;
+  --blue-bright:  #1273E6;
+  --cyan:         #0A6E96;
+  --cyan-soft:    #07536F;
+  --chrome:       #4A6085;
+  --chrome-hi:    #0B1730;
+  --silver-dim:   #475C7C;
+
+  --bg:           #EEF3FA;
+  --surface:      rgba(14, 26, 54, 0.035);
+  --surface-2:    rgba(14, 26, 54, 0.065);
+  --line:         rgba(14, 26, 54, 0.14);
+  --line-strong:  rgba(10, 110, 150, 0.42);
+  --text:         #15243F;
+  --text-dim:     #3A4D6E;
+  --text-faint:   #5B6E8D;
+
+  --glow-cyan:    0 0 0 1px rgba(10, 110, 150, 0.28), 0 0 32px rgba(10, 110, 150, 0.14);
+  --glow-blue:    0 10px 40px -14px rgba(15, 98, 196, 0.35);
+  --shadow-card:  0 20px 48px -30px rgba(26, 43, 87, 0.42);
+
+  --rgb-panel:  214, 226, 243;
+  --rgb-deep:   232, 239, 249;
+  --rgb-indigo: 189, 208, 236;
+  --rgb-shadow:  26, 43, 87;
+  --rgb-cyan:    10, 124, 168;
+  --rgb-blue:    15, 98, 196;
+  --rgb-chrome:  74, 96, 133;
+  --rgb-veil:    14, 26, 54;
+
+  --page-wash:
+    radial-gradient(ellipse 120% 72% at 50% -12%, rgba(var(--rgb-blue), .07), transparent 62%),
+    linear-gradient(180deg, #FFFFFF 0%, var(--bg) 46%, #DFE8F5 100%);
+  --on-accent:    #FFFFFF;
+  /* The starfield is white specks for a night sky. On paper they are dirt. */
+  --star-opacity: 0;
+  /* The logo is bright blue and white chrome, drawn to sit on dark. On a
+     light page its highlights disappear, so it keeps a plate of its own
+     rather than being swapped for a flat recolour of someone's brand mark. */
+  /* The footer stays dark in both themes: it is the base of the page,
+     it carries the logo and the flags, and a light footer under a light
+     page leaves the whole thing without a floor. */
+  --footer-bg:    linear-gradient(180deg, #16254A, #0C1733);
+  --drawer-bg:    linear-gradient(170deg, #FFFFFF 0%, #DAE5F4 74%);
+  --logo-plate:   linear-gradient(145deg, #142349, #0D1933);
+  --logo-plate-pad: 10px 14px;
 }
 
 /* --------------------------------------------------------------- reset --- */
@@ -79,9 +198,7 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 120% 72% at 50% -12%, rgba(176, 201, 236, .11), transparent 62%),
-    linear-gradient(180deg, #152344 0%, var(--bg) 52%, #0C162F 100%);
+  background: var(--page-wash);
 }
 
 img, svg, video { display: block; max-width: 100%; }
@@ -89,7 +206,7 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 ul { margin: 0; padding: 0; list-style: none; }
 
-::selection { background: var(--cyan); color: var(--ink); }
+::selection { background: var(--cyan); color: var(--on-accent); }
 
 :focus-visible {
   outline: 2px solid var(--cyan);
@@ -192,7 +309,7 @@ p:last-child { margin-bottom: 0; }
 .panel {
   position: relative;
   background:
-    linear-gradient(160deg, rgba(40, 61, 126, 0.55), rgba(19, 35, 63, 0.72));
+    linear-gradient(160deg, rgba(var(--rgb-indigo), 0.55), rgba(var(--rgb-deep), 0.72));
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow-card);
@@ -205,7 +322,7 @@ p:last-child { margin-bottom: 0; }
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(140deg, rgba(56, 207, 255, 0.45), transparent 42%, transparent 60%, rgba(18, 115, 230, 0.32));
+  background: linear-gradient(140deg, rgba(var(--rgb-cyan), 0.45), transparent 42%, transparent 60%, rgba(var(--rgb-blue), 0.32));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -250,23 +367,23 @@ p:last-child { margin-bottom: 0; }
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.55) 50%, transparent 80%);
+  background: linear-gradient(110deg, transparent 20%, rgba(var(--rgb-veil), 0.55) 50%, transparent 80%);
   transform: translateX(-120%);
   transition: transform 0.75s var(--ease-out);
 }
 
 .btn--primary:hover::before { transform: translateX(120%); }
-.btn--primary:hover { box-shadow: 0 14px 46px -10px rgba(56, 207, 255, 0.7); }
+.btn--primary:hover { box-shadow: 0 14px 46px -10px rgba(var(--rgb-cyan), 0.7); }
 
 .btn--ghost {
   border: 1px solid var(--line-strong);
   color: var(--text);
-  background: rgba(56, 207, 255, 0.05);
+  background: rgba(var(--rgb-cyan), 0.05);
   backdrop-filter: blur(8px);
 }
 
 .btn--ghost:hover {
-  background: rgba(56, 207, 255, 0.13);
+  background: rgba(var(--rgb-cyan), 0.13);
   border-color: var(--cyan);
 }
 
@@ -395,7 +512,7 @@ p:last-child { margin-bottom: 0; }
   transform: translateX(-50%);
   z-index: 200;
   background: var(--cyan);
-  color: var(--ink);
+  color: var(--on-accent);
   padding: 12px 22px;
   border-radius: 0 0 10px 10px;
   font-weight: 600;
