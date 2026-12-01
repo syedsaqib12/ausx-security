@@ -117,24 +117,36 @@ export function PageHero({ eyebrow, title, lead, children }) {
    before they ring. */
 export function CredentialBar() {
   return (
-    <section className="creds" aria-label="Licences and insurance">
-      <div className="container creds__inner">
-        {credentials.map((c, i) => (
-          <div
-            className="cred"
-            key={c.label}
-            data-reveal
-            style={{ '--reveal-delay': `${i * 110}ms` }}
-          >
-            <span className="cred__mark" aria-hidden="true">
-              <Icon name={c.icon} size={19} />
-            </span>
-            <span className="cred__text">
-              <span className="cred__value">{c.value}</span>
-              <span className="cred__label">{c.label}</span>
-            </span>
-          </div>
-        ))}
+    <section className="creds" aria-labelledby="creds-heading">
+      <div className="container">
+        <div className="creds__head">
+          <p className="eyebrow" data-reveal>Our credentials</p>
+          <h2 className="creds__title" id="creds-heading" data-reveal style={{ '--reveal-delay': '70ms' }}>
+            Licensed, insured and{' '}
+            <span className="grad-text">registered.</span>
+          </h2>
+        </div>
+
+        <div className="creds__inner">
+          {credentials.map((c, i) => (
+            <div
+              className="cred"
+              key={c.label}
+              data-reveal
+              style={{ '--reveal-delay': `${i * 110}ms` }}
+            >
+              <span className="cred__mark" aria-hidden="true">
+                <Icon name={c.icon} size={19} />
+              </span>
+              {/* Label above the number: each figure gets its own heading, so
+                  a visitor knows what they are reading before they read it. */}
+              <span className="cred__text">
+                <span className="cred__label">{c.label}</span>
+                <span className="cred__value">{c.value}</span>
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
