@@ -142,17 +142,9 @@ outstanding:
    response-time promise** ("we reply within X hours"). AusX has not stated
    one, and a reply time is a commitment, not a detail to invent. If the
    client wants it, add it to that answer.
-3. **Careers page — built, switched OFF.** The page exists but does not ship:
-   its folder is `app/_careers/`, and a folder starting with `_` is private in
-   the App Router, so no route is generated and `/careers/` returns the 404
-   page. Its nav entry in `site.config.js` is commented out.
-
-   **To turn it on:** `git mv app/_careers app/careers`, uncomment the
-   `Careers` line in `nav`, rebuild. To read it before then, run
-   `npm run dev` after the rename.
-
-   The copy in `careers` (site.config.js) was **written for AusX, not
-   supplied by them**: every claim on it is drawn from what the rest of the
+3. **Careers page — live, copy still needs approval.** `/careers/` is in the
+   nav and ships. The copy in `careers` (site.config.js) was **written for
+   AusX, not supplied by them**: every claim on it is drawn from what the rest of the
    site already says (direct employment, licence verification, training,
    safety and equipment), so it promises nothing new. Still to confirm:
    - **Pay, hours, shifts and benefits are deliberately absent.** Only AusX

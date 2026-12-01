@@ -35,7 +35,7 @@ export default function ServiceAreas() {
   return (
     <section className="section areas">
       <div className="areas__bg" aria-hidden="true">
-        <div className="glow-orb" style={{ width: 520, height: 520, background: 'rgba(18,115,230,.16)', top: '-10%', right: '-180px' }} />
+        <div className="glow-orb" style={{ width: 520, height: 520, background: 'var(--orb-blue-soft)', top: '-10%', right: '-180px' }} />
       </div>
 
       <div className="container areas__grid">

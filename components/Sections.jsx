@@ -84,8 +84,8 @@ export function PageHero({ eyebrow, title, lead, children }) {
   return (
     <section className="pagehero">
       <div className="pagehero__bg" aria-hidden="true">
-        <div className="glow-orb" style={{ width: 520, height: 520, background: 'rgba(18,115,230,.30)', top: '-180px', left: '-120px' }} />
-        <div className="glow-orb" style={{ width: 460, height: 460, background: 'rgba(56,207,255,.20)', top: '-120px', right: '-100px' }} />
+        <div className="glow-orb" style={{ width: 520, height: 520, background: 'var(--orb-blue)', top: '-180px', left: '-120px' }} />
+        <div className="glow-orb" style={{ width: 460, height: 460, background: 'var(--orb-cyan)', top: '-120px', right: '-100px' }} />
         <div className="grid-overlay" />
       </div>
       <StarField className="starfield--hero" />
@@ -257,7 +257,7 @@ export function ApproachSection({ compact = false, children }) {
   return (
     <section className="section approach">
       <div className="approach__bg" aria-hidden="true">
-        <div className="glow-orb" style={{ width: 460, height: 460, background: 'rgba(18,115,230,.18)', top: '10%', left: '-160px' }} />
+        <div className="glow-orb" style={{ width: 460, height: 460, background: 'var(--orb-blue-soft)', top: '10%', left: '-160px' }} />
       </div>
 
       <div className="container">
@@ -324,7 +324,7 @@ export function CommitmentsSection({ children }) {
   return (
     <section className="section commits">
       <div className="commits__bg" aria-hidden="true">
-        <div className="glow-orb" style={{ width: 520, height: 520, background: 'rgba(56,207,255,.14)', top: '6%', right: '-180px' }} />
+        <div className="glow-orb" style={{ width: 520, height: 520, background: 'var(--orb-cyan-soft)', top: '6%', right: '-180px' }} />
         <div className="grid-overlay" />
       </div>
 

@@ -71,6 +71,18 @@
   --star-opacity: 1;            /* the hero's starfield                  */
   --footer-bg:    linear-gradient(180deg, var(--ink-2), #03060F);
   --drawer-bg:    linear-gradient(170deg, var(--navy) 0%, var(--ink) 70%);
+
+  /* Decorative washes. These are set inline on elements in the JSX, where a
+     literal rgba() cannot follow the theme, so they are whole colours here
+     rather than triplets: the alpha has to change with the theme too. A blob
+     that reads as a glow on a dark page reads as a smudge on a light one at
+     the same strength. */
+  --orb-blue:        rgba(18, 115, 230, .30);
+  --orb-blue-soft:   rgba(18, 115, 230, .18);
+  --orb-cyan:        rgba(56, 207, 255, .20);
+  --orb-cyan-soft:   rgba(56, 207, 255, .14);
+  --section-wash:      rgba(40, 61, 126, .18);
+  --section-wash-soft: rgba(40, 61, 126, .16);
   /* On the dark theme the header is transparent until it sticks, so the hero
      runs up behind it. */
   --header-bg:    transparent;
@@ -170,6 +182,13 @@
   --header-bg-stuck: rgba(16, 30, 62, 0.95);
   --footer-bg:    linear-gradient(180deg, #16254A, #0C1733);
   --drawer-bg:    linear-gradient(170deg, #FFFFFF 0%, #DAE5F4 74%);
+
+  --orb-blue:        rgba(15, 98, 196, .14);
+  --orb-blue-soft:   rgba(15, 98, 196, .10);
+  --orb-cyan:        rgba(10, 124, 168, .12);
+  --orb-cyan-soft:   rgba(10, 124, 168, .09);
+  --section-wash:      rgba(15, 98, 196, .07);
+  --section-wash-soft: rgba(15, 98, 196, .055);
 }
 
 /* --------------------------------------------------------------- reset --- */

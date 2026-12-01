@@ -40,7 +40,7 @@ export default function CareersPage() {
       {/* ------------------------------------------------- what we offer -- */}
       <section
         className="section"
-        style={{ background: 'linear-gradient(180deg, transparent, rgba(40, 61, 126,.18), transparent)' }}
+        style={{ background: 'linear-gradient(180deg, transparent, var(--section-wash), transparent)' }}
       >
         <div className="container">
           <div className="section-head section-head--center">
@@ -114,7 +114,7 @@ export default function CareersPage() {
       <section
         className="section"
         id="requirements"
-        style={{ background: 'linear-gradient(180deg, transparent, rgba(40, 61, 126,.18), transparent)' }}
+        style={{ background: 'linear-gradient(180deg, transparent, var(--section-wash), transparent)' }}
       >
         <div className="container">
           <div className="section-head section-head--center">

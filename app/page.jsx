@@ -163,7 +163,7 @@ export default function HomePage() {
       {/* ============================================================= FAQ */}
       <section
         className="section"
-        style={{ background: 'linear-gradient(180deg, rgba(40, 61, 126,.16), transparent)' }}
+        style={{ background: 'linear-gradient(180deg, var(--section-wash-soft), transparent)' }}
       >
         <div className="container">
           <div className="section-head section-head--center">

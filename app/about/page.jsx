@@ -34,7 +34,7 @@ export default function AboutPage() {
       {/* ------------------------------------------------- the difference -- */}
       <section
         className="section"
-        style={{ background: 'linear-gradient(180deg, transparent, rgba(40, 61, 126,.18), transparent)' }}
+        style={{ background: 'linear-gradient(180deg, transparent, var(--section-wash), transparent)' }}
       >
         <div className="container">
           <div className="section-head section-head--center">
@@ -118,7 +118,7 @@ export default function AboutPage() {
       {/* ------------------------------------------ commitments in practice */}
       <section
         className="section"
-        style={{ background: 'linear-gradient(180deg, transparent, rgba(40, 61, 126,.18), transparent)' }}
+        style={{ background: 'linear-gradient(180deg, transparent, var(--section-wash), transparent)' }}
       >
         <div className="container">
           <div className="section-head section-head--center">
