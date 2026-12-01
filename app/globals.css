@@ -339,6 +339,15 @@ p:last-child { margin-bottom: 0; }
 [data-reveal='right'] { transform: translateX(32px); }
 [data-reveal='scale'] { transform: scale(0.955); }
 
+/* A sideways start state is 32px of real width until the element reveals,
+   and on a phone there is no spare gutter to absorb it — the contact page
+   was 32px wider than the screen for as long as the form sat unrevealed.
+   Below the two-column breakpoints these elements rise instead. */
+@media (max-width: 900px) {
+  [data-reveal='left'],
+  [data-reveal='right'] { transform: translateY(28px); }
+}
+
 [data-reveal].is-in {
   opacity: 1;
   transform: none;

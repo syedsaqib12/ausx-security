@@ -2556,3 +2556,13 @@
   .brand__slogan { font-size: .6rem; letter-spacing: .22em; }
   .eyebrow { font-size: .74rem; }
 }
+
+/* The contact form's two columns collapse to one on a phone, but a 1fr track
+   still cannot go below its content's min-content width, and the contact
+   details column holds unbreakable strings (an email address and a WhatsApp
+   number are each one "word"). The track grew past the gutter and gave the
+   contact page 9px of horizontal scroll. */
+@media (max-width: 900px) {
+  .formwrap { grid-template-columns: minmax(0, 1fr); }
+  .cdetail__value { overflow-wrap: anywhere; }
+}
