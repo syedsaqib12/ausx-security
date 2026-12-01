@@ -2465,3 +2465,128 @@
   letter-spacing: .02em;
   color: var(--cyan);
 }
+
+/* ==========================================================================
+   ABOUT PAGE — long-form copy, vision/mission pillars, six practice cards
+   ========================================================================== */
+
+/* A measure for running prose. Full-width paragraphs are unreadable; the
+   section-head rules already cap their own copy, this is for the rest. */
+.narrow { max-width: 72ch; margin-inline: auto; }
+
+/* The one-line claim that closes a block of copy. */
+.bigclaim {
+  margin: 30px 0 0;
+  padding: 18px 24px;
+  border-radius: 14px;
+  background: rgba(56, 207, 255, .07);
+  border: 1px solid rgba(56, 207, 255, .22);
+  border-left: 3px solid var(--cyan);
+  font-family: var(--font-display);
+  font-size: clamp(1rem, .95rem + .35vw, 1.18rem);
+  line-height: 1.55;
+  color: var(--chrome-hi);
+}
+
+.bigclaim--tight { margin-top: 24px; }
+
+/* ----------------------------------------------------- vision + mission --- */
+.pillar {
+  position: relative;
+  padding: 34px 32px 30px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(165deg, rgba(26, 43, 87, .62), rgba(19, 35, 63, .72));
+  border: 1px solid var(--line);
+  transition: border-color .5s var(--ease-out), transform .5s var(--ease-out);
+}
+
+.pillar:hover { border-color: rgba(56, 207, 255, .34); transform: translateY(-4px); }
+
+.pillar__mark {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 18px;
+  border-radius: 13px;
+  color: var(--cyan);
+  background: rgba(56, 207, 255, .10);
+  border: 1px solid rgba(56, 207, 255, .26);
+}
+
+.pillar__title {
+  font-size: clamp(1.3rem, 1.1rem + .6vw, 1.6rem);
+  margin: 0 0 16px;
+}
+
+.pillar__body {
+  color: var(--text-dim);
+  font-size: .97rem;
+  line-height: 1.75;
+  margin: 0 0 13px;
+}
+
+.pillar__body:last-child { margin-bottom: 0; }
+
+/* ------------------------------------------------ commitments in practice --- */
+.practice {
+  position: relative;
+  padding: 28px 26px 26px;
+  border-radius: var(--radius-lg);
+  background: rgba(26, 43, 87, .34);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: border-color .5s var(--ease-out), transform .5s var(--ease-out),
+              background .5s var(--ease-out);
+}
+
+.practice:hover {
+  border-color: rgba(56, 207, 255, .36);
+  background: rgba(26, 43, 87, .5);
+  transform: translateY(-4px);
+}
+
+/* The number sits behind the card as a watermark, so the six read as a
+   numbered set without the digits competing with the headings. */
+.practice__n {
+  position: absolute;
+  top: 2px;
+  right: 14px;
+  font-family: var(--font-display);
+  font-size: 4.2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(56, 207, 255, .10);
+  pointer-events: none;
+}
+
+.practice__mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 16px;
+  border-radius: 11px;
+  color: var(--cyan);
+  background: rgba(56, 207, 255, .10);
+  border: 1px solid rgba(56, 207, 255, .26);
+}
+
+.practice__title {
+  font-size: 1.1rem;
+  margin: 0 0 10px;
+}
+
+.practice__body {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: .91rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 560px) {
+  .pillar { padding: 26px 22px 24px; }
+  .practice { padding: 24px 20px 22px; }
+  .practice__n { font-size: 3.2rem; }
+  .bigclaim { padding: 15px 18px; }
+}

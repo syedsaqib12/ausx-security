@@ -1,74 +1,84 @@
 import Icon from '@/components/Icon';
-import { PageHero, StatsBand, CtaBand, UniformShowcase, ApproachSection } from '@/components/Sections';
-import { site, about, licences } from '@/site.config';
+import { PageHero, CtaBand, UniformShowcase } from '@/components/Sections';
+import { about, licences } from '@/site.config';
 
 export const metadata = {
   title: 'About',
   description:
-    'AusX Security provides security solutions for businesses, properties, construction sites, retail spaces, shopping centres, buildings and events across Victoria.',
+    'AusX Security delivers tailored security solutions for commercial properties, construction sites, retail environments and industrial facilities across metropolitan Melbourne and regional Victoria.',
 };
 
 export default function AboutPage() {
-  const [first, second, third, fourth] = about.sections;
+  const [vision, mission] = about.pillars;
 
   return (
     <>
-      <PageHero
-        eyebrow="About us"
-        title="Security that is professional, practical and suited to the site."
-        lead={about.intro}
-      />
+      <PageHero eyebrow={about.eyebrow} title={about.title} lead={about.intro[0]} />
 
-      <StatsBand />
-
-      {/* ------------------------------------------- the right people ---- */}
+      {/* ------------------------------------------------------ who we are */}
       <section className="section section--tight">
-        <div className="container">
-          <div className="split">
-            <div data-reveal="left">
-              <p className="eyebrow">Our people</p>
-              <h2>{first.title}</h2>
-              {first.body.map((p) => (
-                <p className="lead mt-32" key={p.slice(0, 24)} style={{ marginTop: 20 }}>{p}</p>
-              ))}
-            </div>
+        <div className="container narrow">
+          {about.intro.slice(1).map((p, i) => (
+            <p
+              className="lead"
+              key={p.slice(0, 28)}
+              data-reveal
+              style={{ '--reveal-delay': `${i * 70}ms`, marginBottom: 22 }}
+            >
+              {p}
+            </p>
+          ))}
+        </div>
+      </section>
 
-            <div className="split__media" data-reveal="right">
-              <img
-                src="/brand/uniform-polo.jpg"
-                alt="AusX Security polo shirts, front and back, showing chest and sleeve branding"
-              />
-            </div>
+      {/* ------------------------------------------------- the difference -- */}
+      <section
+        className="section"
+        style={{ background: 'linear-gradient(180deg, transparent, rgba(40, 61, 126,.18), transparent)' }}
+      >
+        <div className="container">
+          <div className="section-head section-head--center">
+            <p className="eyebrow" data-reveal>{about.difference.eyebrow}</p>
+            <h2 data-reveal style={{ '--reveal-delay': '70ms' }}>
+              We don’t just provide security.{' '}
+              <span className="grad-text">We take responsibility for it.</span>
+            </h2>
+          </div>
+
+          <div className="narrow">
+            {about.difference.body.map((p, i) => (
+              <p
+                className="lead"
+                key={p.slice(0, 28)}
+                data-reveal
+                style={{ '--reveal-delay': `${i * 60}ms`, marginBottom: 22 }}
+              >
+                {p}
+              </p>
+            ))}
+            <p className="bigclaim" data-reveal>{about.difference.claim}</p>
           </div>
         </div>
       </section>
 
-      <UniformShowcase
-        eyebrow="On site"
-        title="Professional, presentable, alert and respectful"
-        lead="Our officers are often the first point of contact for visitors, customers, employees and contractors. The way they present and the way they handle a situation both matter."
-      />
-
-      {/* ------------------------------------- fits the site / visible ---- */}
-      <section
-        className="section"
-        style={{ background: 'linear-gradient(180deg, transparent, rgba(40, 61, 126,.16), transparent)' }}
-      >
+      {/* ------------------------------------------------ vision + mission - */}
+      <section className="section section--tight">
         <div className="container">
           <div className="grid grid-2" style={{ gap: 30 }}>
-            {[second, third].map((s, i) => (
+            {[vision, mission].map((pillar, i) => (
               <article
-                className="panel abouthalf"
-                key={s.title}
+                className="pillar"
+                key={pillar.eyebrow}
                 data-reveal
                 style={{ '--reveal-delay': `${i * 100}ms` }}
               >
-                <span className="abouthalf__mark" aria-hidden="true">
-                  <Icon name={i === 0 ? 'pin' : 'shield'} size={20} />
+                <span className="pillar__mark" aria-hidden="true">
+                  <Icon name={pillar.icon} size={20} />
                 </span>
-                <h2 className="abouthalf__title">{s.title}</h2>
-                {s.body.map((p) => (
-                  <p className="abouthalf__body" key={p.slice(0, 24)}>{p}</p>
+                <p className="eyebrow">{pillar.eyebrow}</p>
+                <h2 className="pillar__title">{pillar.title}</h2>
+                {pillar.body.map((p) => (
+                  <p className="pillar__body" key={p.slice(0, 28)}>{p}</p>
                 ))}
               </article>
             ))}
@@ -76,25 +86,80 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* --------------------------------------------------- our approach --- */}
-      <div style={{ background: 'linear-gradient(180deg, transparent, rgba(40, 61, 126,.16), transparent)' }}>
-        <ApproachSection />
-      </div>
+      <UniformShowcase
+        eyebrow={about.people.eyebrow}
+        title={about.people.title}
+        lead={about.people.body[0]}
+      />
 
-      {/* ------------------------------------------- one team, one standard */}
+      {/* ------------------------------------------------ people & culture - */}
       <section className="section section--tight">
+        <div className="container narrow">
+          {about.people.body.slice(1).map((p, i) => (
+            <p
+              className="lead"
+              key={p.slice(0, 28)}
+              data-reveal
+              style={{ '--reveal-delay': `${i * 60}ms`, marginBottom: 22 }}
+            >
+              {p}
+            </p>
+          ))}
+        </div>
+      </section>
+
+      {/* ------------------------------------------ commitments in practice */}
+      <section
+        className="section"
+        style={{ background: 'linear-gradient(180deg, transparent, rgba(40, 61, 126,.18), transparent)' }}
+      >
         <div className="container">
-          <div className="standard" data-reveal="scale">
-            <p className="eyebrow">Our standard</p>
-            <h2>{fourth.title}</h2>
-            {fourth.body.map((p) => (
-              <p className="standard__body" key={p.slice(0, 24)}>{p}</p>
+          <div className="section-head section-head--center">
+            <p className="eyebrow" data-reveal>{about.practice.eyebrow}</p>
+            <h2 data-reveal style={{ '--reveal-delay': '70ms' }}>
+              Our standards are reflected in{' '}
+              <span className="grad-text">how we operate.</span>
+            </h2>
+            <p className="lead" data-reveal style={{ '--reveal-delay': '140ms' }}>
+              {about.practice.lead}
+            </p>
+          </div>
+
+          <div className="grid grid-3">
+            {about.practice.items.map((it, i) => (
+              <article
+                className="practice"
+                key={it.n}
+                data-reveal
+                style={{ '--reveal-delay': `${(i % 3) * 80}ms` }}
+              >
+                <span className="practice__n" aria-hidden="true">{it.n}</span>
+                <span className="practice__mark" aria-hidden="true">
+                  <Icon name={it.icon} size={18} />
+                </span>
+                <h3 className="practice__title">{it.title}</h3>
+                <p className="practice__body">{it.body}</p>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ------------------------------------------------------ licences --- */}
+      {/* ------------------------------------------ commitment to every client */}
+      <section className="section section--tight">
+        <div className="container">
+          <div className="standard" data-reveal="scale">
+            <p className="eyebrow">{about.everyClient.eyebrow}</p>
+            <h2>{about.everyClient.title}</h2>
+            {about.everyClient.body.map((p) => (
+              <p className="standard__body" key={p.slice(0, 28)}>{p}</p>
+            ))}
+            <p className="bigclaim bigclaim--tight">{about.everyClient.claim}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------- compliance */}
       <section className="section section--tight">
         <div className="container">
           <div className="section-head section-head--center">
@@ -121,7 +186,7 @@ export default function AboutPage() {
       </section>
 
       <CtaBand
-        eyebrow="Ready when you are"
+        eyebrow={about.closing.eyebrow}
         title={about.closing.title}
         body={about.closing.body}
       />

@@ -398,41 +398,96 @@ export const approach = {
 
 // Section headings from the supplied About copy.
 export const about = {
-  intro:
-    'AusX Security provides security solutions for businesses, properties, construction sites, retail spaces, shopping centres, buildings and events across Victoria. We are focused on one thing — providing security that is professional, practical and suited to the environment we are protecting. From a security officer at the front entrance to a patrol team checking a site after hours, our people are there to provide a visible presence, stay alert and respond when needed.',
-  sections: [
+  eyebrow: 'About us',
+  title: 'Built on professionalism. Driven by responsibility.',
+  intro: [
+    'At AusX Security, we believe effective security is built on more than visibility and presence. It requires sound judgement, careful preparation, and a genuine commitment to protecting people, property, and business operations.',
+    'As a Victorian security services provider, we deliver tailored security solutions for commercial properties, construction sites, retail environments, industrial facilities, and businesses across metropolitan Melbourne and regional Victoria.',
+    'We understand that no two environments face exactly the same challenges. Our approach centres on understanding each client\u2019s operations, identifying potential risks, and establishing practical security arrangements that reflect their specific requirements.',
+    'We aim to build lasting client relationships through clear communication, responsible management, and consistent service delivery.',
+  ],
+
+  difference: {
+    eyebrow: 'The AusX difference',
+    title: 'We don\u2019t just provide security. We take responsibility for it.',
+    body: [
+      'At AusX Security, we believe the true measure of a security provider is not simply the number of officers deployed, but the standards maintained, the decisions made, and the responsibility demonstrated throughout every assignment.',
+      'Security should never be treated as a routine staffing arrangement. It requires preparation, sound judgement, operational awareness, and a clear understanding of the environment being protected.',
+      'This philosophy guides how we approach our work, from personnel selection and site-specific planning to workforce supervision and client communication.',
+      'Behind every assignment is a business to protect, people who depend on a safe environment, and a client who expects their security provider to deliver on its commitments.',
+    ],
+    claim: 'For AusX Security, accountability isn\u2019t an added feature. It\u2019s the foundation of our service.',
+  },
+
+  /* Vision and mission sit side by side on the page. */
+  pillars: [
     {
-      title: 'The right people. The right approach.',
+      eyebrow: 'Our vision',
+      icon: 'star',
+      title: 'Raising the standard of security.',
       body: [
-        'Security starts with the people providing it. Our team is expected to be professional, presentable, alert and respectful while carrying out their duties.',
-        'We understand that our officers are often the first point of contact for visitors, customers, employees and contractors. The way they communicate and handle situations matters. That is why we focus on people who can remain calm under pressure, follow instructions and represent our clients professionally.',
+        'Our vision is to become one of Victoria\u2019s most respected security service providers, recognised for professional conduct, responsible operations, and a commitment to meaningful client relationships.',
+        'We aspire to contribute to higher industry standards by developing capable security professionals, embracing practical innovation, and promoting a culture where integrity, safety, and accountability guide every decision.',
+        'We envision safer environments where businesses operate with confidence and people can rely on security services that are prepared, responsive, and professionally managed.',
       ],
     },
     {
-      title: 'Security that fits the site.',
+      eyebrow: 'Our mission',
+      icon: 'shield',
+      title: 'Protecting what matters. Delivering what counts.',
       body: [
-        'Every property has different requirements. A construction site may need protection from unauthorised access and after-hours activity. A shopping centre may need a strong visible presence and support with customer safety. A commercial building may require access control, monitoring and regular patrols.',
-        'We look at what is happening at the site, where the risks are and what type of security support is required. Our services can then be arranged around the needs of the client rather than forcing every site into the same model.',
-      ],
-    },
-    {
-      title: 'Visible when it matters.',
-      body: [
-        'A professional security presence can make a real difference. It can help control access, discourage unwanted activity, support staff and visitors, identify issues early and provide assistance when something goes wrong.',
-        'Our officers remain aware of their surroundings and follow the procedures set for each site. We aim to provide security that is firm when necessary, approachable when appropriate and professional at all times.',
-      ],
-    },
-    {
-      title: 'Unified team. Uncompromising standards.',
-      body: [
-        'Whether you need a single security officer, regular mobile patrols, construction site protection or ongoing security coverage for a commercial property, we approach every assignment with the same level of responsibility.',
-        'We understand that our clients are trusting us with something important — their people, their property, their business and their peace of mind. That responsibility is not taken lightly.',
+        'Our mission is to deliver dependable, proactive, and tailored security solutions that protect people, property, and business operations.',
+        'We focus on achieving this through careful personnel selection, strict licence verification, continuous professional development, effective operational management, and clear communication with our clients.',
+        'By understanding the risks and responsibilities associated with each assignment, we aim to provide practical security arrangements that support safer workplaces, reduce vulnerabilities, and maintain operational continuity.',
+        'Our purpose extends beyond maintaining a security presence. We strive to provide clients with confidence in the people, procedures, and standards supporting their protection.',
       ],
     },
   ],
+
+  people: {
+    eyebrow: 'Our people & culture',
+    title: 'Stronger teams. Higher standards. Better security.',
+    body: [
+      'We recognise that the effectiveness of any security operation depends on the people delivering it.',
+      'At AusX Security, our workforce philosophy centres on responsibility, competence, professional development, and respect.',
+      'We believe security personnel perform at their best when they understand their responsibilities, receive appropriate guidance, and operate within a culture that values safety and accountability.',
+      'Our approach emphasises professional conduct, sound decision-making, effective communication, and continuous improvement.',
+      'By investing in workforce capability and maintaining clear operational expectations, we aim to develop security professionals who represent both AusX Security and our clients with confidence and integrity.',
+    ],
+  },
+
+  practice: {
+    eyebrow: 'Our commitments in practice',
+    title: 'Our standards are reflected in how we operate.',
+    lead: 'We believe professional standards should be demonstrated through practical actions, not simply promised.',
+    items: [
+      { n: '01', icon: 'check', title: 'Verified & qualified personnel', body: 'We prioritise security licence verification, relevant qualifications, and regulatory eligibility to ensure personnel are appropriately authorised for their assigned duties.' },
+      { n: '02', icon: 'pin', title: 'Site-specific preparation', body: 'We recognise that effective deployment requires an understanding of each site\u2019s environment, operational procedures, potential risks, and client expectations.' },
+      { n: '03', icon: 'crowd', title: 'Direct workforce accountability', body: 'Our approach to workforce management emphasises clear responsibilities, consistent supervision, and direct communication between security personnel, management, and clients.' },
+      { n: '04', icon: 'hardhat', title: 'Safety & operational readiness', body: 'We place strong emphasis on workplace safety, appropriate equipment, hazard awareness, and the preparation required to perform security duties responsibly.' },
+      { n: '05', icon: 'cctv', title: 'Transparency & reporting', body: 'We value accurate incident documentation, effective communication, and operational visibility to support informed decisions and maintain client confidence.' },
+      { n: '06', icon: 'route', title: 'Continuous improvement', body: 'We encourage ongoing learning, performance development, and the review of operational practices to strengthen service quality and respond to evolving security requirements.' },
+    ],
+  },
+
+  everyClient: {
+    eyebrow: 'Our commitment to every client',
+    title: 'Your security requirements deserve our full attention.',
+    body: [
+      'Whether supporting a single commercial property, a construction project, or multiple operational sites, AusX Security approaches every assignment with the same fundamental objective: to provide security services that are practical, accountable, and aligned with the client\u2019s needs.',
+      'We understand that security requirements can change as businesses grow, projects progress, and new risks emerge.',
+      'That\u2019s why we value open communication, adaptable service arrangements, and long-term working relationships built on mutual understanding and consistent performance.',
+    ],
+    claim: 'Our commitment is simple: to take our responsibilities seriously, maintain professional standards, and deliver security services our clients can depend on.',
+  },
+
   closing: {
-    title: 'Ready when you are.',
-    body: 'AusX Security is built for businesses and organisations that want a security company they can work with confidently. We keep communication clear, expectations clear and our approach straightforward. Our job is to take security seriously so our clients can focus on what they do best.',
+    eyebrow: 'Let\u2019s build a safer environment together',
+    title: 'The right protection starts with understanding your needs.',
+    body: [
+      'Every business deserves security arrangements that reflect its environment, risks, and operational priorities.',
+      'Whether you require security personnel, mobile patrols, construction site protection, or electronic surveillance solutions, AusX Security is ready to discuss your requirements and help identify a suitable approach.',
+    ],
   },
 };
 
