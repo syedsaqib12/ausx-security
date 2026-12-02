@@ -160,8 +160,10 @@ export default function CareersForm() {
         Send application <span className="btn-arrow" aria-hidden="true">→</span>
       </button>
 
+      {/* The client's supplied copy carries no equal-opportunity statement, so
+          none is invented here. If AusX wants one, it goes in `careers`. */}
       <p className="form__note">
-        Your details are used only to assess this application. {careers.equal}
+        Your details are used only to assess this application.
       </p>
     </form>
   );
