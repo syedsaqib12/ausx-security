@@ -156,12 +156,29 @@ outstanding:
    - **Where applications go.** They currently open a mail client addressed to
      `info@`. If AusX wants a `careers@` address, change it in
      `components/CareersForm.jsx`.
-   - **Attachments.** A `mailto:` cannot carry a file, so the form tells the
-     applicant to attach their licence and résumé themselves. A real endpoint
-     (point 7) would take uploads properly.
-   - **Applicant data.** The form asks for a licence number and nothing more
-     sensitive — no date of birth, address or identity documents. Those belong
-     behind a login in an onboarding process, not in a public form.
+   - **ATTACHMENTS NEED ONE LINE OF CONFIG.** The form takes a résumé and a
+     cover letter, but nothing is uploaded from a static page: a `mailto:`
+     cannot carry a file, and no browser will attach one to an email the user
+     has not opened. Until then the form opens the mail client with every
+     typed field filled in and names the chosen files so the applicant can
+     attach them, and says so on the page.
+
+     Put a form service's URL in `careers.form.endpoint` (site.config.js) and
+     the form POSTs the whole thing as `multipart/form-data` instead, files
+     included, with no other change. Formspree, Web3Forms, Netlify Forms or an
+     AusX endpoint all take that shape. The notice on the page disappears by
+     itself once the endpoint is set.
+   - **The privacy notice needs a legal read.** `careers.privacy` states only
+     what the site already says AusX does — it verifies every licence with
+     the regulator. But the form collects a licence number, a licence expiry
+     date and a résumé, which engages the Privacy Act, and this wording has
+     not been through a lawyer. AusX should have one check it and confirm how
+     long applications are kept; the notice makes no retention claim because
+     nobody has told us the answer. A link to a full privacy policy should go
+     beside it once one exists.
+   - **Applicant data.** The form asks for licence details and nothing more
+     sensitive — no date of birth, no address, no identity documents. Those
+     belong behind a login in an onboarding process, not in a public form.
 4. **Social URLs.** `site.social` still holds `#` for LinkedIn, Facebook and
    Instagram. The side rail filters those out so nothing leads nowhere, which
    means the rail currently shows phone and email only. Supply the URLs and the

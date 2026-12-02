@@ -514,6 +514,42 @@ export const careers = {
     ],
     claim: 'Your Career. Our Commitment to Security.',
   },
+
+  /* ------------------------------------------------------- the form -----
+     Field list as supplied by the client, plus a cover letter.
+
+     `endpoint` is the one switch that makes attachments real. The site is a
+     static export with no server of its own, and a `mailto:` cannot carry a
+     file — no browser will attach one for you. Until a form service is
+     connected (Formspree, Web3Forms, Netlify Forms or an AusX endpoint), the
+     form opens the applicant's mail client with every typed field filled in
+     and names the files they chose so they can attach them themselves.
+
+     Put the URL here and the form posts instead, files and all, with no other
+     change: see README. */
+  form: {
+    endpoint: '',
+    positions: null, // falls back to `roles` above
+  },
+
+  /* The privacy notice shown above the consent box. It states only what the
+     site already does: AusX verifies every licence with the regulator before
+     deployment, which is on the home page and the about page.
+
+     REVIEW BEFORE LAUNCH. Collecting a licence number, an expiry date and a
+     résumé engages the Privacy Act; this wording has not been through a
+     lawyer, and AusX should have one read it and confirm how long
+     applications are kept. */
+  privacy: {
+    title: 'Privacy notice',
+    body: [
+      'AusX Security collects the information in this form to assess your suitability for security work and to contact you about it. We use it for that purpose only.',
+      'Your security licence details are used to verify your licence and your eligibility to perform security duties. We do not disclose your information outside AusX Security except where the law requires it, or where it is needed to verify your licence with the regulator.',
+      'You can ask us what we hold about you, ask us to correct it, or ask us to delete it, by emailing info@ausxsecurity.com.au.',
+    ],
+    consent:
+      'I confirm the information I have given is true and complete, and I consent to AusX Security collecting and using it to assess my application and to verify my security licence.',
+  },
 };
 
 // Section headings from the supplied About copy.

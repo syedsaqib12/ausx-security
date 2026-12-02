@@ -1,44 +1,124 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { site, careers } from '@/site.config';
 import Icon from './Icon';
 
 /**
  * The application form.
  *
- * Like the enquiry form, static hosting gives us no server, so this opens the
- * applicant's own mail client with everything filled in. Nothing is stored or
- * sent anywhere by this page — see README before launch, where this needs the
- * same real endpoint the enquiry form needs, and a careers@ address if AusX
- * wants applications kept out of the general inbox.
+ * Fields are the client's supplied list, plus a cover letter.
  *
- * The form asks for a licence number because AusX verifies it before anything
- * else. It deliberately asks for nothing sensitive beyond that: no date of
- * birth, no address, no identity documents. Those belong in an onboarding
- * process behind a login, not in a mailto on a public page.
+ * ATTACHMENTS. This matters, so it is worth being plain about: the site is a
+ * static export with no server, and a `mailto:` link cannot carry a file.
+ * Nothing in a browser can attach one to an email the user has not opened.
+ * So the form works two ways:
+ *
+ *   - With `careers.form.endpoint` set (Formspree, Web3Forms, Netlify Forms,
+ *     or an AusX endpoint), it POSTs the whole form as multipart/form-data.
+ *     The résumé and cover letter go with it. Nothing else changes.
+ *
+ *   - With no endpoint, it opens the applicant's mail client with every typed
+ *     field filled in and NAMES the files they chose, so they can attach them
+ *     themselves. The file picker still earns its place: it tells them what to
+ *     attach and checks the file type before they send.
+ *
+ * The form never pretends a file was uploaded when it was not.
  */
+
+const MAX_MB = 8;
+const ACCEPT = '.pdf,.doc,.docx';
+const ACTIVITIES = [
+  'Guarding only',
+  'Crowd control only',
+  'Guarding and crowd control',
+  'Other / not sure',
+];
+const EXPERIENCE = [
+  'Less than 1 year',
+  '1–2 years',
+  '3–5 years',
+  '5–10 years',
+  'More than 10 years',
+];
+const AVAILABILITY = ['Days', 'Nights', 'Weekends'];
+
+function fileLabel(file) {
+  if (!file) return null;
+  return `${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`;
+}
+
 export default function CareersForm() {
   const [sent, setSent] = useState(false);
+  const [attached, setAttached] = useState({ resume: null, cover: null });
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const formRef = useRef(null);
 
-  const handleSubmit = (e) => {
+  const endpoint = careers.form?.endpoint || '';
+  const positions = careers.form?.positions || careers.roles;
+
+  const onFile = (key) => (e) => {
+    const file = e.target.files?.[0] || null;
+    if (file && file.size > MAX_MB * 1024 * 1024) {
+      setError(`${file.name} is larger than ${MAX_MB}MB. Please attach a smaller file.`);
+      e.target.value = '';
+      setAttached((a) => ({ ...a, [key]: null }));
+      return;
+    }
+    setError('');
+    setAttached((a) => ({ ...a, [key]: file }));
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
+    setError('');
+    const form = e.currentTarget;
+    const f = new FormData(form);
+
+    const availability = AVAILABILITY.filter((d) => f.getAll('availability').includes(d));
+
+    // ----------------------------------------------- a real endpoint ------
+    if (endpoint) {
+      setBusy(true);
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          body: f,
+          headers: { Accept: 'application/json' },
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        setSent(true);
+      } catch {
+        setError(
+          `We could not send that. Please email your application to ${site.email} instead.`
+        );
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
+
+    // ------------------------------------------- no endpoint: mail client --
     const body = [
-      `Name: ${f.get('name')}`,
-      `Phone: ${f.get('phone')}`,
+      `Full name: ${f.get('name')}`,
       `Email: ${f.get('email')}`,
-      `Suburb: ${f.get('suburb')}`,
+      `Phone: ${f.get('phone')}`,
+      `Suburb / location: ${f.get('suburb')}`,
       '',
-      `Licence number: ${f.get('licence')}`,
+      `Security licence number: ${f.get('licence')}`,
+      `Licence expiry: ${f.get('expiry')}`,
       `Licence activities: ${f.get('activities')}`,
-      `Right to work: ${f.get('work')}`,
       '',
-      `Role of interest: ${f.get('role')}`,
-      `Availability: ${f.get('availability')}`,
+      `Preferred position: ${f.get('position')}`,
+      `Years of security experience: ${f.get('experience')}`,
+      `Availability: ${availability.join(', ') || '—'}`,
       '',
-      'Experience:',
-      f.get('experience'),
+      'ATTACHMENTS — please attach these to this email before sending:',
+      `  Resume: ${fileLabel(attached.resume) || 'not selected'}`,
+      `  Cover letter: ${fileLabel(attached.cover) || 'not selected'}`,
+      '',
+      `Consent: ${f.get('consent') ? 'Given' : 'Not given'}`,
     ].join('\n');
 
     window.location.href =
@@ -50,16 +130,38 @@ export default function CareersForm() {
   };
 
   if (sent) {
+    const names = [attached.resume, attached.cover].filter(Boolean).map((x) => x.name);
     return (
       <div className="form" role="status">
         <div className="svc__icon"><Icon name="check" size={26} /></div>
-        <h3 style={{ marginBottom: 10 }}>Your email client is opening</h3>
-        <p style={{ color: 'var(--text-dim)' }}>
-          Your application has been pre-filled in a message to {site.email}. Press send,
-          and attach your licence and a résumé if you have one. If nothing opened, email
-          us directly or call{' '}
-          <a href={site.mobileHref} style={{ color: 'var(--cyan)' }}>{site.mobile}</a>.
-        </p>
+        {endpoint ? (
+          <>
+            <h3 style={{ marginBottom: 10 }}>Application received</h3>
+            <p style={{ color: 'var(--text-dim)' }}>
+              Thank you. Your application and any files you attached have been sent to{' '}
+              {site.email}.
+            </p>
+          </>
+        ) : (
+          <>
+            <h3 style={{ marginBottom: 10 }}>Your email client is opening</h3>
+            <p style={{ color: 'var(--text-dim)' }}>
+              Your details have been filled into a message to {site.email}.{' '}
+              {names.length ? (
+                <>
+                  <strong style={{ color: 'var(--cyan)' }}>
+                    Attach {names.join(' and ')} to that email before you send it
+                  </strong>{' '}
+                  — a web form cannot attach a file to an email for you.
+                </>
+              ) : (
+                <>Attach your résumé to that email before you send it.</>
+              )}{' '}
+              If nothing opened, email us directly or call{' '}
+              <a href={site.mobileHref} style={{ color: 'var(--cyan)' }}>{site.mobile}</a>.
+            </p>
+          </>
+        )}
         <button className="btn btn--ghost mt-32" onClick={() => setSent(false)}>
           Back to the form
         </button>
@@ -68,25 +170,25 @@ export default function CareersForm() {
   }
 
   return (
-    <form className="form" id="apply" onSubmit={handleSubmit}>
+    <form className="form" id="apply" onSubmit={handleSubmit} ref={formRef}>
       <div className="form__row">
         <div className="field">
-          <label htmlFor="c-name">Your name</label>
+          <label htmlFor="c-name">Full name</label>
           <input id="c-name" name="name" type="text" required placeholder="Jane Citizen" autoComplete="name" />
         </div>
         <div className="field">
-          <label htmlFor="c-phone">Phone</label>
-          <input id="c-phone" name="phone" type="tel" required placeholder="04xx xxx xxx" autoComplete="tel" />
+          <label htmlFor="c-email">Email address</label>
+          <input id="c-email" name="email" type="email" required placeholder="jane@email.com" autoComplete="email" />
         </div>
       </div>
 
       <div className="form__row">
         <div className="field">
-          <label htmlFor="c-email">Email</label>
-          <input id="c-email" name="email" type="email" required placeholder="jane@email.com" autoComplete="email" />
+          <label htmlFor="c-phone">Phone number</label>
+          <input id="c-phone" name="phone" type="tel" required placeholder="04xx xxx xxx" autoComplete="tel" />
         </div>
         <div className="field">
-          <label htmlFor="c-suburb">Suburb you work from</label>
+          <label htmlFor="c-suburb">Suburb / location</label>
           <input id="c-suburb" name="suburb" type="text" required placeholder="Suburb or postcode" />
         </div>
       </div>
@@ -94,76 +196,117 @@ export default function CareersForm() {
       <div className="form__row">
         <div className="field">
           <label htmlFor="c-licence">Security licence number</label>
-          <input
-            id="c-licence"
-            name="licence"
-            type="text"
-            required
-            placeholder="As shown on your licence"
-          />
+          <input id="c-licence" name="licence" type="text" required placeholder="As shown on your licence" />
         </div>
         <div className="field">
-          <label htmlFor="c-activities">Licence activities</label>
-          <select id="c-activities" name="activities" defaultValue="">
+          <label htmlFor="c-expiry">Security licence expiry date</label>
+          <input id="c-expiry" name="expiry" type="date" required />
+        </div>
+      </div>
+
+      <div className="form__row">
+        <div className="field">
+          <label htmlFor="c-activities">Security licence activities</label>
+          <select id="c-activities" name="activities" defaultValue="" required>
             <option value="" disabled>Select</option>
-            <option>Guarding only</option>
-            <option>Crowd control only</option>
-            <option>Guarding and crowd control</option>
-            <option>Other / not sure</option>
+            {ACTIVITIES.map((a) => <option key={a}>{a}</option>)}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="c-position">Preferred position</label>
+          <select id="c-position" name="position" defaultValue="" required>
+            <option value="" disabled>Select a position</option>
+            {positions.map((r) => <option key={r}>{r}</option>)}
+            <option>Open to anything</option>
           </select>
         </div>
       </div>
 
       <div className="form__row">
         <div className="field">
-          <label htmlFor="c-role">Role of interest</label>
-          <select id="c-role" name="role" defaultValue="">
-            <option value="" disabled>Select a role</option>
-            {careers.roles.map((r) => (
-              <option key={r}>{r}</option>
-            ))}
-            <option>Open to anything</option>
+          <label htmlFor="c-experience">Years of security experience</label>
+          <select id="c-experience" name="experience" defaultValue="" required>
+            <option value="" disabled>Select</option>
+            {EXPERIENCE.map((x) => <option key={x}>{x}</option>)}
           </select>
         </div>
         <div className="field">
-          <label htmlFor="c-work">Right to work in Australia</label>
-          <select id="c-work" name="work" defaultValue="">
-            <option value="" disabled>Select</option>
-            <option>Citizen or permanent resident</option>
-            <option>Visa with full work rights</option>
-            <option>Visa with limited hours</option>
-          </select>
+          <span className="field__legend" id="c-avail-label">Availability</span>
+          <div className="checkrow" role="group" aria-labelledby="c-avail-label">
+            {AVAILABILITY.map((d) => (
+              <label className="checkpill" key={d}>
+                <input type="checkbox" name="availability" value={d} />
+                <span>{d}</span>
+              </label>
+            ))}
+          </div>
         </div>
       </div>
 
-      <div className="field">
-        <label htmlFor="c-availability">Availability</label>
-        <input
-          id="c-availability"
-          name="availability"
-          type="text"
-          placeholder="Nights, weekends, full-time, casual — whatever suits you"
-        />
+      {/* ------------------------------------------------------ attachments */}
+      <div className="form__row">
+        <div className="field">
+          <label htmlFor="c-resume">Resume (PDF or DOCX)</label>
+          <label className="filepick" htmlFor="c-resume">
+            <Icon name="check" size={15} />
+            <span>{attached.resume ? fileLabel(attached.resume) : 'Choose a file'}</span>
+          </label>
+          <input
+            id="c-resume"
+            name="resume"
+            type="file"
+            accept={ACCEPT}
+            onChange={onFile('resume')}
+            className="visually-hidden"
+          />
+        </div>
+        <div className="field">
+          <label htmlFor="c-cover">Cover letter (optional)</label>
+          <label className="filepick" htmlFor="c-cover">
+            <Icon name="check" size={15} />
+            <span>{attached.cover ? fileLabel(attached.cover) : 'Choose a file'}</span>
+          </label>
+          <input
+            id="c-cover"
+            name="cover"
+            type="file"
+            accept={ACCEPT}
+            onChange={onFile('cover')}
+            className="visually-hidden"
+          />
+        </div>
       </div>
 
-      <div className="field">
-        <label htmlFor="c-experience">Experience</label>
-        <textarea
-          id="c-experience"
-          name="experience"
-          required
-          placeholder="Where you have worked, what sort of sites, how long, and anything you would rather not do."
-        />
+      {!endpoint && (
+        <p className="form__hint">
+          <Icon name="bell" size={14} />
+          No file is uploaded from this page yet. Your email will open with your details
+          filled in, and we will tell you which files to attach to it.
+        </p>
+      )}
+
+      {/* ---------------------------------------------- privacy and consent */}
+      <div className="privbox">
+        <p className="privbox__title">{careers.privacy.title}</p>
+        {careers.privacy.body.map((p) => (
+          <p className="privbox__p" key={p.slice(0, 24)}>{p}</p>
+        ))}
       </div>
 
-      <button type="submit" className="btn btn--primary">
-        Send application <span className="btn-arrow" aria-hidden="true">→</span>
+      <label className="consent">
+        <input type="checkbox" name="consent" value="yes" required />
+        <span>{careers.privacy.consent}</span>
+      </label>
+
+      {error && <p className="form__error" role="alert">{error}</p>}
+
+      <button type="submit" className="btn btn--primary" disabled={busy}>
+        {busy ? 'Sending…' : 'Submit application'}
+        <span className="btn-arrow" aria-hidden="true">→</span>
       </button>
 
-      {/* The client's supplied copy carries no equal-opportunity statement, so
-          none is invented here. If AusX wants one, it goes in `careers`. */}
       <p className="form__note">
-        Your details are used only to assess this application.
+        Fields marked required must be completed before the form will send.
       </p>
     </form>
   );
