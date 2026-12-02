@@ -2,7 +2,12 @@ import Link from 'next/link';
 import Icon from './Icon';
 
 /**
- * The fixed "Book a site inspection" tab.
+ * The fixed "Get a free quote" tab.
+ *
+ * It used to read "Book a site inspection". That offer is still on the page —
+ * it is the second button in the closing band on every page — but the
+ * standing tab now asks for the thing most visitors came for. The class name
+ * is still .booktab; it is the same tab doing the same job.
  *
  * It is all that remains of the old right-hand rail: the column of contact
  * icons and the chat button have both been removed at the client's request.
@@ -16,8 +21,10 @@ import Icon from './Icon';
 export default function SideRail() {
   return (
     <Link className="booktab" href="/contact/#enquiry">
-      <Icon name="event" size={16} />
-      <span>Book a site inspection</span>
+      {/* A calendar belonged to "book an inspection"; a quote is something
+          you send for, so the glyph follows the words. */}
+      <Icon name="mail" size={16} />
+      <span>Get a free quote</span>
     </Link>
   );
 }
