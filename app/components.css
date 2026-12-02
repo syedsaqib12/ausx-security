@@ -2850,3 +2850,163 @@
   padding: 0;
   border: 0;
 }
+
+/* ==========================================================================
+   CHAT DOCK
+   ==========================================================================
+   Restored alongside the quote tab. Everything here goes through the theme
+   tokens, unlike the first version, which was written before the light theme
+   existed and would have rendered as a dark slab on a light page.
+   ========================================================================== */
+.chatdock {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 96;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.chatbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: .86rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--on-accent);
+  background: linear-gradient(118deg, var(--blue), var(--cyan));
+  box-shadow: 0 16px 40px -14px rgba(var(--rgb-cyan), .6);
+  transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+}
+
+.chatbtn:hover { transform: translateY(-2px); box-shadow: 0 20px 48px -14px rgba(var(--rgb-cyan), .75); }
+.chatbtn.is-open svg { transform: rotate(45deg); }
+
+.chatpop {
+  width: min(320px, calc(100vw - 44px));
+  padding: 18px;
+  border-radius: var(--radius-lg);
+  /* Solid, not translucent: it opens over the hero photograph and the rows
+     have to stay readable against whatever is behind them. */
+  background: linear-gradient(165deg, rgba(var(--rgb-panel), 1), rgba(var(--rgb-deep), 1));
+  border: 1px solid rgba(var(--rgb-cyan), .26);
+  box-shadow: 0 30px 70px -28px rgba(var(--rgb-shadow), .9);
+  animation: chatpop-in .3s var(--ease-out);
+}
+
+@keyframes chatpop-in {
+  from { opacity: 0; transform: translateY(10px) scale(.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+.chatpop__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.chatpop__close {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin: -4px -6px 0 0;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--text-faint);
+  transition: color .3s var(--ease-out);
+}
+
+.chatpop__close:hover { color: var(--cyan); }
+
+.chatpop__intro {
+  margin: 0 0 14px;
+  font-size: .82rem;
+  color: var(--text-faint);
+}
+
+.chatpop__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(var(--rgb-deep), .5);
+  color: var(--text);
+  transition: border-color .3s var(--ease-out), background .3s var(--ease-out);
+}
+
+.chatpop__row + .chatpop__row { margin-top: 9px; }
+.chatpop__row:hover {
+  border-color: rgba(var(--rgb-cyan), .45);
+  background: rgba(var(--rgb-cyan), .07);
+}
+
+.chatpop__ico {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 10px;
+  color: var(--cyan);
+  background: rgba(var(--rgb-cyan), .1);
+  border: 1px solid rgba(var(--rgb-cyan), .26);
+}
+
+.chatpop__row strong { display: block; font-size: .9rem; }
+.chatpop__row small { display: block; font-size: .78rem; color: var(--text-faint); }
+
+/* WhatsApp keeps its own colour: it is a different channel from a call or an
+   email, and the green is what people look for. */
+.chatpop__row--wa .chatpop__ico {
+  color: #1EA952;
+  background: rgba(37, 211, 102, .12);
+  border-color: rgba(37, 211, 102, .34);
+}
+
+:root:not([data-theme='light']) .chatpop__row--wa .chatpop__ico { color: #5BE584; }
+
+.chatpop__row--wa:hover {
+  border-color: rgba(37, 211, 102, .5);
+  background: rgba(37, 211, 102, .09);
+}
+
+/* Below 1180px the quote tab stops being an edge strip and becomes a pill in
+   this same corner, so it stacks above the chat button instead of landing on
+   top of it. */
+.booktab { transition: filter .3s var(--ease-out), box-shadow .3s var(--ease-out),
+            opacity .25s var(--ease-out), transform .25s var(--ease-out); }
+
+.booktab.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) translateX(100%);
+}
+
+@media (max-width: 1180px) {
+  .booktab { bottom: 80px; }
+  .booktab.is-hidden { transform: translateX(120%); }
+}
+
+@media (max-width: 640px) {
+  .chatdock { right: 14px; bottom: 14px; }
+  .chatbtn { padding: 11px 16px; font-size: .8rem; }
+  .booktab { bottom: 68px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chatpop { animation: none; }
+}
