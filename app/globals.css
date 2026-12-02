@@ -141,8 +141,8 @@
   --uniform:      #C3D4EE;
   --blue:         #0F62C4;
   --blue-bright:  #1273E6;
-  --cyan:         #0A6E96;
-  --cyan-soft:    #07536F;
+  --cyan:         #0A6184;
+  --cyan-soft:    #06465E;
   --chrome:       #4A6085;
   --chrome-hi:    #0B1730;
   --silver-dim:   #475C7C;
@@ -153,8 +153,8 @@
   --line:         rgba(14, 26, 54, 0.14);
   --line-strong:  rgba(10, 110, 150, 0.42);
   --text:         #15243F;
-  --text-dim:     #3A4D6E;
-  --text-faint:   #5B6E8D;
+  --text-dim:     #324562;
+  --text-faint:   #4A5D7C;
 
   --glow-cyan:    0 0 0 1px rgba(10, 110, 150, 0.28), 0 0 32px rgba(10, 110, 150, 0.14);
   --glow-blue:    0 10px 40px -14px rgba(15, 98, 196, 0.35);
@@ -383,7 +383,10 @@ p:last-child { margin-bottom: 0; }
 
 .btn--primary {
   background: linear-gradient(118deg, var(--blue) 0%, var(--cyan) 100%);
-  color: #04142B;
+  /* Was hardcoded #04142B. On the light theme the fill darkens with the
+     accent, and near-black on it measured 3.1:1 — the main call to action on
+     every page was the hardest thing on it to read. */
+  color: var(--on-accent);
   box-shadow: var(--glow-blue);
 }
 
