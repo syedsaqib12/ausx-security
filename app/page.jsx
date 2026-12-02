@@ -56,14 +56,16 @@ export default function HomePage() {
             <div className="hero__frame">
               <span className="hero__scan" aria-hidden="true" />
               <img
-                src="/brand/uniform-jacket.jpg"
-                alt="AusX Security uniform jacket, front and back, showing reflective striping and branding"
+                src="/brand/officers-melbourne.webp"
+                alt="Two AusX Security officers in branded jackets looking across the Yarra to the Melbourne skyline at dusk"
+                width="1600"
+                height="901"
               />
               <div className="hero__badge">
                 <Icon name="shield" size={24} />
                 <div>
-                  <strong>A visible presence, where it matters</strong>
-                  <small>From an officer at the front entrance to a patrol checking a site after hours</small>
+                  <strong>On the ground across Victoria</strong>
+                  <small>Metropolitan Melbourne and regional Victoria, day, night and after hours</small>
                 </div>
               </div>
             </div>

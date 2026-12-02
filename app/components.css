@@ -406,7 +406,10 @@
   width: 100%;
   height: clamp(340px, 46vw, 500px);
   object-fit: cover;
-  object-position: center 22%;
+  /* The photo is a wide shot: two officers, centre frame, with the skyline
+     behind them. 22% was framed for the old portrait uniform shot and cut
+     their heads off; 42% keeps the officers and the city in the crop. */
+  object-position: center 42%;
 }
 
 .hero__frame::after {
@@ -3009,4 +3012,25 @@
 
 @media (prefers-reduced-motion: reduce) {
   .chatpop { animation: none; }
+}
+
+/* The hero photo is a wide shot — two officers with the Melbourne skyline
+   behind them. The frame is near-square on a phone, which crops away half the
+   width and most of the city with it. Below 700px the frame follows the
+   photo's own shape instead, so the whole scene survives. */
+@media (max-width: 700px) {
+  .hero__frame img { height: clamp(230px, 64vw, 290px); }
+
+  /* The badge overlays the photo on a wide screen, where there is plenty of
+     picture behind it. On a phone it covered more than half the frame and
+     sat over the officers' jackets — the part of the photo worth seeing. It
+     drops below the image instead, and the whole scene stays visible. */
+  .hero__badge {
+    position: static;
+    border-radius: 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    backdrop-filter: none;
+    background: rgba(var(--rgb-panel), .55);
+  }
 }
