@@ -72,7 +72,6 @@ export default function Footer() {
             <h3 className="footer__h">Contact</h3>
             <ul className="footer__list footer__list--contact">
               <li><a href={site.phoneHref}><Icon name="phone" size={15} /> {site.phone}</a></li>
-              <li><a href={site.mobileHref}><Icon name="concierge" size={15} /> {site.mobile}</a></li>
               <li>
                 <a href={site.whatsapp} target="_blank" rel="noreferrer noopener">
                   <Icon name="whatsapp" size={15} /> WhatsApp

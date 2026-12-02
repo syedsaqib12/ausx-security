@@ -158,7 +158,7 @@ export default function CareersForm() {
                 <>Attach your résumé to that email before you send it.</>
               )}{' '}
               If nothing opened, email us directly or call{' '}
-              <a href={site.mobileHref} style={{ color: 'var(--cyan)' }}>{site.mobile}</a>.
+              <a href={site.phoneHref} style={{ color: 'var(--cyan)' }}>{site.phone}</a>.
             </p>
           </>
         )}

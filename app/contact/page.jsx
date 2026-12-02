@@ -11,8 +11,8 @@ export const metadata = {
 
 const DETAILS = [
   { icon: 'phone', label: 'Phone', value: site.phone, href: site.phoneHref },
-  { icon: 'phone', label: 'Mobile', value: site.mobile, href: site.mobileHref },
-  { icon: 'whatsapp', label: 'WhatsApp', value: site.mobile, href: site.whatsapp, external: true },
+  // WhatsApp opens on the number AusX answers; the page does not print it.
+  { icon: 'whatsapp', label: 'WhatsApp', value: 'Message us on WhatsApp', href: site.whatsapp, external: true },
   { icon: 'mail', label: 'Email', value: site.email, href: `mailto:${site.email}` },
   { icon: 'pin', label: 'Office', value: site.address },
   // Not the hours line again — the strip at the top of every page and the
