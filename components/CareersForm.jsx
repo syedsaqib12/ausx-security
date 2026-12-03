@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import { site, careers, forms } from '@/site.config';
 import Icon from './Icon';
+import useSlowSend from './useSlowSend';
 
 /**
  * The application form.
@@ -61,6 +62,8 @@ export default function CareersForm() {
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const slow = useSlowSend(busy);
+  const timer = useRef(null);
   const formRef = useRef(null);
 
   const endpoint = forms?.endpoint || '';
@@ -73,6 +76,7 @@ export default function CareersForm() {
   const onFrameLoad = () => {
     if (!inFlight.current) return;
     inFlight.current = false;
+    clearTimeout(timer.current);
     setBusy(false);
     setSent(true);
   };
@@ -104,6 +108,21 @@ export default function CareersForm() {
     if (endpoint) {
       inFlight.current = true;
       setBusy(true);
+      setError('');
+
+      /* A résumé upload is slower than an enquiry, so this waits longer, but
+         it does not wait forever. The frame cannot report a failure, so a
+         silence of 90 seconds is treated as one, and the applicant is told
+         plainly that it may not have arrived. */
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => {
+        if (!inFlight.current) return;
+        inFlight.current = false;
+        setBusy(false);
+        setError(
+          `We could not confirm that your application arrived. Please email it to ${site.email} or call ${site.phone} so it is not lost.`
+        );
+      }, 90000);
       return;
     }
 
@@ -399,6 +418,14 @@ export default function CareersForm() {
       </label>
 
       {error && <p className="form__error" role="alert">{error}</p>}
+
+      {slow && (
+        <p className="form__hint" role="status">
+          <Icon name="clock" size={14} />
+          Still sending. Uploading a résumé can take a little while, so please keep
+          this page open.
+        </p>
+      )}
 
       <button type="submit" className="btn btn--primary" disabled={busy}>
         {busy ? (

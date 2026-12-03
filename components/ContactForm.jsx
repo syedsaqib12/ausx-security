@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { site, services, forms } from '@/site.config';
 import Icon from './Icon';
+import useSlowSend from './useSlowSend';
 
 /**
  * Posts in the background to `forms.endpoint`, which relays it to AusX by
@@ -27,6 +28,7 @@ export default function ContactForm() {
   const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const slow = useSlowSend(busy);
   const endpoint = forms?.endpoint || '';
   const ajax = endpoint.replace('formsubmit.co/', 'formsubmit.co/ajax/');
 
@@ -37,11 +39,17 @@ export default function ContactForm() {
     if (endpoint) {
       setBusy(true);
       setError('');
+
+      /* Never wait forever. If the relay has not answered in 40 seconds the
+         visitor is told, and has the email and the phone to fall back on. */
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 40000);
       try {
         const res = await fetch(ajax, {
           method: 'POST',
           body: new FormData(e.currentTarget),
           headers: { Accept: 'application/json' },
+          signal: ctl.signal,
         });
         if (!res.ok) throw new Error(String(res.status));
         setSent(true);
@@ -50,6 +58,7 @@ export default function ContactForm() {
           `We could not send that just now. Please email ${site.email} or call ${site.phone}.`
         );
       } finally {
+        clearTimeout(timer);
         setBusy(false);
       }
       return;
@@ -213,6 +222,13 @@ export default function ContactForm() {
       </div>
 
       {error && <p className="form__error" role="alert">{error}</p>}
+
+      {slow && (
+        <p className="form__hint" role="status">
+          <Icon name="clock" size={14} />
+          Still sending. This can take a few seconds, so please keep this page open.
+        </p>
+      )}
 
       <button type="submit" className="btn btn--primary" disabled={busy}>
         {busy ? (
