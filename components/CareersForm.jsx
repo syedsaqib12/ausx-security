@@ -51,6 +51,8 @@ function fileLabel(file) {
 export default function CareersForm() {
   const [sent, setSent] = useState(false);
   const [attached, setAttached] = useState({ resume: null, cover: null });
+  const [draft, setDraft] = useState('');
+  const [copied, setCopied] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const formRef = useRef(null);
@@ -121,12 +123,34 @@ export default function CareersForm() {
       `Consent: ${f.get('consent') ? 'Given' : 'Not given'}`,
     ].join('\n');
 
+    /* A mailto does not send anything. It asks the device to open a mail app
+       with a draft, and the applicant still has to press send. If no mail app
+       is set as the handler — common on a phone, and on any desktop that uses
+       webmail only — the browser does nothing at all and the application is
+       lost in silence. There is no API that reports whether that happened.
+
+       So the draft is attempted, and then the text is put on screen with a
+       copy button. Whatever the device did, the applicant still has their
+       application and somewhere to send it. */
+    setDraft(body);
     window.location.href =
       `mailto:${site.email}` +
       `?subject=${encodeURIComponent(`Security officer application — ${f.get('name')}`)}` +
       `&body=${encodeURIComponent(body)}`;
 
     setSent(true);
+  };
+
+  const copyDraft = async () => {
+    try {
+      await navigator.clipboard.writeText(draft);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      /* Clipboard access can be refused outright; the text is on screen to
+         select by hand either way. */
+      setCopied(false);
+    }
   };
 
   if (sent) {
@@ -144,22 +168,38 @@ export default function CareersForm() {
           </>
         ) : (
           <>
-            <h3 style={{ marginBottom: 10 }}>Your email client is opening</h3>
+            <h3 style={{ marginBottom: 10 }}>One more step — press send</h3>
             <p style={{ color: 'var(--text-dim)' }}>
-              Your details have been filled into a message to {site.email}.{' '}
+              Your mail app should have opened with this application already
+              written out, addressed to{' '}
+              <a href={`mailto:${site.email}`} style={{ color: 'var(--cyan)' }}>
+                {site.email}
+              </a>
+              . It is not sent until you press send there.
               {names.length ? (
                 <>
+                  {' '}
                   <strong style={{ color: 'var(--cyan)' }}>
-                    Attach {names.join(' and ')} to that email before you send it
+                    Attach {names.join(' and ')} before you do
                   </strong>{' '}
-                  — a web form cannot attach a file to an email for you.
+                  — a web page cannot put a file into your email for you.
                 </>
-              ) : (
-                <>Attach your résumé to that email before you send it.</>
-              )}{' '}
-              If nothing opened, email us directly or call{' '}
+              ) : null}
+            </p>
+
+            <p style={{ color: 'var(--text-dim)', marginTop: 14 }}>
+              <strong>Nothing opened?</strong> That happens when the device has
+              no mail app set up. Copy your application below and send it to{' '}
+              {site.email} yourself, or call{' '}
               <a href={site.phoneHref} style={{ color: 'var(--cyan)' }}>{site.phone}</a>.
             </p>
+
+            <pre className="draftbox">{draft}</pre>
+
+            <button type="button" className="btn btn--primary" onClick={copyDraft}>
+              {copied ? 'Copied' : 'Copy my application'}
+              <span className="btn-arrow" aria-hidden="true">→</span>
+            </button>
           </>
         )}
         <button className="btn btn--ghost mt-32" onClick={() => setSent(false)}>

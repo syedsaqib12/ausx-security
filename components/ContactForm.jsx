@@ -11,6 +11,8 @@ import Icon from './Icon';
  */
 export default function ContactForm() {
   const [sent, setSent] = useState(false);
+  const [draft, setDraft] = useState('');
+  const [copied, setCopied] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -27,6 +29,11 @@ export default function ContactForm() {
       f.get('message'),
     ].join('\n');
 
+    /* A mailto does not send anything — it asks the device to open a draft,
+       and the visitor still has to press send. Where no mail app is set as
+       the handler the browser does nothing at all, silently. The text goes on
+       screen with a copy button so the enquiry is never simply lost. */
+    setDraft(body);
     window.location.href =
       `mailto:${site.email}` +
       `?subject=${encodeURIComponent(`Security enquiry — ${f.get('company') || f.get('name')}`)}` +
@@ -35,16 +42,40 @@ export default function ContactForm() {
     setSent(true);
   };
 
+  const copyDraft = async () => {
+    try {
+      await navigator.clipboard.writeText(draft);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
+  };
+
   if (sent) {
     return (
       <div className="form" role="status">
         <div className="svc__icon"><Icon name="check" size={26} /></div>
-        <h3 style={{ marginBottom: 10 }}>Your email client is opening</h3>
+        <h3 style={{ marginBottom: 10 }}>One more step — press send</h3>
         <p style={{ color: 'var(--text-dim)' }}>
-          Your details have been pre-filled in a message to {site.email}. Press send and we
-          will get back to you. If nothing opened, email us directly or call{' '}
+          Your mail app should have opened with this enquiry already written out,
+          addressed to{' '}
+          <a href={`mailto:${site.email}`} style={{ color: 'var(--cyan)' }}>{site.email}</a>.
+          It is not sent until you press send there.
+        </p>
+
+        <p style={{ color: 'var(--text-dim)', marginTop: 14 }}>
+          <strong>Nothing opened?</strong> That happens when the device has no mail app
+          set up. Copy your enquiry below and send it to {site.email} yourself, or call{' '}
           <a href={site.phoneHref} style={{ color: 'var(--cyan)' }}>{site.phone}</a>.
         </p>
+
+        <pre className="draftbox">{draft}</pre>
+
+        <button type="button" className="btn btn--primary" onClick={copyDraft}>
+          {copied ? 'Copied' : 'Copy my enquiry'}
+          <span className="btn-arrow" aria-hidden="true">→</span>
+        </button>
         <button className="btn btn--ghost mt-32" onClick={() => setSent(false)}>
           Back to the form
         </button>

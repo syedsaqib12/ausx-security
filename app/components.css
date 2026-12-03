@@ -3121,3 +3121,27 @@
 @media (max-width: 1180px) {
   .footer__bottom { padding-bottom: 104px; }
 }
+
+/* The filled-in message, shown after a submit so the visitor can copy it if
+   their device had no mail app to open. Monospace and pre-wrapped because it
+   is a block of text to be copied verbatim, not prose. */
+.draftbox {
+  margin: 18px 0;
+  padding: 16px 18px;
+  max-height: 260px;
+  overflow: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: rgba(var(--rgb-deep), .55);
+  color: var(--text-dim);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .82rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 560px) {
+  .draftbox { padding: 13px 14px; font-size: .78rem; max-height: 220px; }
+}

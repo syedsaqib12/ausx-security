@@ -206,10 +206,36 @@ outstanding:
    blue haze. If you have the original vector or a transparent export from the
    designer, drop it in and it will be sharper still. The source JPEG is kept
    alongside it and is no longer referenced by the site.
-11. **Connect the contact form.** It currently opens the visitor's mail client
-   with the fields pre-filled, because static hosting has no server. Swap
-   `handleSubmit` in `components/ContactForm.jsx` for a POST to Formspree,
-   Netlify Forms, or your own endpoint.
+11. **NEITHER FORM SENDS ANYTHING YET. This is the one to do first.**
+
+   Both forms build a `mailto:` link. A `mailto:` does not send mail — it asks
+   the device to open a mail app with a draft, and the person still has to
+   press send. Where no mail app is set as the handler, which is normal on a
+   phone and on any desktop that uses webmail only, the browser does nothing
+   at all and the message is lost silently. No web API can tell you that
+   happened, so the page cannot even apologise for it.
+
+   Until an endpoint is set, both forms show the filled-in message on screen
+   with a **Copy** button and the address to send it to, so nothing is simply
+   lost. That is a workaround, not a working form.
+
+   **To make them send:**
+   1. Get a form endpoint. Formspree, Web3Forms, Getform and Netlify Forms all
+      hand you a URL after confirming an email address; none needs a server of
+      ours. Check the plan for **file uploads** before relying on them — the
+      careers form takes a résumé and a cover letter, and free tiers often
+      exclude attachments.
+   2. Put the URL in `careers.form.endpoint` (site.config.js). The careers
+      form then POSTs the whole thing as `multipart/form-data`, files
+      included, and the "nothing is uploaded yet" notice disappears by itself.
+   3. The enquiry form needs the same treatment: `handleSubmit` in
+      `components/ContactForm.jsx` still builds a mailto and has no endpoint
+      switch yet.
+
+   The alternative is a mailbox of AusX's own plus a serverless function to
+   relay it, which means taking the site off static export and putting SMTP
+   credentials in the host's environment — more control, more to maintain, and
+   the credentials never go in this repository.
 12. **Service artwork is custom SVG**, not stock photography — see
    `components/ServiceArt.jsx`, one scene per service slug. Nothing was taken
    from an image search: photographs found that way are copyrighted and using
