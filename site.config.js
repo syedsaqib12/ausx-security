@@ -34,6 +34,29 @@ export const site = {
 // Acknowledgement of Country shown at the foot of every page.
 // PLACEHOLDER: `nations` must name the Traditional Custodians of the land AusX
 // actually works on. Leave it null and a generic wording is used instead.
+/* ------------------------------------------------------------------ forms ---
+   Where the enquiry form and the application form send to.
+
+   FormSubmit relays a normal form POST to an email address. It needs no
+   account and no API key, which is why it is here: the site is a static
+   export with no server of its own, and a `mailto:` only opens a draft the
+   visitor still has to send — on a phone with no mail app set up, nothing
+   happens at all.
+
+   ONE MANUAL STEP, ONCE: the first submission makes FormSubmit email
+   info@ausxsecurity.com.au asking it to confirm the address. Until somebody
+   at AusX answers that email, nothing is delivered. After confirming, AusX is
+   also sent a random-string endpoint that can replace the address below, so
+   it is not sitting in the page's HTML for spam bots to read.
+
+   Worth knowing before launch: submissions pass through a third party that
+   keeps them for 30 days, and the careers form carries a licence number and a
+   résumé. Uploads are capped at 10MB per submission, all files together.
+   See README. */
+export const forms = {
+  endpoint: 'https://formsubmit.co/info@ausxsecurity.com.au',
+};
+
 export const acknowledgement = {
   nations: null, // e.g. 'the Wurundjeri Woi-wurrung and Bunurong Peoples'
 };
@@ -516,20 +539,7 @@ export const careers = {
     claim: 'Your Career. Our Commitment to Security.',
   },
 
-  /* ------------------------------------------------------- the form -----
-     Field list as supplied by the client, plus a cover letter.
-
-     `endpoint` is the one switch that makes attachments real. The site is a
-     static export with no server of its own, and a `mailto:` cannot carry a
-     file — no browser will attach one for you. Until a form service is
-     connected (Formspree, Web3Forms, Netlify Forms or an AusX endpoint), the
-     form opens the applicant's mail client with every typed field filled in
-     and names the files they chose so they can attach them themselves.
-
-     Put the URL here and the form posts instead, files and all, with no other
-     change: see README. */
   form: {
-    endpoint: '',
     positions: null, // falls back to `roles` above
   },
 

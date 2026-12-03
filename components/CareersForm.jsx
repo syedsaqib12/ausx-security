@@ -1,7 +1,7 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { site, careers } from '@/site.config';
+import { useEffect, useRef, useState } from 'react';
+import { site, careers, forms } from '@/site.config';
 import Icon from './Icon';
 
 /**
@@ -9,24 +9,25 @@ import Icon from './Icon';
  *
  * Fields are the client's supplied list, plus a cover letter.
  *
- * ATTACHMENTS. This matters, so it is worth being plain about: the site is a
- * static export with no server, and a `mailto:` link cannot carry a file.
- * Nothing in a browser can attach one to an email the user has not opened.
- * So the form works two ways:
+ * It submits natively — no fetch — to `forms.endpoint`, which relays the whole
+ * thing to AusX by email. Native, not AJAX, because the résumé and the cover
+ * letter have to go with it: a plain multipart POST carries files, and the
+ * relay's AJAX endpoint does not document that it does.
  *
- *   - With `careers.form.endpoint` set (Formspree, Web3Forms, Netlify Forms,
- *     or an AusX endpoint), it POSTs the whole form as multipart/form-data.
- *     The résumé and cover letter go with it. Nothing else changes.
+ * That means the browser leaves the page and comes back to `?sent=1`, which is
+ * what draws the confirmation panel. A static site has no server to thank
+ * anyone with, so the thank-you is a state of this page.
  *
- *   - With no endpoint, it opens the applicant's mail client with every typed
- *     field filled in and NAMES the files they chose, so they can attach them
- *     themselves. The file picker still earns its place: it tells them what to
- *     attach and checks the file type before they send.
- *
- * The form never pretends a file was uploaded when it was not.
+ * With `forms.endpoint` empty it falls back to opening the applicant's mail
+ * client with every typed field written out, and shows the text with a copy
+ * button — because a `mailto:` sends nothing by itself and cannot carry a file
+ * at all. The form never pretends a file was uploaded when it was not.
  */
 
-const MAX_MB = 8;
+/* The relay accepts 10MB per submission, counting every file together — not
+   per file. A résumé and a cover letter have to fit inside that between them,
+   so the check is on the total, with a little headroom. */
+const MAX_TOTAL_MB = 9;
 const ACCEPT = '.pdf,.doc,.docx';
 const ACTIVITIES = [
   'Guarding only',
@@ -57,49 +58,54 @@ export default function CareersForm() {
   const [busy, setBusy] = useState(false);
   const formRef = useRef(null);
 
-  const endpoint = careers.form?.endpoint || '';
+  const [next, setNext] = useState('');
+  const endpoint = forms?.endpoint || '';
   const positions = careers.form?.positions || careers.roles;
+
+  /* Where the relay sends the browser back to. Built at runtime so it follows
+     whatever domain the site is on — the preview today, ausxsecurity.com.au
+     tomorrow — instead of being hardcoded to one of them. */
+  useEffect(() => {
+    setNext(`${window.location.origin}${window.location.pathname}?sent=1`);
+    if (new URLSearchParams(window.location.search).get('sent') === '1') {
+      setSent(true);
+    }
+  }, []);
 
   const onFile = (key) => (e) => {
     const file = e.target.files?.[0] || null;
-    if (file && file.size > MAX_MB * 1024 * 1024) {
-      setError(`${file.name} is larger than ${MAX_MB}MB. Please attach a smaller file.`);
+    const other = key === 'resume' ? attached.cover : attached.resume;
+    const total = (file?.size || 0) + (other?.size || 0);
+
+    if (total > MAX_TOTAL_MB * 1024 * 1024) {
+      const mb = (total / 1024 / 1024).toFixed(1);
+      setError(
+        `Those files come to ${mb}MB together, and the limit is ${MAX_TOTAL_MB}MB. ` +
+          'Please attach smaller files, or send the larger one by email afterwards.'
+      );
       e.target.value = '';
       setAttached((a) => ({ ...a, [key]: null }));
       return;
     }
+
     setError('');
     setAttached((a) => ({ ...a, [key]: file }));
   };
 
   const handleSubmit = async (e) => {
+    /* With an endpoint the browser does the submitting: a native multipart
+       POST is what carries the files. Nothing to intercept. */
+    if (endpoint) {
+      setBusy(true);
+      return;
+    }
+
     e.preventDefault();
     setError('');
     const form = e.currentTarget;
     const f = new FormData(form);
 
     const availability = AVAILABILITY.filter((d) => f.getAll('availability').includes(d));
-
-    // ----------------------------------------------- a real endpoint ------
-    if (endpoint) {
-      setBusy(true);
-      try {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          body: f,
-          headers: { Accept: 'application/json' },
-        });
-        if (!res.ok) throw new Error(String(res.status));
-        setSent(true);
-      } catch {
-        setError(
-          `We could not send that. Please email your application to ${site.email} instead.`
-        );
-      } finally {
-        setBusy(false);
-      }
-      return;
-    }
 
     // ------------------------------------------- no endpoint: mail client --
     const body = [
@@ -162,8 +168,10 @@ export default function CareersForm() {
           <>
             <h3 style={{ marginBottom: 10 }}>Application received</h3>
             <p style={{ color: 'var(--text-dim)' }}>
-              Thank you. Your application and any files you attached have been sent to{' '}
-              {site.email}.
+              Thank you — your application and any files you attached are with us. We
+              review applications and contact suitable candidates when relevant
+              opportunities come up. If it is urgent, call{' '}
+              <a href={site.phoneHref} style={{ color: 'var(--cyan)' }}>{site.phone}</a>.
             </p>
           </>
         ) : (
@@ -210,7 +218,25 @@ export default function CareersForm() {
   }
 
   return (
-    <form className="form" id="apply" onSubmit={handleSubmit} ref={formRef}>
+    <form
+      className="form"
+      id="apply"
+      onSubmit={handleSubmit}
+      ref={formRef}
+      {...(endpoint
+        ? { action: endpoint, method: 'POST', encType: 'multipart/form-data' }
+        : {})}
+    >
+      {endpoint && (
+        <>
+          <input type="hidden" name="_subject" value="Security officer application — AusX website" />
+          <input type="hidden" name="_template" value="table" />
+          {next && <input type="hidden" name="_next" value={next} />}
+          {/* A bot fills every field it can find. This one is invisible to a
+              person, so anything in it marks the submission as junk. */}
+          <input type="text" name="_honey" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
+        </>
+      )}
       <div className="form__row">
         <div className="field">
           <label htmlFor="c-name">Full name</label>
@@ -317,7 +343,13 @@ export default function CareersForm() {
         </div>
       </div>
 
-      {!endpoint && (
+      {endpoint ? (
+        <p className="form__hint">
+          <Icon name="check" size={14} />
+          PDF or DOCX, up to {MAX_TOTAL_MB}MB for both files together. They are sent
+          with your application.
+        </p>
+      ) : (
         <p className="form__hint">
           <Icon name="bell" size={14} />
           No file is uploaded from this page yet. Your email will open with your details

@@ -206,36 +206,39 @@ outstanding:
    blue haze. If you have the original vector or a transparent export from the
    designer, drop it in and it will be sharper still. The source JPEG is kept
    alongside it and is no longer referenced by the site.
-11. **NEITHER FORM SENDS ANYTHING YET. This is the one to do first.**
+11. **BOTH FORMS SEND NOW — but ONE STEP IS OUTSTANDING.**
 
-   Both forms build a `mailto:` link. A `mailto:` does not send mail — it asks
-   the device to open a mail app with a draft, and the person still has to
-   press send. Where no mail app is set as the handler, which is normal on a
-   phone and on any desktop that uses webmail only, the browser does nothing
-   at all and the message is lost silently. No web API can tell you that
-   happened, so the page cannot even apologise for it.
+   The enquiry form and the application form post to FormSubmit, which relays
+   them to `info@ausxsecurity.com.au`. It needs no account and no API key,
+   which is why it was chosen: the site is a static export with no server, and
+   the `mailto:` it used before only opened a draft the visitor still had to
+   send — on a phone with no mail app set up, nothing happened at all.
 
-   Until an endpoint is set, both forms show the filled-in message on screen
-   with a **Copy** button and the address to send it to, so nothing is simply
-   lost. That is a workaround, not a working form.
+   **The step: the first submission makes FormSubmit email
+   `info@ausxsecurity.com.au` asking it to confirm the address. Until somebody
+   at AusX answers that email, nothing is delivered.** Submit either form once
+   to trigger it, then confirm from that inbox. Test it afterwards — send a
+   real enquiry and a real application with a file and check both arrive.
 
-   **To make them send:**
-   1. Get a form endpoint. Formspree, Web3Forms, Getform and Netlify Forms all
-      hand you a URL after confirming an email address; none needs a server of
-      ours. Check the plan for **file uploads** before relying on them — the
-      careers form takes a résumé and a cover letter, and free tiers often
-      exclude attachments.
-   2. Put the URL in `careers.form.endpoint` (site.config.js). The careers
-      form then POSTs the whole thing as `multipart/form-data`, files
-      included, and the "nothing is uploaded yet" notice disappears by itself.
-   3. The enquiry form needs the same treatment: `handleSubmit` in
-      `components/ContactForm.jsx` still builds a mailto and has no endpoint
-      switch yet.
+   Two follow-ups once it is confirmed:
+   - FormSubmit emails back a random-string endpoint that can replace the
+     address in `forms.endpoint` (site.config.js), so `info@` is not sitting
+     in the page's HTML for spam bots to read.
+   - Uploads are capped at **10MB per submission, all files together**. The
+     form enforces 9MB and says so.
 
-   The alternative is a mailbox of AusX's own plus a serverless function to
-   relay it, which means taking the site off static export and putting SMTP
-   credentials in the host's environment — more control, more to maintain, and
-   the credentials never go in this repository.
+   **Flag for review before launch:** submissions pass through a third party
+   that retains them for 30 days, and the application form carries a security
+   licence number and a résumé. Whether that is acceptable is a data-handling
+   question for AusX — and if it is not, the alternative is a mailbox of their
+   own plus a serverless relay, which means taking the site off static export
+   and putting SMTP credentials in the host's environment, never in this repo.
+
+   Switching provider later is one line: `forms.endpoint`. The forms post
+   standard `multipart/form-data`, which Formspree, Web3Forms and Getform all
+   accept. Emptying `forms.endpoint` restores the mailto fallback, which shows
+   the filled-in message with a copy button rather than losing it.
+
 12. **Service artwork is custom SVG**, not stock photography — see
    `components/ServiceArt.jsx`, one scene per service slug. Nothing was taken
    from an image search: photographs found that way are copyrighted and using
