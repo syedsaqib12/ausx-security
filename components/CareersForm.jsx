@@ -173,8 +173,8 @@ export default function CareersForm() {
           </span>
           <h3 className="sent__title">Thank you — your application has been sent</h3>
           <p className="sent__body">
-            Our recruitment team will review it and get in touch when a suitable
-            opportunity comes up.
+            One of our recruiters will be with you shortly. They will review your
+            details and get in touch about suitable roles.
           </p>
           <p className="sent__sub">
             Something to add? Email{' '}
