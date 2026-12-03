@@ -9,14 +9,19 @@ import Icon from './Icon';
  *
  * Fields are the client's supplied list, plus a cover letter.
  *
- * It submits natively — no fetch — to `forms.endpoint`, which relays the whole
- * thing to AusX by email. Native, not AJAX, because the résumé and the cover
- * letter have to go with it: a plain multipart POST carries files, and the
- * relay's AJAX endpoint does not document that it does.
+ * It posts to `forms.endpoint`, which relays the whole thing to AusX by email,
+ * and the visitor never leaves the page: a spinner on the button, then the
+ * thank-you panel in place of the form.
  *
- * That means the browser leaves the page and comes back to `?sent=1`, which is
- * what draws the confirmation panel. A static site has no server to thank
- * anyone with, so the thank-you is a state of this page.
+ * The post is a real form submission aimed at a hidden iframe, not a fetch.
+ * That is deliberate. A résumé and a cover letter have to travel with it, a
+ * plain multipart POST is what carries files, and the relay does not document
+ * file support on its background endpoint. Aiming the form at an iframe keeps
+ * the multipart POST and keeps the page still.
+ *
+ * `_captcha` is off: a captcha page cannot be answered inside a hidden frame,
+ * so leaving it on would stop every application. The honeypot does the spam
+ * work instead.
  *
  * With `forms.endpoint` empty it falls back to opening the applicant's mail
  * client with every typed field written out, and shows the text with a copy
@@ -58,19 +63,24 @@ export default function CareersForm() {
   const [busy, setBusy] = useState(false);
   const formRef = useRef(null);
 
-  const [next, setNext] = useState('');
   const endpoint = forms?.endpoint || '';
   const positions = careers.form?.positions || careers.roles;
+  const inFlight = useRef(false);
 
-  /* Where the relay sends the browser back to. Built at runtime so it follows
-     whatever domain the site is on — the preview today, ausxsecurity.com.au
-     tomorrow — instead of being hardcoded to one of them. */
   useEffect(() => {
-    setNext(`${window.location.origin}${window.location.pathname}?sent=1`);
     if (new URLSearchParams(window.location.search).get('sent') === '1') {
       setSent(true);
     }
   }, []);
+
+  /* The frame fires load once when it mounts, empty, and again when the relay
+     has answered the POST. Only the second one means anything. */
+  const onFrameLoad = () => {
+    if (!inFlight.current) return;
+    inFlight.current = false;
+    setBusy(false);
+    setSent(true);
+  };
 
   const onFile = (key) => (e) => {
     const file = e.target.files?.[0] || null;
@@ -93,9 +103,11 @@ export default function CareersForm() {
   };
 
   const handleSubmit = async (e) => {
-    /* With an endpoint the browser does the submitting: a native multipart
-       POST is what carries the files. Nothing to intercept. */
+    /* With an endpoint the browser does the submitting, into the hidden frame:
+       a native multipart POST is what carries the files. Nothing to intercept
+       here beyond noting that one is on its way. */
     if (endpoint) {
+      inFlight.current = true;
       setBusy(true);
       return;
     }
@@ -240,14 +252,19 @@ export default function CareersForm() {
       onSubmit={handleSubmit}
       ref={formRef}
       {...(endpoint
-        ? { action: endpoint, method: 'POST', encType: 'multipart/form-data' }
+        ? {
+            action: endpoint,
+            method: 'POST',
+            encType: 'multipart/form-data',
+            target: 'ausx-apply',
+          }
         : {})}
     >
       {endpoint && (
         <>
           <input type="hidden" name="_subject" value="Security officer application — AusX website" />
           <input type="hidden" name="_template" value="table" />
-          {next && <input type="hidden" name="_next" value={next} />}
+          <input type="hidden" name="_captcha" value="false" />
           {/* A bot fills every field it can find. This one is invisible to a
               person, so anything in it marks the submission as junk. */}
           <input type="text" name="_honey" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
@@ -389,13 +406,34 @@ export default function CareersForm() {
       {error && <p className="form__error" role="alert">{error}</p>}
 
       <button type="submit" className="btn btn--primary" disabled={busy}>
-        {busy ? 'Sending…' : 'Submit application'}
-        <span className="btn-arrow" aria-hidden="true">→</span>
+        {busy ? (
+          <>
+            <span className="spinner" aria-hidden="true" />
+            Sending…
+          </>
+        ) : (
+          <>
+            Submit application
+            <span className="btn-arrow" aria-hidden="true">→</span>
+          </>
+        )}
       </button>
 
       <p className="form__note">
         Fields marked required must be completed before the form will send.
       </p>
+
+      {/* Where the POST lands, so the page itself never navigates. */}
+      {endpoint && (
+        <iframe
+          name="ausx-apply"
+          title="Application upload"
+          onLoad={onFrameLoad}
+          style={{ position: 'absolute', width: 0, height: 0, border: 0, opacity: 0 }}
+          tabIndex={-1}
+          aria-hidden="true"
+        />
+      )}
     </form>
   );
 }

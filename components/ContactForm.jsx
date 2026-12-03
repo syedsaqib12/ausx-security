@@ -5,9 +5,16 @@ import { site, services, forms } from '@/site.config';
 import Icon from './Icon';
 
 /**
- * Submits natively to `forms.endpoint`, which relays it to AusX by email, and
- * comes back to `?sent=1` — a static site has no server to thank anyone with,
- * so the thank-you is a state of this page.
+ * Posts in the background to `forms.endpoint`, which relays it to AusX by
+ * email. The visitor never leaves the page: a spinner on the button, then the
+ * thank-you panel in place of the form.
+ *
+ * It used to submit the form the ordinary way, which handed the visitor to the
+ * relay's own branded page before bouncing them back. Nobody should be shown
+ * someone else's logo in the middle of sending an enquiry.
+ *
+ * `_captcha` is off because a captcha page cannot be shown from a background
+ * request. The honeypot below does the spam work instead.
  *
  * With no endpoint it falls back to opening the visitor's mail client and
  * showing the text with a copy button, because a `mailto:` sends nothing by
@@ -18,20 +25,41 @@ export default function ContactForm() {
   const [sent, setSent] = useState(false);
   const [draft, setDraft] = useState('');
   const [copied, setCopied] = useState(false);
-  const [next, setNext] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
   const endpoint = forms?.endpoint || '';
+  const ajax = endpoint.replace('formsubmit.co/', 'formsubmit.co/ajax/');
 
-  /* Built at runtime so it follows whatever domain the site is on. */
   useEffect(() => {
-    setNext(`${window.location.origin}${window.location.pathname}?sent=1`);
     if (new URLSearchParams(window.location.search).get('sent') === '1') {
       setSent(true);
     }
   }, []);
 
-  const handleSubmit = (e) => {
-    if (endpoint) return; // the browser posts it; nothing to intercept
+  const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (endpoint) {
+      setBusy(true);
+      setError('');
+      try {
+        const res = await fetch(ajax, {
+          method: 'POST',
+          body: new FormData(e.currentTarget),
+          headers: { Accept: 'application/json' },
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        setSent(true);
+      } catch {
+        setError(
+          `We could not send that just now. Please email ${site.email} or call ${site.phone}.`
+        );
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
+
     const f = new FormData(e.currentTarget);
     const body = [
       `Name: ${f.get('name')}`,
@@ -131,17 +159,12 @@ export default function ContactForm() {
   }
 
   return (
-    <form
-      className="form"
-      id="enquiry"
-      onSubmit={handleSubmit}
-      {...(endpoint ? { action: endpoint, method: 'POST' } : {})}
-    >
+    <form className="form" id="enquiry" onSubmit={handleSubmit}>
       {endpoint && (
         <>
           <input type="hidden" name="_subject" value="Security enquiry — AusX website" />
           <input type="hidden" name="_template" value="table" />
-          {next && <input type="hidden" name="_next" value={next} />}
+          <input type="hidden" name="_captcha" value="false" />
           <input type="text" name="_honey" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
         </>
       )}
@@ -194,8 +217,19 @@ export default function ContactForm() {
         />
       </div>
 
-      <button type="submit" className="btn btn--primary">
-        Send enquiry <span className="btn-arrow" aria-hidden="true">→</span>
+      {error && <p className="form__error" role="alert">{error}</p>}
+
+      <button type="submit" className="btn btn--primary" disabled={busy}>
+        {busy ? (
+          <>
+            <span className="spinner" aria-hidden="true" />
+            Sending…
+          </>
+        ) : (
+          <>
+            Send enquiry <span className="btn-arrow" aria-hidden="true">→</span>
+          </>
+        )}
       </button>
 
       <p className="form__note">

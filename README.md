@@ -234,6 +234,19 @@ outstanding:
    own plus a serverless relay, which means taking the site off static export
    and putting SMTP credentials in the host's environment, never in this repo.
 
+   **Neither form leaves the page.** The enquiry form posts with `fetch` to
+   FormSubmit's `/ajax/` address; the application form posts a real multipart
+   form into a hidden iframe, because that is what carries the résumé and the
+   relay does not document file support on its background endpoint. Both turn
+   the captcha off (`_captcha=false`) — a captcha page cannot be answered from
+   a background request or a hidden frame, and leaving it on would stop every
+   submission — and rely on the honeypot field instead.
+
+   Known limit: the application form cannot read the relay's answer from
+   inside the frame (different origin), so it treats "the frame finished
+   loading" as sent. A network failure shows no error there. The enquiry form
+   does read the answer and shows one.
+
    Switching provider later is one line: `forms.endpoint`. The forms post
    standard `multipart/form-data`, which Formspree, Web3Forms and Getform all
    accept. Emptying `forms.endpoint` restores the mailto fallback, which shows

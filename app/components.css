@@ -3205,3 +3205,24 @@
   .sent__actions { width: 100%; }
   .sent__actions .btn { width: 100%; justify-content: center; }
 }
+
+/* The button's own loader, so a submit that takes a second does not look like
+   a button that did nothing. */
+.spinner {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: spin .7s linear infinite;
+  flex: none;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.btn[disabled] { opacity: .75; cursor: progress; }
+.btn[disabled]:hover { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation-duration: 2.4s; }
+}
