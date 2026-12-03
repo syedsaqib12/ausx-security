@@ -311,6 +311,12 @@ p:last-child { margin-bottom: 0; }
   margin-bottom: clamp(36px, 5vw, 60px);
 }
 
+/* The lead under a section heading sat 4px below it — the line box's own
+   leading and nothing else — while the eyebrow above the heading had 20px.
+   One section (the approach) already set this and so looked right; the rest
+   did not. Same measure everywhere now. */
+.section-head > .lead { margin-top: 18px; }
+
 .section-head--center {
   margin-inline: auto;
   text-align: center;
