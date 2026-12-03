@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { site, careers, forms } from '@/site.config';
 import Icon from './Icon';
 
@@ -67,11 +67,6 @@ export default function CareersForm() {
   const positions = careers.form?.positions || careers.roles;
   const inFlight = useRef(false);
 
-  useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('sent') === '1') {
-      setSent(true);
-    }
-  }, []);
 
   /* The frame fires load once when it mounts, empty, and again when the relay
      has answered the POST. Only the second one means anything. */

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { site, services, forms } from '@/site.config';
 import Icon from './Icon';
 
@@ -30,11 +30,6 @@ export default function ContactForm() {
   const endpoint = forms?.endpoint || '';
   const ajax = endpoint.replace('formsubmit.co/', 'formsubmit.co/ajax/');
 
-  useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('sent') === '1') {
-      setSent(true);
-    }
-  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
