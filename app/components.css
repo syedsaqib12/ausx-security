@@ -39,16 +39,51 @@
   transition: color 0.3s var(--ease-out);
 }
 .utility__phone:hover { color: var(--cyan-soft); }
+/* The strip carries three things — the hours line, the number and the email —
+   and on a phone they do not fit on one 375px row.
+
+   They used to be hidden one at a time to make the row fit, which is how a
+   phone ended up showing the number alone. That was the wrong trade: these
+   are the three facts a visitor most often wants, and a strip that drops two
+   of them is not a strip. It wraps instead. The row grows to two lines and
+   everything stays on the page.
+   
+   `.utility__sep` is the flex spacer that pushes the contact details right on
+   a wide screen; with the items centred and wrapping it has nothing to do. */
 @media (max-width: 900px) {
-  .utility__item--hide-sm { display: none; }
+  .utility__inner {
+    height: auto;
+    min-height: 36px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 14px;
+    padding: 6px 0;
+  }
+
+  .utility__sep { display: none; }
+  .utility__item { font-size: .72rem; }
+
 }
 
-/* On a phone the strip keeps the number alone — the hours line and the email
-   will not fit beside it, and the number is the half that gets tapped. */
-@media (max-width: 640px) {
-  .utility__inner { height: 36px; justify-content: flex-end; }
-  .utility__inner > .utility__item:first-child,
-  .utility__sep { display: none; }
+/* Between 700 and 900px all four still fit on one line, so only below 700
+   does the hours line take a row of its own — a clean two rows rather than
+   whatever order the wrap happens to produce. */
+@media (max-width: 700px) {
+  .utility__inner > .utility__item:first-child { flex-basis: 100%; justify-content: center; }
+}
+
+@media (max-width: 420px) {
+  .utility__inner { gap: 2px 11px; }
+  .utility__item { font-size: .68rem; gap: 5px; }
+}
+
+/* At 320px (an SE, a small Android) the number, the email and the switch are
+   about 11px wider than the row, which pushed the switch onto a third line.
+   A smaller type size and a tighter gap keep the strip to two rows. */
+@media (max-width: 345px) {
+  .utility__inner { gap: 2px 8px; }
+  .utility__item { font-size: .64rem; gap: 4px; }
+  .themer { margin-left: 2px; }
 }
 
 /* ---------------------------------------------------------------- header --- */
@@ -2551,7 +2586,9 @@
 /* Tap targets. Apple asks for 44px, Android for 48dp; these were 19-24px,
    which on a phone means missing the link and hitting the paragraph. */
 @media (max-width: 900px) {
-  .utility__item { min-height: 36px; }
+  /* Only the links need a finger-sized target; the hours line is a span and
+     a 36px floor on it just made the strip taller. */
+  a.utility__item { min-height: 36px; }
 
   .tlink,
   .cdetail__value,
@@ -3043,3 +3080,26 @@
    at 1.22:1 on the dark theme — faint, which is the point. The same alpha on
    a light card measured 1.12:1 and read as nothing at all. */
 :root[data-theme='light'] .practice__n { color: rgba(var(--rgb-cyan), .16); }
+
+/* The quote pill and the chat button dock in the bottom-right corner. On a
+   phone that is exactly where the hero's own "Explore services" button sits
+   at rest — one button covering another — and the pair only repeats what the
+   hero already offers. ScrollFX puts .at-hero on <html> while the hero is on
+   screen; they step aside until it has scrolled past.
+   Wide screens keep both: there the tab is on the edge and nothing collides. */
+@media (max-width: 1180px) {
+  :root.at-hero .booktab,
+  :root.at-hero .chatdock {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px);
+  }
+
+  .chatdock {
+    transition: opacity .3s var(--ease-out), transform .3s var(--ease-out);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chatdock { transition: none; }
+}

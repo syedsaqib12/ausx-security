@@ -43,7 +43,7 @@ export default function Header() {
             <Icon name="phone" size={14} />
             {site.phone}
           </a>
-          <a className="utility__item utility__item--hide-sm" href={`mailto:${site.email}`}>
+          <a className="utility__item" href={`mailto:${site.email}`}>
             <Icon name="mail" size={14} />
             {site.email}
           </a>

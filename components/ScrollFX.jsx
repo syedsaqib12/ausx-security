@@ -24,6 +24,7 @@ export default function ScrollFX() {
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const root = document.documentElement;
 
     let revealObserver = null;
     if (!reduce) {
@@ -100,6 +101,9 @@ export default function ScrollFX() {
     /* --------------------------------------- progress / header / scroll --- */
     const bar = document.getElementById('progress-bar');
     const header = document.getElementById('site-header');
+    const hero = document.querySelector('.hero, .pagehero');
+    if (hero) root.classList.add('at-hero');
+
     let ticking = false;
 
     const onScroll = () => {
@@ -111,6 +115,18 @@ export default function ScrollFX() {
 
         if (bar) bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
         if (header) header.classList.toggle('is-stuck', y > 24);
+
+        /* The quote pill and the chat button dock in the bottom-right corner.
+           On a phone that is where the hero's own "Explore services" button
+           sits at rest — one button on top of another — and the pair only
+           repeats what the hero already offers. They step aside until the
+           hero has scrolled past. Driven from here rather than from an
+           IntersectionObserver: the hero is taller than the viewport, and a
+           box that tall makes "is it still on screen" a fiddly question an
+           observer answers differently on the way up than on the way down. */
+        if (hero) {
+          root.classList.toggle('at-hero', y < hero.offsetHeight - 160);
+        }
 
         if (!reduce) {
           parallaxEls.forEach((el) => {
