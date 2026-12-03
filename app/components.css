@@ -3145,3 +3145,63 @@
 @media (max-width: 560px) {
   .draftbox { padding: 13px 14px; font-size: .78rem; max-height: 220px; }
 }
+
+/* ==========================================================================
+   FORM SENT — the panel that replaces a form once it has gone
+   ========================================================================== */
+.sent {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sent__mark {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 22px;
+  border-radius: 50%;
+  color: var(--on-accent);
+  background: linear-gradient(140deg, var(--cyan), var(--blue));
+  box-shadow: 0 18px 44px -16px rgba(var(--rgb-cyan), .65);
+}
+
+.sent__title {
+  margin: 0 0 14px;
+  font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+  line-height: 1.25;
+  max-width: 22ch;
+}
+
+.sent__body {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--text-dim);
+}
+
+.sent__sub {
+  margin: 14px 0 0;
+  font-size: .92rem;
+  color: var(--text-faint);
+}
+
+.sent__sub a { color: var(--cyan); }
+.sent__sub a:hover { color: var(--cyan-soft); }
+
+.sent__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+@media (max-width: 560px) {
+  .sent__mark { width: 58px; height: 58px; margin-bottom: 18px; }
+  .sent__actions { width: 100%; }
+  .sent__actions .btn { width: 100%; justify-content: center; }
+}

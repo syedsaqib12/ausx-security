@@ -161,55 +161,71 @@ export default function CareersForm() {
 
   if (sent) {
     const names = [attached.resume, attached.cover].filter(Boolean).map((x) => x.name);
+
+    /* With the endpoint live the application has actually gone, so this is a
+       thank-you. Without one it is only a draft in the applicant's mail app,
+       and the panel has to say so and hand them the text. */
+    if (endpoint) {
+      return (
+        <div className="form sent" role="status">
+          <span className="sent__mark" aria-hidden="true">
+            <Icon name="check" size={30} />
+          </span>
+          <h3 className="sent__title">Thank you — your application has been sent</h3>
+          <p className="sent__body">
+            Our recruitment team will review it and get in touch when a suitable
+            opportunity comes up.
+          </p>
+          <p className="sent__sub">
+            Something to add? Email{' '}
+            <a href={`mailto:${site.email}`}>{site.email}</a> or call{' '}
+            <a href={site.phoneHref}>{site.phone}</a>.
+          </p>
+          <div className="sent__actions">
+            <a className="btn btn--primary" href="/">
+              Back to the site
+              <span className="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a className="btn btn--ghost" href="/careers/">Careers at AusX</a>
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div className="form" role="status">
         <div className="svc__icon"><Icon name="check" size={26} /></div>
-        {endpoint ? (
-          <>
-            <h3 style={{ marginBottom: 10 }}>Application received</h3>
-            <p style={{ color: 'var(--text-dim)' }}>
-              Thank you — your application and any files you attached are with us. We
-              review applications and contact suitable candidates when relevant
-              opportunities come up. If it is urgent, call{' '}
-              <a href={site.phoneHref} style={{ color: 'var(--cyan)' }}>{site.phone}</a>.
-            </p>
-          </>
-        ) : (
-          <>
-            <h3 style={{ marginBottom: 10 }}>One more step — press send</h3>
-            <p style={{ color: 'var(--text-dim)' }}>
-              Your mail app should have opened with this application already
-              written out, addressed to{' '}
-              <a href={`mailto:${site.email}`} style={{ color: 'var(--cyan)' }}>
-                {site.email}
-              </a>
-              . It is not sent until you press send there.
-              {names.length ? (
-                <>
-                  {' '}
-                  <strong style={{ color: 'var(--cyan)' }}>
-                    Attach {names.join(' and ')} before you do
-                  </strong>{' '}
-                  — a web page cannot put a file into your email for you.
-                </>
-              ) : null}
-            </p>
+        <h3 style={{ marginBottom: 10 }}>One more step — press send</h3>
+        <p style={{ color: 'var(--text-dim)' }}>
+          Your mail app should have opened with this application already written out,
+          addressed to{' '}
+          <a href={`mailto:${site.email}`} style={{ color: 'var(--cyan)' }}>
+            {site.email}
+          </a>
+          . It is not sent until you press send there.
+          {names.length ? (
+            <>
+              {' '}
+              <strong style={{ color: 'var(--cyan)' }}>
+                Attach {names.join(' and ')} before you do
+              </strong>{' '}
+              — a web page cannot put a file into your email for you.
+            </>
+          ) : null}
+        </p>
 
-            <p style={{ color: 'var(--text-dim)', marginTop: 14 }}>
-              <strong>Nothing opened?</strong> That happens when the device has
-              no mail app set up. Copy your application below and send it to{' '}
-              {site.email} yourself, or call{' '}
-              <a href={site.phoneHref} style={{ color: 'var(--cyan)' }}>{site.phone}</a>.
-            </p>
+        <p style={{ color: 'var(--text-dim)', marginTop: 14 }}>
+          <strong>Nothing opened?</strong> That happens when the device has no mail app
+          set up. Copy your application below and send it to {site.email} yourself, or
+          call <a href={site.phoneHref} style={{ color: 'var(--cyan)' }}>{site.phone}</a>.
+        </p>
 
-            <pre className="draftbox">{draft}</pre>
+        <pre className="draftbox">{draft}</pre>
 
-            <button type="button" className="btn btn--primary" onClick={copyDraft}>
-              {copied ? 'Copied' : 'Copy my application'}
-              <span className="btn-arrow" aria-hidden="true">→</span>
-            </button>
-          </>
-        )}
+        <button type="button" className="btn btn--primary" onClick={copyDraft}>
+          {copied ? 'Copied' : 'Copy my application'}
+          <span className="btn-arrow" aria-hidden="true">→</span>
+        </button>
         <button className="btn btn--ghost mt-32" onClick={() => setSent(false)}>
           Back to the form
         </button>

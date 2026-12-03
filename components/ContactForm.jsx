@@ -69,49 +69,63 @@ export default function ContactForm() {
   };
 
   if (sent) {
+    /* Two very different things to say. With the endpoint live the enquiry is
+       actually gone, so this is a thank-you. Without one it is only a draft in
+       the visitor's mail app, and the panel has to say so and hand them the
+       text. */
+    if (endpoint) {
+      return (
+        <div className="form sent" role="status">
+          <span className="sent__mark" aria-hidden="true">
+            <Icon name="check" size={30} />
+          </span>
+          <h3 className="sent__title">Thank you — your enquiry has been sent</h3>
+          <p className="sent__body">
+            Someone from our team will be in touch with you shortly to talk through
+            your site and what it needs.
+          </p>
+          <p className="sent__sub">
+            Need it sooner? Call <a href={site.phoneHref}>{site.phone}</a> — we answer
+            around the clock.
+          </p>
+          <div className="sent__actions">
+            <a className="btn btn--primary" href="/">
+              Back to the site
+              <span className="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a className="btn btn--ghost" href="/services/">Explore services</a>
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div className="form" role="status">
         <div className="svc__icon"><Icon name="check" size={26} /></div>
-        <h3 style={{ marginBottom: 10 }}>
-          {endpoint ? 'Enquiry sent' : 'One more step — press send'}
-        </h3>
-        {endpoint ? (
-          <>
-            <p style={{ color: 'var(--text-dim)' }}>
-              Thank you — your enquiry is with us and we will be in touch. If it is
-              urgent, call{' '}
-              <a href={site.phoneHref} style={{ color: 'var(--cyan)' }}>{site.phone}</a>.
-            </p>
-            <a className="btn btn--ghost mt-32" href="/">
-              Back to the site
-            </a>
-          </>
-        ) : (
-          <>
-            <p style={{ color: 'var(--text-dim)' }}>
-              Your mail app should have opened with this enquiry already written out,
-              addressed to{' '}
-              <a href={`mailto:${site.email}`} style={{ color: 'var(--cyan)' }}>{site.email}</a>.
-              It is not sent until you press send there.
-            </p>
+        <h3 style={{ marginBottom: 10 }}>One more step — press send</h3>
 
-            <p style={{ color: 'var(--text-dim)', marginTop: 14 }}>
-              <strong>Nothing opened?</strong> That happens when the device has no mail app
-              set up. Copy your enquiry below and send it to {site.email} yourself, or call{' '}
-              <a href={site.phoneHref} style={{ color: 'var(--cyan)' }}>{site.phone}</a>.
-            </p>
+        <p style={{ color: 'var(--text-dim)' }}>
+          Your mail app should have opened with this enquiry already written out,
+          addressed to{' '}
+          <a href={`mailto:${site.email}`} style={{ color: 'var(--cyan)' }}>{site.email}</a>.
+          It is not sent until you press send there.
+        </p>
 
-            <pre className="draftbox">{draft}</pre>
+        <p style={{ color: 'var(--text-dim)', marginTop: 14 }}>
+          <strong>Nothing opened?</strong> That happens when the device has no mail app
+          set up. Copy your enquiry below and send it to {site.email} yourself, or call{' '}
+          <a href={site.phoneHref} style={{ color: 'var(--cyan)' }}>{site.phone}</a>.
+        </p>
 
-            <button type="button" className="btn btn--primary" onClick={copyDraft}>
-              {copied ? 'Copied' : 'Copy my enquiry'}
-              <span className="btn-arrow" aria-hidden="true">→</span>
-            </button>
-            <button className="btn btn--ghost mt-32" onClick={() => setSent(false)}>
-              Back to the form
-            </button>
-          </>
-        )}
+        <pre className="draftbox">{draft}</pre>
+
+        <button type="button" className="btn btn--primary" onClick={copyDraft}>
+          {copied ? 'Copied' : 'Copy my enquiry'}
+          <span className="btn-arrow" aria-hidden="true">→</span>
+        </button>
+        <button className="btn btn--ghost mt-32" onClick={() => setSent(false)}>
+          Back to the form
+        </button>
       </div>
     );
   }
