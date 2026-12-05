@@ -1,28 +1,21 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { site, careers, forms } from '@/site.config';
 import Icon from './Icon';
 import useSlowSend from './useSlowSend';
+import { sendForm } from './sendForm';
 
 /**
  * The application form.
  *
  * Fields are the client's supplied list, plus a cover letter.
  *
- * It posts to `forms.endpoint`, which relays the whole thing to AusX by email,
- * and the visitor never leaves the page: a spinner on the button, then the
- * thank-you panel in place of the form.
- *
- * The post is a real form submission aimed at a hidden iframe, not a fetch.
- * That is deliberate. A résumé and a cover letter have to travel with it, a
- * plain multipart POST is what carries files, and the relay does not document
- * file support on its background endpoint. Aiming the form at an iframe keeps
- * the multipart POST and keeps the page still.
- *
- * `_captcha` is off: a captcha page cannot be answered inside a hidden frame,
- * so leaving it on would stop every application. The honeypot does the spam
- * work instead.
+ * It sends to the mail relay (tools/mail-relay) in the background and says
+ * truthfully whether it was delivered. The visitor never leaves the page: a
+ * spinner on the button, then the thank-you panel in place of the form. The
+ * résumé and the cover letter travel inside the request, so the relay can
+ * attach them to the email.
  *
  * With `forms.endpoint` empty it falls back to opening the applicant's mail
  * client with every typed field written out, and shows the text with a copy
@@ -63,23 +56,9 @@ export default function CareersForm() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const slow = useSlowSend(busy);
-  const timer = useRef(null);
-  const formRef = useRef(null);
 
   const endpoint = forms?.endpoint || '';
   const positions = careers.form?.positions || careers.roles;
-  const inFlight = useRef(false);
-
-
-  /* The frame fires load once when it mounts, empty, and again when the relay
-     has answered the POST. Only the second one means anything. */
-  const onFrameLoad = () => {
-    if (!inFlight.current) return;
-    inFlight.current = false;
-    clearTimeout(timer.current);
-    setBusy(false);
-    setSent(true);
-  };
 
   const onFile = (key) => (e) => {
     const file = e.target.files?.[0] || null;
@@ -102,27 +81,23 @@ export default function CareersForm() {
   };
 
   const handleSubmit = async (e) => {
-    /* With an endpoint the browser does the submitting, into the hidden frame:
-       a native multipart POST is what carries the files. Nothing to intercept
-       here beyond noting that one is on its way. */
     if (endpoint) {
-      inFlight.current = true;
+      e.preventDefault();
       setBusy(true);
       setError('');
 
-      /* A résumé upload is slower than an enquiry, so this waits longer, but
-         it does not wait forever. The frame cannot report a failure, so a
-         silence of 90 seconds is treated as one, and the applicant is told
-         plainly that it may not have arrived. */
-      clearTimeout(timer.current);
-      timer.current = setTimeout(() => {
-        if (!inFlight.current) return;
-        inFlight.current = false;
-        setBusy(false);
+      // A résumé is slower to send than an enquiry, so this waits longer, but
+      // it does not wait forever.
+      const result = await sendForm(endpoint, 'application', e.currentTarget, { timeoutMs: 90000 });
+
+      setBusy(false);
+      if (result.ok) {
+        setSent(true);
+      } else {
         setError(
-          `We could not confirm that your application arrived. Please email it to ${site.email} or call ${site.phone} so it is not lost.`
+          `We could not send your application just now. Please email it to ${site.email} or call ${site.phone} so it is not lost.`
         );
-      }, 90000);
+      }
       return;
     }
 
@@ -260,29 +235,10 @@ export default function CareersForm() {
   }
 
   return (
-    <form
-      className="form"
-      id="apply"
-      onSubmit={handleSubmit}
-      ref={formRef}
-      {...(endpoint
-        ? {
-            action: endpoint,
-            method: 'POST',
-            encType: 'multipart/form-data',
-            target: 'ausx-apply',
-          }
-        : {})}
-    >
+    <form className="form" id="apply" onSubmit={handleSubmit}>
       {endpoint && (
-        <>
-          <input type="hidden" name="_subject" value="Security officer application — AusX website" />
-          <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_captcha" value="false" />
-          {/* A bot fills every field it can find. This one is invisible to a
-              person, so anything in it marks the submission as junk. */}
-          <input type="text" name="_honey" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
-        </>
+        /* A bot fills every field it can find; a person never sees this one. */
+        <input type="text" name="_honey" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
       )}
       <div className="form__row">
         <div className="field">
@@ -444,18 +400,6 @@ export default function CareersForm() {
       <p className="form__note">
         Fields marked required must be completed before the form will send.
       </p>
-
-      {/* Where the POST lands, so the page itself never navigates. */}
-      {endpoint && (
-        <iframe
-          name="ausx-apply"
-          title="Application upload"
-          onLoad={onFrameLoad}
-          style={{ position: 'absolute', width: 0, height: 0, border: 0, opacity: 0 }}
-          tabIndex={-1}
-          aria-hidden="true"
-        />
-      )}
     </form>
   );
 }

@@ -37,24 +37,19 @@ export const site = {
 /* ------------------------------------------------------------------ forms ---
    Where the enquiry form and the application form send to.
 
-   FormSubmit relays a normal form POST to an email address. It needs no
-   account and no API key, which is why it is here: the site is a static
-   export with no server of its own, and a `mailto:` only opens a draft the
-   visitor still has to send — on a phone with no mail app set up, nothing
-   happens at all.
+   This is the URL of the mail relay in tools/mail-relay/Code.gs, deployed as a
+   Google Apps Script web app. It takes the form as JSON, résumé and cover
+   letter included, and emails it to info@ausxsecurity.com.au. Setup is in
+   tools/mail-relay/README.md.
 
-   ONE MANUAL STEP, ONCE: the first submission makes FormSubmit email
-   info@ausxsecurity.com.au asking it to confirm the address. Until somebody
-   at AusX answers that email, nothing is delivered. After confirming, AusX is
-   also sent a random-string endpoint that can replace the address below, so
-   it is not sitting in the page's HTML for spam bots to read.
+   It replaced FormSubmit, whose activation never completed for this address,
+   which left both forms unable to deliver anything.
 
-   Worth knowing before launch: submissions pass through a third party that
-   keeps them for 30 days, and the careers form carries a licence number and a
-   résumé. Uploads are capped at 10MB per submission, all files together.
-   See README. */
+   Empty means the forms fall back to opening the visitor's mail client with a
+   draft, which sends nothing by itself and cannot carry a file. Do not
+   launch with it empty. */
 export const forms = {
-  endpoint: 'https://formsubmit.co/info@ausxsecurity.com.au',
+  endpoint: '',
 };
 
 export const acknowledgement = {

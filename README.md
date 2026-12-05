@@ -206,63 +206,49 @@ outstanding:
    blue haze. If you have the original vector or a transparent export from the
    designer, drop it in and it will be sharper still. The source JPEG is kept
    alongside it and is no longer referenced by the site.
-11. **BOTH FORMS SEND NOW — but ONE STEP IS OUTSTANDING.**
+11. **FORMS: DEPLOY THE MAIL RELAY BEFORE LAUNCH.** `forms.endpoint` is empty
+   until you do.
 
-   The enquiry form and the application form post to FormSubmit, which relays
-   them to `info@ausxsecurity.com.au`. It needs no account and no API key,
-   which is why it was chosen: the site is a static export with no server, and
-   the `mailto:` it used before only opened a draft the visitor still had to
-   send — on a phone with no mail app set up, nothing happened at all.
+   Both forms send to a small Google Apps Script in `tools/mail-relay/`, which
+   emails the enquiry or application to `info@ausxsecurity.com.au` with the
+   résumé and cover letter attached. Setup is five minutes and is written out
+   in `tools/mail-relay/README.md`: paste `Code.gs` into a new Apps Script
+   project, deploy it as a web app, put the URL in `site.config.js`.
 
-   **The step: the first submission makes FormSubmit email
-   `info@ausxsecurity.com.au` asking it to confirm the address. Until somebody
-   at AusX answers that email, nothing is delivered.** Submit either form once
-   to trigger it, then confirm from that inbox. Test it afterwards — send a
-   real enquiry and a real application with a file and check both arrive.
+   It replaced FormSubmit. FormSubmit never delivered a single submission: its
+   activation email link answered "Not a valid link — Confirmation token not
+   found" however it was clicked, so the form stayed inactive. Worse, it
+   answers **HTTP 200 even when it refuses** (`{"success":"false",...}`), and
+   the form believed the status, so visitors were thanked for messages that
+   went nowhere.
 
-   Two follow-ups once it is confirmed:
-   - FormSubmit emails back a random-string endpoint that can replace the
-     address in `forms.endpoint` (site.config.js), so `info@` is not sitting
-     in the page's HTML for spam bots to read.
-   - Uploads are capped at **10MB per submission, all files together**. The
-     form enforces 9MB and says so.
+   How the forms behave now, so nothing like that can recur:
+   - They post JSON, résumé included as base64, and read the reply. The
+     thank-you panel appears only when the relay says `{"ok":true}`. Anything
+     else — a refusal, an unreadable reply, a timeout — shows an error with the
+     phone and email, and the cause goes to the browser console.
+   - Neither leaves the page: a spinner, a "still sending" note after 4 seconds,
+     then the panel. The enquiry gives up after 40 seconds, the application
+     after 90.
+   - The body goes as `text/plain` so the browser sends no preflight request,
+     which Apps Script web apps do not answer. The script parses it as JSON.
+   - A hidden honeypot field catches ordinary bots; they are told it worked and
+     nothing is sent.
 
-   **Flag for review before launch:** submissions pass through a third party
-   that retains them for 30 days, and the application form carries a security
-   licence number and a résumé. Whether that is acceptable is a data-handling
-   question for AusX — and if it is not, the alternative is a mailbox of their
-   own plus a serverless relay, which means taking the site off static export
-   and putting SMTP credentials in the host's environment, never in this repo.
+   **With `forms.endpoint` empty** the forms fall back to opening the visitor's
+   mail client with a draft and a copy button. A `mailto:` sends nothing by
+   itself and opens an app chooser on many machines, so **do not launch like
+   that.**
 
-   **Neither form leaves the page.** The enquiry form posts with `fetch` to
-   FormSubmit's `/ajax/` address; the application form posts a real multipart
-   form into a hidden iframe, because that is what carries the résumé and the
-   relay does not document file support on its background endpoint. Both turn
-   the captcha off (`_captcha=false`) — a captcha page cannot be answered from
-   a background request or a hidden frame, and leaving it on would stop every
-   submission — and rely on the honeypot field instead.
+   The script enforces file types (PDF, DOC, DOCX), at most two files, and a
+   fixed recipient; the site enforces 9MB for the two files together. Its logic
+   was tested against mocked Google services; it has not yet run on Google's
+   own, so **send one real enquiry and one real application with a PDF after
+   deploying.**
 
-   **The relay answers HTTP 200 even when it refuses a submission.** A form
-   that is not activated yet gets
-   `{"success":"false","message":"This form needs Activation..."}` with a 200
-   status, and every submission made while it is inactive sends a fresh
-   activation email instead of delivering anything. The enquiry form reads the
-   body and shows an error unless `success` is true.
-
-   Known limit: the application form cannot read the relay's answer from
-   inside the frame (different origin), so it treats "the frame finished
-   loading" as sent. A network failure, or a refusal such as an unactivated
-   form, shows no error there — **activate first, then test an application.**
-   The enquiry form does read the answer and shows one.
-
-   Activation: click **Activate Form** in the newest FormSubmit email, and do
-   it promptly. A link from an older email can answer "Not a valid link —
-   Confirmation token not found", which is how this was found out.
-
-   Switching provider later is one line: `forms.endpoint`. The forms post
-   standard `multipart/form-data`, which Formspree, Web3Forms and Getform all
-   accept. Emptying `forms.endpoint` restores the mailto fallback, which shows
-   the filled-in message with a copy button rather than losing it.
+   The application form carries a licence number and a résumé, and the sending
+   Google account keeps a copy in its Sent folder. Whether that account is the
+   right home for them is a data-handling decision for AusX.
 
 12. **Service artwork is custom SVG**, not stock photography — see
    `components/ServiceArt.jsx`, one scene per service slug. Nothing was taken

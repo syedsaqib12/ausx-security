@@ -4,18 +4,12 @@ import { useState } from 'react';
 import { site, services, forms } from '@/site.config';
 import Icon from './Icon';
 import useSlowSend from './useSlowSend';
+import { sendForm } from './sendForm';
 
 /**
- * Posts in the background to `forms.endpoint`, which relays it to AusX by
- * email. The visitor never leaves the page: a spinner on the button, then the
- * thank-you panel in place of the form.
- *
- * It used to submit the form the ordinary way, which handed the visitor to the
- * relay's own branded page before bouncing them back. Nobody should be shown
- * someone else's logo in the middle of sending an enquiry.
- *
- * `_captcha` is off because a captcha page cannot be shown from a background
- * request. The honeypot below does the spam work instead.
+ * Sends the enquiry to the mail relay (tools/mail-relay) in the background and
+ * says truthfully whether it was delivered. The visitor never leaves the page:
+ * a spinner on the button, then the thank-you panel in place of the form.
  *
  * With no endpoint it falls back to opening the visitor's mail client and
  * showing the text with a copy button, because a `mailto:` sends nothing by
@@ -30,7 +24,6 @@ export default function ContactForm() {
   const [error, setError] = useState('');
   const slow = useSlowSend(busy);
   const endpoint = forms?.endpoint || '';
-  const ajax = endpoint.replace('formsubmit.co/', 'formsubmit.co/ajax/');
 
 
   const handleSubmit = async (e) => {
@@ -40,43 +33,15 @@ export default function ContactForm() {
       setBusy(true);
       setError('');
 
-      /* Never wait forever. If the relay has not answered in 40 seconds the
-         visitor is told, and has the email and the phone to fall back on. */
-      const ctl = new AbortController();
-      const timer = setTimeout(() => ctl.abort(), 40000);
-      try {
-        const res = await fetch(ajax, {
-          method: 'POST',
-          body: new FormData(e.currentTarget),
-          headers: { Accept: 'application/json' },
-          signal: ctl.signal,
-        });
+      const result = await sendForm(endpoint, 'enquiry', e.currentTarget, { timeoutMs: 40000 });
 
-        /* The relay answers HTTP 200 even when it has refused the submission:
-           a form that has not been activated yet gets
-           {"success":"false","message":"This form needs Activation..."}
-           with a 200 status. Trusting the status alone showed visitors a thank
-           you for enquiries that had gone nowhere. The body is what says
-           whether it was delivered. */
-        let data = null;
-        try {
-          data = await res.json();
-        } catch {
-          /* an unreadable body is a failure, not a success */
-        }
-        const delivered = res.ok && data && (data.success === true || data.success === 'true');
-        if (!delivered) {
-          console.warn('Form relay did not accept the submission:', data?.message || res.status);
-          throw new Error(data?.message || String(res.status));
-        }
+      setBusy(false);
+      if (result.ok) {
         setSent(true);
-      } catch {
+      } else {
         setError(
           `We could not send that just now. Please email ${site.email} or call ${site.phone}.`
         );
-      } finally {
-        clearTimeout(timer);
-        setBusy(false);
       }
       return;
     }
@@ -182,12 +147,8 @@ export default function ContactForm() {
   return (
     <form className="form" id="enquiry" onSubmit={handleSubmit}>
       {endpoint && (
-        <>
-          <input type="hidden" name="_subject" value="Security enquiry — AusX website" />
-          <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_captcha" value="false" />
-          <input type="text" name="_honey" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
-        </>
+        /* A bot fills every field it can find; a person never sees this one. */
+        <input type="text" name="_honey" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
       )}
       <div className="form__row">
         <div className="field">
