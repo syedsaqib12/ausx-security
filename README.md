@@ -242,10 +242,22 @@ outstanding:
    a background request or a hidden frame, and leaving it on would stop every
    submission — and rely on the honeypot field instead.
 
+   **The relay answers HTTP 200 even when it refuses a submission.** A form
+   that is not activated yet gets
+   `{"success":"false","message":"This form needs Activation..."}` with a 200
+   status, and every submission made while it is inactive sends a fresh
+   activation email instead of delivering anything. The enquiry form reads the
+   body and shows an error unless `success` is true.
+
    Known limit: the application form cannot read the relay's answer from
    inside the frame (different origin), so it treats "the frame finished
-   loading" as sent. A network failure shows no error there. The enquiry form
-   does read the answer and shows one.
+   loading" as sent. A network failure, or a refusal such as an unactivated
+   form, shows no error there — **activate first, then test an application.**
+   The enquiry form does read the answer and shows one.
+
+   Activation: click **Activate Form** in the newest FormSubmit email, and do
+   it promptly. A link from an older email can answer "Not a valid link —
+   Confirmation token not found", which is how this was found out.
 
    Switching provider later is one line: `forms.endpoint`. The forms post
    standard `multipart/form-data`, which Formspree, Web3Forms and Getform all
