@@ -51,7 +51,24 @@ export default function ContactForm() {
           headers: { Accept: 'application/json' },
           signal: ctl.signal,
         });
-        if (!res.ok) throw new Error(String(res.status));
+
+        /* The relay answers HTTP 200 even when it has refused the submission:
+           a form that has not been activated yet gets
+           {"success":"false","message":"This form needs Activation..."}
+           with a 200 status. Trusting the status alone showed visitors a thank
+           you for enquiries that had gone nowhere. The body is what says
+           whether it was delivered. */
+        let data = null;
+        try {
+          data = await res.json();
+        } catch {
+          /* an unreadable body is a failure, not a success */
+        }
+        const delivered = res.ok && data && (data.success === true || data.success === 'true');
+        if (!delivered) {
+          console.warn('Form relay did not accept the submission:', data?.message || res.status);
+          throw new Error(data?.message || String(res.status));
+        }
         setSent(true);
       } catch {
         setError(
