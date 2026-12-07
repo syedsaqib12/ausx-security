@@ -3226,3 +3226,36 @@
 @media (prefers-reduced-motion: reduce) {
   .spinner { animation-duration: 2.4s; }
 }
+
+/* ---- phone: country code + number side by side ---- */
+.phonefield {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 8px;
+}
+
+/* ---- thank-you panel close (×) ---- */
+.sent { position: relative; }
+.sent__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(var(--rgb-deep), 0.6);
+  color: var(--text);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.25s, color 0.25s, background 0.25s;
+}
+.sent__close:hover,
+.sent__close:focus-visible {
+  outline: none;
+  border-color: var(--cyan);
+  color: var(--cyan);
+}

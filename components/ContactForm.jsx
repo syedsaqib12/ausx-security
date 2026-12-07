@@ -5,6 +5,10 @@ import { site, services, forms } from '@/site.config';
 import Icon from './Icon';
 import useSlowSend from './useSlowSend';
 import { sendForm } from './sendForm';
+import {
+  LIMITS, EMAIL_PATTERN, PhoneField, PostcodeField, SentClose,
+  filtered, keepNameChars,
+} from './FormFields';
 
 /**
  * Posts the enquiry as JSON to forms.endpoint (public/send.php, which sends it
@@ -40,6 +44,7 @@ export default function ContactForm() {
   if (sent) {
     return (
       <div className="form sent" role="status">
+        <SentClose onClose={() => setSent(false)} />
         <span className="sent__mark" aria-hidden="true">
           <Icon name="check" size={30} />
         </span>
@@ -69,40 +74,50 @@ export default function ContactForm() {
       <div className="form__row">
         <div className="field">
           <label htmlFor="name">Your name</label>
-          <input id="name" name="name" type="text" required placeholder="Jane Citizen" autoComplete="name" />
+          <input
+            id="name" name="name" type="text" required placeholder="Jane Citizen" autoComplete="name"
+            minLength={2} maxLength={LIMITS.name} title="Letters only"
+            onChange={filtered(keepNameChars)}
+          />
         </div>
         <div className="field">
           <label htmlFor="company">Company</label>
-          <input id="company" name="company" type="text" placeholder="Company Pty Ltd" autoComplete="organization" />
+          <input
+            id="company" name="company" type="text" placeholder="Company Pty Ltd" autoComplete="organization"
+            maxLength={LIMITS.company}
+          />
         </div>
       </div>
 
-      <div className="form__row">
-        <div className="field">
-          <label htmlFor="email">Email</label>
-          <input id="email" name="email" type="email" required placeholder="jane@company.com.au" autoComplete="email" />
-        </div>
-        <div className="field">
-          <label htmlFor="phone">Phone</label>
-          <input id="phone" name="phone" type="tel" placeholder="04xx xxx xxx" autoComplete="tel" />
-        </div>
+      <div className="field">
+        <label htmlFor="email">Email</label>
+        <input
+          id="email" name="email" type="email" required placeholder="jane@company.com.au" autoComplete="email"
+          maxLength={LIMITS.email} pattern={EMAIL_PATTERN} title="A valid email, like name@company.com.au"
+        />
       </div>
+      <PhoneField id="phone" label="Phone" />
 
       <div className="form__row">
         <div className="field">
-          <label htmlFor="service">Service needed</label>
-          <select id="service" name="service" defaultValue="">
-            <option value="" disabled>Select a service</option>
-            {services.map((s) => (
-              <option key={s.slug} value={s.title}>{s.title}</option>
-            ))}
-            <option value="Not sure yet">Not sure yet</option>
-          </select>
+          <label htmlFor="location">Site suburb</label>
+          <input
+            id="location" name="location" type="text" placeholder="e.g. Dandenong"
+            maxLength={LIMITS.suburb} title="Letters only" onChange={filtered(keepNameChars)}
+          />
         </div>
-        <div className="field">
-          <label htmlFor="location">Site location</label>
-          <input id="location" name="location" type="text" placeholder="Suburb or postcode" />
-        </div>
+        <PostcodeField id="postcode" label="Site postcode" />
+      </div>
+
+      <div className="field">
+        <label htmlFor="service">Service needed</label>
+        <select id="service" name="service" defaultValue="">
+          <option value="" disabled>Select a service</option>
+          {services.map((s) => (
+            <option key={s.slug} value={s.title}>{s.title}</option>
+          ))}
+          <option value="Not sure yet">Not sure yet</option>
+        </select>
       </div>
 
       <div className="field">
@@ -111,6 +126,8 @@ export default function ContactForm() {
           id="message"
           name="message"
           required
+          minLength={10}
+          maxLength={LIMITS.message}
           placeholder="Hours needed, current arrangement, what is going wrong, anything else that matters."
         />
       </div>

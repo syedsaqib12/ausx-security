@@ -5,6 +5,10 @@ import { site, careers, forms } from '@/site.config';
 import Icon from './Icon';
 import useSlowSend from './useSlowSend';
 import { sendForm } from './sendForm';
+import {
+  LIMITS, EMAIL_PATTERN, PhoneField, PostcodeField, SentClose,
+  filtered, keepNameChars, keepAlnum,
+} from './FormFields';
 
 /**
  * The application form.
@@ -169,6 +173,7 @@ export default function CareersForm() {
     if (endpoint) {
       return (
         <div className="form sent" role="status">
+          <SentClose onClose={() => { setSent(false); setAttached({ resume: null, cover: null }); }} />
           <span className="sent__mark" aria-hidden="true">
             <Icon name="check" size={30} />
           </span>
@@ -243,29 +248,41 @@ export default function CareersForm() {
       <div className="form__row">
         <div className="field">
           <label htmlFor="c-name">Full name</label>
-          <input id="c-name" name="name" type="text" required placeholder="Jane Citizen" autoComplete="name" />
+          <input
+            id="c-name" name="name" type="text" required placeholder="Jane Citizen" autoComplete="name"
+            minLength={2} maxLength={LIMITS.name} title="Letters only" onChange={filtered(keepNameChars)}
+          />
         </div>
         <div className="field">
           <label htmlFor="c-email">Email address</label>
-          <input id="c-email" name="email" type="email" required placeholder="jane@email.com" autoComplete="email" />
+          <input
+            id="c-email" name="email" type="email" required placeholder="jane@email.com" autoComplete="email"
+            maxLength={LIMITS.email} pattern={EMAIL_PATTERN} title="A valid email, like name@email.com"
+          />
         </div>
       </div>
 
+      <PhoneField id="c-phone" label="Phone number" required />
+
       <div className="form__row">
         <div className="field">
-          <label htmlFor="c-phone">Phone number</label>
-          <input id="c-phone" name="phone" type="tel" required placeholder="04xx xxx xxx" autoComplete="tel" />
+          <label htmlFor="c-suburb">Suburb</label>
+          <input
+            id="c-suburb" name="suburb" type="text" required placeholder="e.g. Dandenong"
+            maxLength={LIMITS.suburb} title="Letters only" onChange={filtered(keepNameChars)}
+          />
         </div>
-        <div className="field">
-          <label htmlFor="c-suburb">Suburb / location</label>
-          <input id="c-suburb" name="suburb" type="text" required placeholder="Suburb or postcode" />
-        </div>
+        <PostcodeField id="c-postcode" label="Postcode" required />
       </div>
 
       <div className="form__row">
         <div className="field">
           <label htmlFor="c-licence">Security licence number</label>
-          <input id="c-licence" name="licence" type="text" required placeholder="As shown on your licence" />
+          <input
+            id="c-licence" name="licence" type="text" required placeholder="As shown on your licence"
+            minLength={4} maxLength={LIMITS.licence} pattern="[A-Z0-9]{4,20}"
+            title="Letters and numbers only" onChange={filtered(keepAlnum)}
+          />
         </div>
         <div className="field">
           <label htmlFor="c-expiry">Security licence expiry date</label>

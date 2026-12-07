@@ -36,7 +36,8 @@ const FIELDS = [
     'email'        => ['Email', 254],
     'phone'        => ['Phone', 40],
     'service'      => ['Service needed', 120],
-    'location'     => ['Site location', 160],
+    'location'     => ['Site suburb', 160],
+    'postcode'     => ['Postcode', 4],
     'message'      => ['Details', 5000],
     'suburb'       => ['Suburb / location', 120],
     'licence'      => ['Security licence number', 60],
@@ -197,6 +198,16 @@ if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
 }
 if ($kind === 'enquiry' && empty($clean['message'])) {
     fail(422, 'missing message');
+}
+// Same rules as the form; the browser checks can be bypassed.
+if (strlen($email) > 100) {
+    fail(422, 'bad email');
+}
+if (isset($clean['phone']) && !preg_match('/^\+\d{1,4} \d{6,12}$/', $clean['phone'])) {
+    fail(422, 'bad phone');
+}
+if (isset($clean['postcode']) && !preg_match('/^\d{4}$/', $clean['postcode'])) {
+    fail(422, 'bad postcode');
 }
 
 // ---- attachments ----------------------------------------------------------
