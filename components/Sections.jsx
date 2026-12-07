@@ -193,19 +193,19 @@ export function StatsBand() {
 
 const UNIFORMS = [
   {
-    src: '/brand/uniform-vest.webp',
+    src: '/brand/uniform-vest-sm.webp',
     alt: 'AusX Security hi-vis vest, front and back, with reflective striping and the "Your protection, our command" back print',
     title: 'Hi-vis site vest',
     body: 'Reflective striping and an ID card window, for construction sites and anywhere visibility matters.',
   },
   {
-    src: '/brand/uniform-jacket.jpg',
+    src: '/brand/uniform-jacket-sm.webp',
     alt: 'AusX Security softshell jacket, front and back, with reflective striping',
     title: 'All-weather jacket',
     body: 'Hooded and striped front, back and sleeves — for after-hours patrols and outdoor posts.',
   },
   {
-    src: '/brand/uniform-polo.jpg',
+    src: '/brand/uniform-polo-sm.webp',
     alt: 'AusX Security polo shirt, front and back, with chest and sleeve branding',
     title: 'Corporate polo',
     body: 'Branded chest and sleeve, for concierge and front-of-house posts where presentation matters.',
@@ -235,7 +235,7 @@ export function UniformShowcase({
               style={{ '--reveal-delay': `${i * 100}ms` }}
             >
               <div className="uniform__media">
-                <img src={u.src} alt={u.alt} loading="lazy" />
+                <img src={u.src} alt={u.alt} width="900" height="600" loading="lazy" decoding="async" />
                 <span className="uniform__scan" aria-hidden="true" />
               </div>
               <figcaption className="uniform__cap">

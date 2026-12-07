@@ -54,7 +54,7 @@ export default function Header() {
       <header id="site-header" className="header">
         <div className="container header__inner">
           <Link href="/" className="brand" aria-label={`${site.name} home`}>
-            <img src="/brand/ausx-logo.png" alt="" className="brand__mark" width="600" height="336" />
+            <img src="/brand/ausx-logo-sm.webp" alt="" className="brand__mark" width="336" height="188" decoding="async" />
             <span className="brand__slogan">{site.tagline}</span>
             <span className="visually-hidden">{site.name}</span>
           </Link>

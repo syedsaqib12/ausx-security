@@ -19,7 +19,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer__top">
           <div className="footer__brand">
-            <img src="/brand/ausx-logo.png" alt={site.name} className="footer__logo" width="600" height="336" />
+            <img src="/brand/ausx-logo-sm.webp" alt={site.name} className="footer__logo" width="336" height="188" loading="lazy" decoding="async" />
             <p className="footer__slogan">{site.tagline}</p>
             {/* Not the hero's sentence again: this one says who runs the
                 company and where, which the hero does not. */}

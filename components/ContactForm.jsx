@@ -7,149 +7,65 @@ import useSlowSend from './useSlowSend';
 import { sendForm } from './sendForm';
 
 /**
- * Sends the enquiry to the mail relay (tools/mail-relay) in the background and
- * says truthfully whether it was delivered. The visitor never leaves the page:
- * a spinner on the button, then the thank-you panel in place of the form.
- *
- * With no endpoint it falls back to opening the visitor's mail client and
- * showing the text with a copy button, because a `mailto:` sends nothing by
- * itself: it opens a draft the visitor still has to send, and on a device with
- * no mail app set up it does nothing at all.
+ * Posts the enquiry as JSON to forms.endpoint (public/send.php, which sends it
+ * through Zoho ZeptoMail) and says truthfully whether it was delivered. The
+ * visitor never leaves the page: a spinner on the button, then the
+ * confirmation panel in place of the form. There is no mailto: fallback; if
+ * the send fails the visitor is told and given the phone number and address.
  */
 export default function ContactForm() {
   const [sent, setSent] = useState(false);
-  const [draft, setDraft] = useState('');
-  const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const slow = useSlowSend(busy);
-  const endpoint = forms?.endpoint || '';
-
+  const endpoint = forms?.endpoint || '/send.php';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setBusy(true);
+    setError('');
 
-    if (endpoint) {
-      setBusy(true);
-      setError('');
+    const result = await sendForm(endpoint, 'enquiry', e.currentTarget, { timeoutMs: 40000 });
 
-      const result = await sendForm(endpoint, 'enquiry', e.currentTarget, { timeoutMs: 40000 });
-
-      setBusy(false);
-      if (result.ok) {
-        setSent(true);
-      } else {
-        setError(
-          `We could not send that just now. Please email ${site.email} or call ${site.phone}.`
-        );
-      }
-      return;
-    }
-
-    const f = new FormData(e.currentTarget);
-    const body = [
-      `Name: ${f.get('name')}`,
-      `Company: ${f.get('company')}`,
-      `Email: ${f.get('email')}`,
-      `Phone: ${f.get('phone')}`,
-      `Service: ${f.get('service')}`,
-      `Site location: ${f.get('location')}`,
-      '',
-      'Details:',
-      f.get('message'),
-    ].join('\n');
-
-    /* A mailto does not send anything — it asks the device to open a draft,
-       and the visitor still has to press send. Where no mail app is set as
-       the handler the browser does nothing at all, silently. The text goes on
-       screen with a copy button so the enquiry is never simply lost. */
-    setDraft(body);
-    window.location.href =
-      `mailto:${site.email}` +
-      `?subject=${encodeURIComponent(`Security enquiry — ${f.get('company') || f.get('name')}`)}` +
-      `&body=${encodeURIComponent(body)}`;
-
-    setSent(true);
-  };
-
-  const copyDraft = async () => {
-    try {
-      await navigator.clipboard.writeText(draft);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    } catch {
-      setCopied(false);
+    setBusy(false);
+    if (result.ok) {
+      setSent(true);
+    } else {
+      setError(
+        `We could not send that just now. Please email ${site.email} or call ${site.phone}.`
+      );
     }
   };
 
   if (sent) {
-    /* Two very different things to say. With the endpoint live the enquiry is
-       actually gone, so this is a thank-you. Without one it is only a draft in
-       the visitor's mail app, and the panel has to say so and hand them the
-       text. */
-    if (endpoint) {
-      return (
-        <div className="form sent" role="status">
-          <span className="sent__mark" aria-hidden="true">
-            <Icon name="check" size={30} />
-          </span>
-          <h3 className="sent__title">Thank you — your enquiry has been sent</h3>
-          <p className="sent__body">
-            Someone from our team will be in touch with you shortly to talk through
-            your site and what it needs.
-          </p>
-          <p className="sent__sub">
-            Need it sooner? Call <a href={site.phoneHref}>{site.phone}</a> — we answer
-            around the clock.
-          </p>
-          <div className="sent__actions">
-            <a className="btn btn--primary" href="/">
-              Back to the site
-              <span className="btn-arrow" aria-hidden="true">→</span>
-            </a>
-            <a className="btn btn--ghost" href="/services/">Explore services</a>
-          </div>
-        </div>
-      );
-    }
-
     return (
-      <div className="form" role="status">
-        <div className="svc__icon"><Icon name="check" size={26} /></div>
-        <h3 style={{ marginBottom: 10 }}>One more step — press send</h3>
-
-        <p style={{ color: 'var(--text-dim)' }}>
-          Your mail app should have opened with this enquiry already written out,
-          addressed to{' '}
-          <a href={`mailto:${site.email}`} style={{ color: 'var(--cyan)' }}>{site.email}</a>.
-          It is not sent until you press send there.
+      <div className="form sent" role="status">
+        <span className="sent__mark" aria-hidden="true">
+          <Icon name="check" size={30} />
+        </span>
+        <h3 className="sent__title">Thank you</h3>
+        <p className="sent__body">
+          Your inquiry has been sent. Someone will be in touch shortly.
         </p>
-
-        <p style={{ color: 'var(--text-dim)', marginTop: 14 }}>
-          <strong>Nothing opened?</strong> That happens when the device has no mail app
-          set up. Copy your enquiry below and send it to {site.email} yourself, or call{' '}
-          <a href={site.phoneHref} style={{ color: 'var(--cyan)' }}>{site.phone}</a>.
+        <p className="sent__sub">
+          Need it sooner? Call <a href={site.phoneHref}>{site.phone}</a> — we answer
+          around the clock.
         </p>
-
-        <pre className="draftbox">{draft}</pre>
-
-        <button type="button" className="btn btn--primary" onClick={copyDraft}>
-          {copied ? 'Copied' : 'Copy my enquiry'}
-          <span className="btn-arrow" aria-hidden="true">→</span>
-        </button>
-        <button className="btn btn--ghost mt-32" onClick={() => setSent(false)}>
-          Back to the form
-        </button>
+        <div className="sent__actions">
+          <a className="btn btn--primary" href="/">
+            Back to the site
+            <span className="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a className="btn btn--ghost" href="/services/">Explore services</a>
+        </div>
       </div>
     );
   }
 
   return (
     <form className="form" id="enquiry" onSubmit={handleSubmit}>
-      {endpoint && (
-        /* A bot fills every field it can find; a person never sees this one. */
-        <input type="text" name="_honey" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
-      )}
+      {/* A bot fills every field it can find; a person never sees this one. */}
+      <input type="text" name="_honey" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
       <div className="form__row">
         <div className="field">
           <label htmlFor="name">Your name</label>

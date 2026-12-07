@@ -60,6 +60,8 @@ export default function HomePage() {
                 alt="Two AusX Security officers in branded jackets looking across the Yarra to the Melbourne skyline at dusk"
                 width="1600"
                 height="901"
+                fetchPriority="high"
+                decoding="async"
               />
               <div className="hero__badge">
                 <Icon name="shield" size={24} />

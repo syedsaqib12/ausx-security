@@ -37,19 +37,20 @@ export const site = {
 /* ------------------------------------------------------------------ forms ---
    Where the enquiry form and the application form send to.
 
-   This is the URL of the mail relay in tools/mail-relay/Code.gs, deployed as a
-   Google Apps Script web app. It takes the form as JSON, résumé and cover
-   letter included, and emails it to info@ausxsecurity.com.au. Setup is in
-   tools/mail-relay/README.md.
+   This is the URL of public/send.php, a small PHP mailer that runs on the
+   same server as the site. It takes the form as JSON, résumé and cover letter
+   included, and emails it to info@ausxsecurity.com.au through the server's
+   mail system. It is same-site only, rate limited, and the recipient is fixed
+   inside the script.
 
-   It replaced FormSubmit, whose activation never completed for this address,
-   which left both forms unable to deliver anything.
+   It replaced the Google Apps Script relay (tools/mail-relay), and before
+   that FormSubmit, whose activation never completed.
 
    Empty means the forms fall back to opening the visitor's mail client with a
    draft, which sends nothing by itself and cannot carry a file. Do not
    launch with it empty. */
 export const forms = {
-  endpoint: '',
+  endpoint: '/send.php',
 };
 
 export const acknowledgement = {

@@ -23,7 +23,7 @@ export const metadata = {
   // contact details and a placeholder security licence number.
   // REMOVE THIS BLOCK once the real details are in (see README).
   robots: { index: false, follow: false },
-  icons: { icon: '/brand/ausx-logo.png' },
+  icons: { icon: '/brand/ausx-icon.png' },
 };
 
 export const viewport = {
